@@ -9,6 +9,7 @@ import {
   deactivateSupplier,
   getSupplierById
 } from '~/api/sdk.gen'
+import { client } from '~/api/client.gen'
 import type { SupplierResponse } from '~/api/types.gen'
 import { mapSupplierResponseToUI, mapSupplierRequestFromUI } from '~/adapters/supplier'
 import { extractItems, STALE } from '~/utils/query'
@@ -98,12 +99,26 @@ export const useSuppliers = () => {
     })
   }
 
+  const useDeleteSupplier = () => {
+    return useMutation({
+      mutationFn: async (id: number) => {
+        const res = await client.delete({ url: `/api/suppliers/${id}` })
+        if ((res as any).error) throw (res as any).error
+      },
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['suppliers'], exact: true })
+        queryClient.invalidateQueries({ queryKey: ['products-inventory'] })
+      }
+    })
+  }
+
   return {
     useFindAllSuppliers,
     useFindOneSupplier,
     useCreateSupplier,
     useUpdateSupplier,
     useActivateSupplier,
-    useDeactivateSupplier
+    useDeactivateSupplier,
+    useDeleteSupplier
   }
 }

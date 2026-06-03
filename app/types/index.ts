@@ -102,11 +102,33 @@ export interface ProductInventory {
   name: string
   description?: string
   categoryId: number
-  unitary: string          // Backend usa "unitary" (no "unidad")
+  categoryName?: string
+  unitary: string
   status?: boolean
+  cantidad: number
+  stockMinimo: number
+  stockBajo?: boolean
+  fechaVencimiento?: string | Date
+  supplierId?: number
+  supplierName?: string
 }
 
-export type MovementType = 'ENTRADA' | 'SALIDA'
+export type MovementType = 'ENTRADA' | 'SALIDA' | 'MERMA' | 'SALIDA_VENTA'
+
+// ===== RECETA =====
+
+export interface RecipeItem {
+  id?: number
+  ingredientId: number
+  ingredientName: string
+  unitary: string
+  quantity: number
+}
+
+export interface RecipeRow {
+  ingredientId: number | null
+  quantity: number | null
+}
 
 export interface MovementInventory {
   id: number
@@ -116,6 +138,7 @@ export interface MovementInventory {
   tipo: MovementType
   cantidad: number
   razon: string
+  fechaVencimiento?: string
 }
 
 export interface Supplier {
@@ -298,8 +321,78 @@ export interface SalesComparison {
   total: number
 }
 
+// ===== SERVICE REQUESTS =====
+
+export type ServiceRequestType = 'RECIPE_CHANGE' | 'RESTOCK_REQUEST' | 'SPECIAL_DISCOUNT' | 'PRICE_ADJUSTMENT'
+export type ServiceRequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
+
+export interface ServiceRequest {
+  id: number
+  type: ServiceRequestType
+  status: ServiceRequestStatus
+  requestedById: number
+  requestedByName: string
+  entityId?: number
+  entityName?: string
+  /** JSON string con el payload propuesto */
+  payload?: string
+  justification: string
+  adminComment?: string
+  requestedAt: string | Date
+  reviewedAt?: string | Date
+  reviewedById?: number
+  reviewedByName?: string
+}
+
+/** Items del payload de RECIPE_CHANGE (ya parseados) */
+export interface RecipeChangePayloadItem {
+  ingredientId: number
+  quantity: number
+}
+
 export interface InventoryStockLevel {
   categoryName: string
   totalStock: number
   lowStockCount: number
+}
+
+export interface InventoryReportMovementSummary {
+  productId: number
+  productName: string
+  totalEntradas: number
+  totalSalidas: number
+}
+
+export interface InventoryReportCategorySummary {
+  categoryName: string
+  totalEntradas: number
+  totalSalidas: number
+  totalMermas: number
+  cantidadEntradas: number
+  cantidadMermas: number
+}
+
+export interface InventoryReportSupplierSummary {
+  supplierName: string
+  totalEntradas: number
+  cantidadEntradas: number
+}
+
+export interface InventoryReport {
+  startDate: string
+  endDate: string
+  period: string
+  totalProducts: number
+  totalEntradas: number
+  totalSalidas: number
+  cantidadEntradas: number
+  cantidadSalidas: number
+  totalMermas: number
+  cantidadMermas: number
+  lowStockCount: number
+  expiringCount: number
+  expiredCount: number
+  topMovements: InventoryReportMovementSummary[]
+  byCategory: InventoryReportCategorySummary[]
+  bySupplier: InventoryReportSupplierSummary[]
 }

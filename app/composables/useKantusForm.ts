@@ -1,0 +1,63 @@
+import type { ZodType, ZodError } from 'zod'
+
+export function useKantusForm<T extends Record<string, any>>(
+  schema: ZodType<T>,
+  state: T
+) {
+  const errors = ref<Record<string, string>>({})
+  const touched = ref<Record<string, boolean>>({})
+
+  function pathKey(path: (string | number)[]) {
+    return path.join('.')
+  }
+
+  function validate(): boolean {
+    const result = schema.safeParse(state)
+    if (result.success) {
+      errors.value = {}
+      return true
+    }
+    const e: Record<string, string> = {}
+    for (const issue of (result.error as ZodError).issues) {
+      const key = pathKey(issue.path)
+      if (!e[key]) e[key] = issue.message
+    }
+    errors.value = e
+    return false
+  }
+
+  function touchAll() {
+    const keys: Record<string, boolean> = {}
+    const walk = (obj: any, prefix = '') => {
+      if (obj === null || typeof obj !== 'object') return
+      for (const k of Object.keys(obj)) {
+        const path = prefix ? `${prefix}.${k}` : k
+        keys[path] = true
+        if (obj[k] && typeof obj[k] === 'object' && !Array.isArray(obj[k])) {
+          walk(obj[k], path)
+        }
+      }
+    }
+    walk(state)
+    touched.value = keys
+  }
+
+  function touch(key: string) {
+    touched.value[key] = true
+  }
+
+  function errorOf(key: string): string {
+    if (!touched.value[key]) return ''
+    return errors.value[key] || ''
+  }
+
+  watch(
+    () => JSON.parse(JSON.stringify(state)),
+    () => {
+      if (Object.values(touched.value).some(Boolean)) validate()
+    },
+    { deep: true }
+  )
+
+  return { errors, touched, validate, touchAll, touch, errorOf }
+}

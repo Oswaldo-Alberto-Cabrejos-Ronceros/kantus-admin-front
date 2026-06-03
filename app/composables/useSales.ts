@@ -62,7 +62,7 @@ export const useSales = () => {
   const useSearchSales = (filters: MaybeRef<SaleFilters>) => {
     return useQuery({
       queryKey: ['sales', 'search', filters],
-      staleTime: STALE.SHORT,
+      staleTime: STALE.LIVE,
       queryFn: async () => {
         const f = toValue(filters)
         const query: Record<string, any> = {

@@ -345,3 +345,22 @@ export const getMovements1 = <ThrowOnError extends boolean = false>(options: Opt
 export const getCashBoxesByEmployeeId = <ThrowOnError extends boolean = false>(options: Options<GetCashBoxesByEmployeeIdData, ThrowOnError>) => (options.client ?? client).get<GetCashBoxesByEmployeeIdResponses, unknown, ThrowOnError>({ url: '/api/cashboxes/employee/{employeeId}', ...options });
 
 export const getLatestCashBoxByEmployeeId = <ThrowOnError extends boolean = false>(options: Options<GetLatestCashBoxByEmployeeIdData, ThrowOnError>) => (options.client ?? client).get<GetLatestCashBoxByEmployeeIdResponses, unknown, ThrowOnError>({ url: '/api/cashboxes/employee/{employeeId}/latest', ...options });
+
+// ── Recipe endpoints (manually added — not in OpenAPI spec) ──────────────────
+export const getProductRecipe = <ThrowOnError extends boolean = false>(
+  options: { path: { productId: number }; client?: typeof client }
+) => (options.client ?? client).get<any, unknown, ThrowOnError>(
+  { url: '/api/products/{productId}/recipe', path: options.path } as any
+);
+
+export const saveProductRecipe = <ThrowOnError extends boolean = false>(
+  options: { path: { productId: number }; body: { ingredientId: number; quantity: number }[]; client?: typeof client }
+) => (options.client ?? client).put<any, unknown, ThrowOnError>(
+  { url: '/api/products/{productId}/recipe', path: options.path, body: options.body } as any
+);
+
+export const getProductsWithRecipe = <ThrowOnError extends boolean = false>(
+  options?: { client?: typeof client }
+) => (options?.client ?? client).get<number[], unknown, ThrowOnError>(
+  { url: '/api/recipes/products-with-recipe' } as any
+);

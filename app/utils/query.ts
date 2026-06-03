@@ -21,3 +21,10 @@ export const STALE = {
   /** Datos casi estáticos: productos, categorías, empleados, proveedores */
   STATIC: 10 * 60 * 1000,
 } as const
+
+/** gcTime — tiempo antes de eliminar datos inactivos del caché */
+export const GC_TIME = {
+  LIVE: 2 * 60 * 1000,
+  MEDIUM: 5 * 60 * 1000,
+  STATIC: 20 * 60 * 1000,
+} as const
