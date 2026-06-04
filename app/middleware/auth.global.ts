@@ -1,7 +1,7 @@
 const ROLE_ROUTES: Record<string, string[]> = {
-  ADMIN: ['/', '/gestion-carta', '/pedidos-cocina', '/cajas', '/inventario', '/ingresos', '/empleados','/mesas'],
+  ADMIN: ['/', '/gestion-carta', '/pedidos-cocina', '/cajas', '/inventario', '/ingresos', '/empleados', '/mesas', '/solicitudes'],
   MOZO: ['/mozo/mesas', '/pedidos-cocina'],
-  COCINERO: ['/pedidos-cocina'],
+  COCINERO: ['/pedidos-cocina', '/cocina/recetas', '/cocina/mis-solicitudes'],
   CAJERO: ['/cajas'],
   DELIVERY: ['/delivery/pedidos'],
   CLIENTE: ['/mesa', '/delivery-order']

@@ -9,6 +9,18 @@ const links = [
     icon: 'i-lucide-cooking-pot',
     to: '/pedidos-cocina',
     onSelect: () => { open.value = false }
+  },
+  {
+    label: 'Recetas',
+    icon: 'i-lucide-book-open',
+    to: '/cocina/recetas',
+    onSelect: () => { open.value = false }
+  },
+  {
+    label: 'Mis Solicitudes',
+    icon: 'i-lucide-clipboard-list',
+    to: '/cocina/mis-solicitudes',
+    onSelect: () => { open.value = false }
   }
 ] as NavigationMenuItem[]
 </script>
