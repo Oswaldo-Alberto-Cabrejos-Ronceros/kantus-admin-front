@@ -19,7 +19,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBaseUrl: process.env.API_BASE_URL || 'http://localhost:8080',
-      clientBaseUrl: process.env.CLIENT_BASE_URL || 'http://localhost:3001'
+      clientBaseUrl: process.env.CLIENT_BASE_URL || 'http://localhost:3001',
+      // Cloudinary — subida directa de imágenes de productos desde el frontend
+      cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+      cloudinaryUploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET || ''
     }
   },
 

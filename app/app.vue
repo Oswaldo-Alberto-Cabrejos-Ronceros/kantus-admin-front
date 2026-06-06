@@ -35,7 +35,6 @@ useSeoMeta({
 
 const authStore = useAuthStore()
 authStore.initAuth()
-
 </script>
 
 <template>
