@@ -6,53 +6,48 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
-          <UModal v-model:open="isModalOpen" :title="editingTable ? 'Editar Mesa' : 'Agregar Mesa'" @update:open="onModalOpenChange">
-            <UButton icon="i-lucide-plus" color="primary">
-              Agregar Mesa
-            </UButton>
-            <template #body>
-              <TableFormAddTable
-                :loading="isSubmitting"
-                :initial-data="editingTable"
-                @submit="handleSubmit"
-                @cancel="closeModal"
-              />
-            </template>
-          </UModal>
+          <UButton
+            class="hidden sm:inline-flex"
+            icon="i-lucide-plus"
+            color="primary"
+            @click="isModalOpen = true"
+          >
+            Agregar mesa
+          </UButton>
         </template>
       </UDashboardNavbar>
     </template>
 
     <template #body>
-      <div class="flex flex-col gap-6 pb-6">
+      <div class="flex flex-col gap-5 pb-24 sm:pb-6 px-3 sm:px-4">
 
         <!-- Resumen rápido -->
-        <div class="grid grid-cols-3 gap-3">
-          <div class="rounded-xl border border-default bg-elevated/40 px-4 py-3 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <div class="w-9 h-9 rounded-full bg-primary/10 ring-1 ring-primary/20 flex items-center justify-center shrink-0">
               <UIcon name="i-lucide-layout-grid" class="w-4 h-4 text-primary" />
             </div>
-            <div>
-              <p class="text-xs text-muted">Total</p>
-              <p class="text-lg font-bold text-highlighted">{{ tables?.length ?? 0 }}</p>
+            <div class="text-center sm:text-left">
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Total</p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ tables?.length ?? 0 }}</p>
             </div>
           </div>
-          <div class="rounded-xl border border-default bg-elevated/40 px-4 py-3 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-error/10 flex items-center justify-center">
+          <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <div class="w-9 h-9 rounded-full bg-error/10 ring-1 ring-error/20 flex items-center justify-center shrink-0">
               <UIcon name="i-lucide-users" class="w-4 h-4 text-error" />
             </div>
-            <div>
-              <p class="text-xs text-muted">Ocupadas</p>
-              <p class="text-lg font-bold text-highlighted">{{ occupied }}</p>
+            <div class="text-center sm:text-left">
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Ocupadas</p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ occupied }}</p>
             </div>
           </div>
-          <div class="rounded-xl border border-default bg-elevated/40 px-4 py-3 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-success/10 flex items-center justify-center">
+          <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <div class="w-9 h-9 rounded-full bg-success/10 ring-1 ring-success/20 flex items-center justify-center shrink-0">
               <UIcon name="i-lucide-circle-check" class="w-4 h-4 text-success" />
             </div>
-            <div>
-              <p class="text-xs text-muted">Libres</p>
-              <p class="text-lg font-bold text-highlighted">{{ free }}</p>
+            <div class="text-center sm:text-left">
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Libres</p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ free }}</p>
             </div>
           </div>
         </div>
@@ -64,15 +59,18 @@
         </div>
 
         <!-- Grid de mesas -->
-        <div v-else-if="tables?.length" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5">
+        <div v-else-if="tables?.length" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
           <div
             v-for="table in tables"
             :key="table.id"
-            class="flex flex-col items-center gap-2.5"
+            v-motion
+            :initial="{ opacity: 0, y: 10, scale: 0.95 }"
+            :visible-once="{ opacity: 1, y: 0, scale: 1, transition: { duration: 350, type: 'spring', stiffness: 200, damping: 18 } }"
+            class="flex flex-col items-center gap-2"
           >
             <!-- Círculo de mesa -->
             <div
-              class="relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-200 shadow-sm"
+              class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center transition-all duration-200 shadow-sm"
               :class="tableCircleClass(table)"
             >
               <!-- Sillas decorativas (4 puntos alrededor) -->
@@ -134,36 +132,74 @@
         </div>
       </div>
 
-      <!-- Modal QR -->
-      <TableQrModal v-model:open="isQrModalOpen" :table="qrTable" />
-
-      <!-- Modal confirmar eliminación -->
-      <UModal v-model:open="isDeleteModalOpen" title="Eliminar Mesa">
-        <template #body>
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-error/10 border border-error/20">
-              <UIcon name="i-lucide-triangle-alert" class="w-5 h-5 text-error flex-shrink-0" />
-              <p class="text-sm text-error">
-                ¿Eliminar <strong>{{ tableToDelete?.name }}</strong>? Esta acción no se puede deshacer.
-              </p>
-            </div>
-            <div class="flex justify-end gap-3">
-              <UButton color="neutral" variant="ghost" @click="isDeleteModalOpen = false">Cancelar</UButton>
-              <UButton color="error" :loading="isDeleting" icon="i-lucide-trash-2" @click="handleDelete">
-                Eliminar
-              </UButton>
-            </div>
-          </div>
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
+
+  <!-- Modal crear/editar -->
+  <UModal
+    v-model:open="isModalOpen"
+    :title="editingTable ? 'Editar mesa' : 'Agregar mesa'"
+    @update:open="onModalOpenChange"
+  >
+    <template #body>
+      <TableFormAddTable
+        :loading="isSubmitting"
+        :initial-data="editingTable"
+        @submit="handleSubmit"
+        @cancel="closeModal"
+      />
+    </template>
+  </UModal>
+
+  <!-- Modal QR -->
+  <TableQrModal v-model:open="isQrModalOpen" :table="qrTable" />
+
+  <!-- Modal confirmar eliminación -->
+  <UModal v-model:open="isDeleteModalOpen" title="Eliminar mesa">
+    <template #body>
+      <div class="flex flex-col gap-4">
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-error/10 border border-error/30">
+          <UIcon name="i-lucide-triangle-alert" class="w-5 h-5 text-error shrink-0 mt-0.5" />
+          <p class="text-sm text-error">
+            ¿Eliminar <strong>{{ tableToDelete?.name }}</strong>? Esta acción no se puede deshacer.
+          </p>
+        </div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+          <button type="button" class="kantus-btn-ghost" @click="isDeleteModalOpen = false">
+            Cancelar
+          </button>
+          <button
+            v-motion
+            :tapped="{ scale: 0.97 }"
+            type="button"
+            class="kantus-btn-danger"
+            :disabled="isDeleting"
+            @click="handleDelete"
+          >
+            <UIcon v-if="isDeleting" name="i-lucide-loader-2" class="h-4 w-4 animate-spin" />
+            <UIcon v-else name="i-lucide-trash-2" class="h-4 w-4" />
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </template>
+  </UModal>
+
+  <!-- Mobile FAB -->
+  <KantusFab
+    icon="i-lucide-plus"
+    label="Mesa"
+    aria-label="Agregar mesa"
+    @click="isModalOpen = true"
+  />
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import type { Table } from '~/types'
 import type { TableRequest } from '~/utils/validations'
+
+definePageMeta({ layout: 'admin' })
 
 const toast = useToast()
 

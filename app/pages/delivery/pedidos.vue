@@ -45,19 +45,20 @@
         </div>
       </div>
 
-      <UModal v-model:open="isModalOpen" title="Gestionar Entrega">
-        <template #body>
-          <DeliveryFormOrderDetails
-            v-if="selectedOrder"
-            :order="selectedOrder"
-            :loading="isSubmitting"
-            @submit="handleSubmit"
-            @cancel="isModalOpen = false"
-          />
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
+
+  <UModal v-model:open="isModalOpen" title="Gestionar Entrega">
+    <template #body>
+      <DeliveryFormOrderDetails
+        v-if="selectedOrder"
+        :order="selectedOrder"
+        :loading="isSubmitting"
+        @submit="handleSubmit"
+        @cancel="isModalOpen = false"
+      />
+    </template>
+  </UModal>
 </template>
 
 <script lang="ts" setup>

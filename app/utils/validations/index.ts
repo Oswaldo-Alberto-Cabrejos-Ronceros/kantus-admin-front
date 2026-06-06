@@ -46,19 +46,24 @@ export type DiscountRequest = z.infer<typeof discountSchema>
 // ===== INVENTORY =====
 
 export const movementInventorySchema = z.object({
-  tipo: z.enum(['ENTRADA', 'SALIDA'], { message: 'El tipo de movimiento es obligatorio' }),
-  productInventoryId: z.number({ message: 'El producto es obligatorio' }),  // era productId
+  tipo: z.enum(['ENTRADA', 'SALIDA', 'MERMA'], { message: 'El tipo de movimiento es obligatorio' }),
+  productInventoryId: z.number({ message: 'El producto es obligatorio' }),
   cantidad: z.number({ message: 'La cantidad es obligatoria' }).positive('La cantidad debe ser mayor a 0'),
-  razon: z.string().min(1, 'La razón es obligatoria')
+  razon: z.string().min(1, 'La razón es obligatoria'),
+  fechaVencimiento: z.string().optional()
 })
 
 export type MovementInventoryRequest = z.infer<typeof movementInventorySchema>
 
 export const productInventorySchema = z.object({
-  name: z.string().min(1, 'El nombre es obligatorio'),
+  name: z.string().min(4, 'El nombre debe tener al menos 4 caracteres'),
   description: z.string().optional(),
   categoryId: z.number({ message: 'La categoría es obligatoria' }),
-  unitary: z.string().min(1, 'La unidad es obligatoria'),  // era unidad+enum
+  unitary: z.string().min(1, 'La unidad es obligatoria'),
+  cantidad: z.number({ message: 'La cantidad es obligatoria' }).min(0, 'No puede ser negativa'),
+  stockMinimo: z.number({ message: 'El stock mínimo es obligatorio' }).min(0, 'No puede ser negativo'),
+  fechaVencimiento: z.string().optional(),
+  supplierId: z.number({ message: 'El proveedor es obligatorio' })
 })
 
 export type ProductInventoryRequest = z.infer<typeof productInventorySchema>

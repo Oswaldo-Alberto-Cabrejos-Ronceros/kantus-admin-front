@@ -41,78 +41,76 @@
         </div>
       </div>
 
-      <!-- Order Details Modal -->
-      <UModal v-model:open="isModalOpen" title="Detalles de Orden">
-        <template #body>
-          <!-- Pantalla de éxito post-cobro -->
-          <Transition name="payment-success" appear>
-            <div
-              v-if="paymentSuccess"
-              class="flex flex-col items-center justify-center gap-5 py-10 px-4"
-            >
-              <div class="relative flex items-center justify-center">
-                <!-- Anillo animado exterior -->
-                <span class="absolute inline-flex h-24 w-24 rounded-full bg-success/20 animate-ping" style="animation-duration: 1s;" />
-                <!-- Círculo con ícono -->
-                <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-success/15 border-2 border-success">
-                  <UIcon name="i-lucide-badge-check" class="w-10 h-10 text-success" />
-                </div>
-              </div>
-              <div class="text-center">
-                <p class="text-xl font-bold text-highlighted">¡Cobro registrado!</p>
-                <p class="text-sm text-muted mt-1">El pago fue procesado correctamente.</p>
-              </div>
-              <!-- Link al comprobante si se generó uno -->
-              <UButton
-                v-if="lastComprobanteId"
-                color="primary"
-                variant="soft"
-                icon="i-lucide-receipt"
-                size="sm"
-                :to="`${backendUrl}/api/comprobantes/${lastComprobanteId}/view`"
-                target="_blank"
-              >
-                Ver comprobante
-              </UButton>
-            </div>
-          </Transition>
-
-          <!-- Formulario normal (oculto durante el éxito) -->
-          <template v-if="!paymentSuccess">
-            <TableFormOrderDetails
-              v-if="selectedTable && selectedTable.order"
-              :order="selectedTable.order"
-              :table-name="selectedTable.name"
-              :loading="isSubmitting"
-              :cash-balance="activeCashbox?.currentBalance"
-              @submit="handleSubmit"
-              @cancel="isModalOpen = false"
-              @change-status="handleChangeStatus"
-            />
-            <div v-else class="empty-state py-8">
-              <UIcon name="i-lucide-armchair" class="w-12 h-12 mb-3" />
-              <p class="text-sm font-medium text-muted">Esta mesa está libre.</p>
-            </div>
-          </template>
-        </template>
-      </UModal>
-
-      <!-- Take Order Modal -->
-      <UModal v-model:open="isTakeOrderOpen" title="Tomar Pedido">
-        <template #body>
-          <TableFormTakeOrder
-            v-if="selectedTable"
-            :table-id="selectedTable.id"
-            :table-name="selectedTable.name"
-            :products="menuProducts || []"
-            :loading="isSubmitting"
-            @submit="handleTakeOrder"
-            @cancel="isTakeOrderOpen = false"
-          />
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
+
+  <!-- Order Details Modal -->
+  <UModal v-model:open="isModalOpen" title="Detalles de Orden">
+    <template #body>
+      <!-- Pantalla de éxito post-cobro -->
+      <Transition name="payment-success" appear>
+        <div
+          v-if="paymentSuccess"
+          class="flex flex-col items-center justify-center gap-5 py-10 px-4"
+        >
+          <div class="relative flex items-center justify-center">
+            <span class="absolute inline-flex h-24 w-24 rounded-full bg-success/20 animate-ping" style="animation-duration: 1s;" />
+            <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-success/15 border-2 border-success">
+              <UIcon name="i-lucide-badge-check" class="w-10 h-10 text-success" />
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="text-xl font-bold text-highlighted">¡Cobro registrado!</p>
+            <p class="text-sm text-muted mt-1">El pago fue procesado correctamente.</p>
+          </div>
+          <UButton
+            v-if="lastComprobanteId"
+            color="primary"
+            variant="soft"
+            icon="i-lucide-receipt"
+            size="sm"
+            :to="`${backendUrl}/api/comprobantes/${lastComprobanteId}/view`"
+            target="_blank"
+          >
+            Ver comprobante
+          </UButton>
+        </div>
+      </Transition>
+
+      <!-- Formulario normal (oculto durante el éxito) -->
+      <template v-if="!paymentSuccess">
+        <TableFormOrderDetails
+          v-if="selectedTable && selectedTable.order"
+          :order="selectedTable.order"
+          :table-name="selectedTable.name"
+          :loading="isSubmitting"
+          :cash-balance="activeCashbox?.currentBalance"
+          @submit="handleSubmit"
+          @cancel="isModalOpen = false"
+          @change-status="handleChangeStatus"
+        />
+        <div v-else class="empty-state py-8">
+          <UIcon name="i-lucide-armchair" class="w-12 h-12 mb-3" />
+          <p class="text-sm font-medium text-muted">Esta mesa está libre.</p>
+        </div>
+      </template>
+    </template>
+  </UModal>
+
+  <!-- Take Order Modal -->
+  <UModal v-model:open="isTakeOrderOpen" title="Tomar Pedido">
+    <template #body>
+      <TableFormTakeOrder
+        v-if="selectedTable"
+        :table-id="selectedTable.id"
+        :table-name="selectedTable.name"
+        :products="menuProducts || []"
+        :loading="isSubmitting"
+        @submit="handleTakeOrder"
+        @cancel="isTakeOrderOpen = false"
+      />
+    </template>
+  </UModal>
 </template>
 
 <script lang="ts" setup>

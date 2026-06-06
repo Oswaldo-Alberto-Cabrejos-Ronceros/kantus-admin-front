@@ -6,36 +6,26 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
-          <!-- Nueva Categoría -->
-          <UModal v-model:open="isCategoryModalOpen" title="Gestionar Categoría">
-            <UButton icon="i-lucide-folder-plus" color="neutral" variant="outline" size="sm">
+          <!-- Desktop: visible buttons -->
+          <div class="hidden sm:flex items-center gap-2">
+            <UButton
+              icon="i-lucide-folder-plus"
+              color="neutral"
+              variant="outline"
+              size="sm"
+              @click="isCategoryModalOpen = true"
+            >
               Categoría
             </UButton>
-            <template #body>
-              <MenuFormAddCategory
-                :initial-data="selectedCategory || undefined"
-                :loading="isSubmitting"
-                @submit="handleCreateCategory"
-                @edit="handleEditCategory"
-                @cancel="closeCategoryModal"
-              />
-            </template>
-          </UModal>
-
-          <!-- Nuevo Producto -->
-          <UModal v-model:open="isModalOpen" title="Agregar Producto">
-            <UButton icon="i-lucide-plus" color="primary" size="sm">
+            <UButton
+              icon="i-lucide-plus"
+              color="primary"
+              size="sm"
+              @click="isModalOpen = true"
+            >
               Producto
             </UButton>
-            <template #body>
-              <MenuFormAddProduct
-                :categories="activeCategories"
-                :loading="isSubmitting"
-                @submit="handleCreate"
-                @cancel="isModalOpen = false"
-              />
-            </template>
-          </UModal>
+          </div>
         </template>
       </UDashboardNavbar>
     </template>
@@ -141,48 +131,87 @@
         </div>
       </div>
 
-      <!-- Modales ocultos -->
-      <UModal v-model:open="isEditModalOpen" title="Editar Producto">
-        <template #body>
-          <MenuFormAddProduct
-            v-if="selectedProduct"
-            :categories="activeCategories"
-            :initial-data="selectedProduct"
-            :loading="isSubmitting"
-            @edit="handleEdit"
-            @cancel="isEditModalOpen = false"
-          />
-        </template>
-      </UModal>
-
-      <UModal v-model:open="isDiscountModalOpen" title="Agregar Oferta">
-        <template #body>
-          <MenuFormAddDiscount
-            v-if="selectedProductForDiscount"
-            :product-id="selectedProductForDiscount.id"
-            :product-name="selectedProductForDiscount.name"
-            :loading="isSubmittingDiscount"
-            @submit="handleAddDiscount"
-            @cancel="isDiscountModalOpen = false"
-          />
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
+
+  <!-- Modales -->
+  <UModal v-model:open="isCategoryModalOpen" title="Gestionar categoría">
+    <template #body>
+      <MenuFormAddCategory
+        :initial-data="selectedCategory || undefined"
+        :loading="isSubmitting"
+        @submit="handleCreateCategory"
+        @edit="handleEditCategory"
+        @cancel="closeCategoryModal"
+      />
+    </template>
+  </UModal>
+
+  <UModal v-model:open="isModalOpen" title="Agregar producto">
+    <template #body>
+      <MenuFormAddProduct
+        :categories="activeCategories"
+        :loading="isSubmitting"
+        @submit="handleCreate"
+        @cancel="isModalOpen = false"
+      />
+    </template>
+  </UModal>
+
+  <UModal v-model:open="isEditModalOpen" title="Editar producto">
+    <template #body>
+      <MenuFormAddProduct
+        v-if="selectedProduct"
+        :categories="activeCategories"
+        :initial-data="selectedProduct"
+        :ingredients="ingredients ?? []"
+        :recipe-readonly="true"
+        :loading="isSubmitting"
+        @edit="handleEdit"
+        @cancel="isEditModalOpen = false"
+      />
+    </template>
+  </UModal>
+
+  <UModal v-model:open="isDiscountModalOpen" title="Agregar oferta">
+    <template #body>
+      <MenuFormAddDiscount
+        v-if="selectedProductForDiscount"
+        :product-id="selectedProductForDiscount.id"
+        :product-name="selectedProductForDiscount.name"
+        :loading="isSubmittingDiscount"
+        @submit="handleAddDiscount"
+        @cancel="isDiscountModalOpen = false"
+      />
+    </template>
+  </UModal>
+
+  <!-- Mobile FAB speed-dial -->
+  <KantusFabSpeedDial
+    :actions="[
+      { key: 'product',  label: 'Nuevo producto',  icon: 'i-lucide-utensils',    color: 'primary', onClick: () => { isModalOpen = true } },
+      { key: 'category', label: 'Nueva categoría', icon: 'i-lucide-folder-plus', color: 'info',    onClick: () => { isCategoryModalOpen = true } }
+    ]"
+  />
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import type { Category, Product } from '~/types'
+import type { Category, Product, RecipeRow } from '~/types'
 import type { ProductRequest, DiscountRequest, CategoryRequest } from '~/utils/validations'
+
+definePageMeta({ layout: 'admin' })
 
 const toast = useToast()
 
 const { useFindAllCategories, useCreateCategory, useUpdateCategory, useActivateCategory, useDeactivateCategory } = useCategories()
 const { useFindAllProducts, useCreateProduct, useUpdateProduct, useActivateProduct, useDeactivateProduct } = useProducts()
+const { useFindAllProductsInventory } = useInventory()
+const { useSaveRecipe } = useRecipe()
 
 const { data: categories } = useFindAllCategories()
 const { data: products } = useFindAllProducts()
+const { data: ingredients } = useFindAllProductsInventory()
 
 const createCategoryMutation = useCreateCategory()
 const updateCategoryMutation = useUpdateCategory()
@@ -193,6 +222,7 @@ const createProductMutation = useCreateProduct()
 const updateProductMutation = useUpdateProduct()
 const activateProductMutation = useActivateProduct()
 const deactivateProductMutation = useDeactivateProduct()
+const saveRecipeMutation = useSaveRecipe()
 
 // ── Filtros ──────────────────────────────────────────────────────
 const activeCategoryId = ref<number | null>(null)
@@ -282,10 +312,16 @@ async function handleCreate(data: ProductRequest) {
   finally { isSubmitting.value = false }
 }
 
-async function handleEdit(id: number, data: Partial<ProductRequest>) {
+async function handleEdit(id: number, data: Partial<ProductRequest>, recipe: RecipeRow[]) {
   isSubmitting.value = true
   try {
     await updateProductMutation.mutateAsync({ id, data: data as any })
+    // Guardar receta en paralelo (no bloquea si falla)
+    try {
+      await saveRecipeMutation.mutateAsync({ productId: id, rows: recipe })
+    } catch {
+      toast.add({ title: 'Producto actualizado, pero hubo un error al guardar la receta', color: 'warning' })
+    }
     isEditModalOpen.value = false
     toast.add({ title: 'Producto actualizado', color: 'success' })
   } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }

@@ -6,51 +6,53 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
-          <UModal v-model:open="isModalOpen" title="Agregar Empleado">
-            <UButton icon="i-lucide-user-plus" color="primary">
-              Agregar Empleado
-            </UButton>
-            <template #body>
-              <EmployeeFormAddEmployee :loading="isSubmitting" @submit="handleCreate" @cancel="isModalOpen = false" />
-            </template>
-          </UModal>
+          <UButton
+            class="hidden sm:inline-flex"
+            icon="i-lucide-user-plus"
+            color="primary"
+            @click="isModalOpen = true"
+          >
+            Agregar empleado
+          </UButton>
         </template>
       </UDashboardNavbar>
     </template>
 
     <template #body>
-      <div class="flex flex-col gap-5 pb-6">
+      <div class="flex flex-col gap-5 pb-24 sm:pb-6 px-3 sm:px-4">
 
-        <!-- Barra de búsqueda -->
+        <!-- Barra de búsqueda (full-width en móvil) -->
         <UInput
           v-model="search"
           icon="i-lucide-search"
           placeholder="Buscar por nombre o DNI…"
-          class="max-w-sm"
-          :ui="{ base: 'rounded-lg' }"
+          class="w-full sm:max-w-sm"
+          :ui="{ base: 'rounded-xl' }"
           @input="activeTab = 'todos'"
         />
 
-        <!-- Tabs por rol -->
-        <div class="flex gap-2 flex-wrap">
-          <button
-            v-for="tab in tabs"
-            :key="tab.key"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all border"
-            :class="activeTab === tab.key
-              ? 'bg-primary text-white border-primary shadow-sm'
-              : 'bg-elevated/50 text-muted border-default hover:border-primary/40 hover:text-default'"
-            @click="activeTab = tab.key"
-          >
-            <UIcon :name="tab.icon" class="w-3.5 h-3.5" />
-            {{ tab.label }}
-            <span
-              class="ml-0.5 px-1.5 py-0.5 rounded-full text-xs font-semibold"
-              :class="activeTab === tab.key ? 'bg-white/20' : 'bg-elevated text-muted'"
+        <!-- Tabs por rol (scroll horizontal en móvil) -->
+        <div class="-mx-3 sm:mx-0 px-3 sm:px-0 overflow-x-auto scrollbar-none">
+          <div class="flex gap-2 min-w-max sm:flex-wrap">
+            <button
+              v-for="tab in tabs"
+              :key="tab.key"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border whitespace-nowrap shrink-0"
+              :class="activeTab === tab.key
+                ? 'bg-primary text-white border-primary shadow-md shadow-orange-900/20'
+                : 'bg-elevated/50 text-muted border-default hover:border-primary/40 hover:text-default'"
+              @click="activeTab = tab.key"
             >
-              {{ countByRole(tab.key) }}
-            </span>
-          </button>
+              <UIcon :name="tab.icon" class="w-3.5 h-3.5" />
+              {{ tab.label }}
+              <span
+                class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums"
+                :class="activeTab === tab.key ? 'bg-white/25' : 'bg-elevated text-muted'"
+              >
+                {{ countByRole(tab.key) }}
+              </span>
+            </button>
+          </div>
         </div>
 
         <!-- Loading -->
@@ -121,27 +123,49 @@
         </div>
       </div>
 
-      <!-- Modal asignar usuario -->
-      <UModal v-model:open="isAssignModalOpen" title="Asignar Usuario">
-        <template #body>
-          <EmployeeFormAssignUser
-            v-if="selectedEmployee"
-            :employee-id="selectedEmployee.id"
-            :employee-name="`${selectedEmployee.name} ${selectedEmployee.lastname}`"
-            :loading="isSubmitting"
-            @submit="handleAssignUser"
-            @cancel="isAssignModalOpen = false"
-          />
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
+
+  <!-- Modal agregar empleado -->
+  <UModal v-model:open="isModalOpen" title="Agregar empleado">
+    <template #body>
+      <EmployeeFormAddEmployee
+        :loading="isSubmitting"
+        @submit="handleCreate"
+        @cancel="isModalOpen = false"
+      />
+    </template>
+  </UModal>
+
+  <!-- Modal asignar usuario -->
+  <UModal v-model:open="isAssignModalOpen" title="Asignar usuario">
+    <template #body>
+      <EmployeeFormAssignUser
+        v-if="selectedEmployee"
+        :employee-id="selectedEmployee.id"
+        :employee-name="`${selectedEmployee.name} ${selectedEmployee.lastname}`"
+        :loading="isSubmitting"
+        @submit="handleAssignUser"
+        @cancel="isAssignModalOpen = false"
+      />
+    </template>
+  </UModal>
+
+  <!-- Mobile FAB -->
+  <KantusFab
+    icon="i-lucide-user-plus"
+    label="Empleado"
+    aria-label="Agregar empleado"
+    @click="isModalOpen = true"
+  />
 </template>
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue'
 import type { Employee, EmployeePosition, ContractType } from '~/types'
 import type { EmployeeWithUserRequest, AssignUserRequest } from '~/utils/validations'
+
+definePageMeta({ layout: 'admin' })
 
 const toast = useToast()
 

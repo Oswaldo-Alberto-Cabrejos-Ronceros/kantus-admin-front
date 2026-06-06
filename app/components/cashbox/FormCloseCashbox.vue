@@ -1,74 +1,5 @@
-<template>
-  <UForm
-    :schema="closeCashboxSchema"
-    :state="state"
-    class="flex flex-col gap-4"
-    @submit="onSubmit"
-  >
-    <!-- Resumen del sistema para que el cajero compare mientras cuenta el efectivo -->
-    <div class="rounded-lg border border-default bg-elevated/40 p-4 flex flex-col gap-2 text-sm">
-      <p class="font-semibold text-highlighted mb-1">Resumen del sistema</p>
-      <div class="flex justify-between">
-        <span class="text-muted">Monto de apertura</span>
-        <span class="font-medium">S/ {{ fmt(openingAmount) }}</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="text-muted">Ventas cobradas</span>
-        <span class="font-medium text-success">+ S/ {{ fmt(collectedSales) }}</span>
-      </div>
-      <div class="flex justify-between">
-        <span class="text-muted">Vueltos entregados</span>
-        <span class="font-medium text-error">− S/ {{ fmt(totalEgresos) }}</span>
-      </div>
-      <div class="flex justify-between border-t border-default pt-2 mt-1">
-        <span class="font-semibold text-highlighted">Saldo esperado en caja</span>
-        <span class="text-lg font-bold text-primary">S/ {{ fmt(currentBalance) }}</span>
-      </div>
-    </div>
-
-    <UFormField label="Efectivo contado físicamente (S/)" name="closingAmount">
-      <UInput
-        v-model.number="state.closingAmount"
-        type="number"
-        min="0"
-        step="0.01"
-        :placeholder="`Sistema espera: S/ ${fmt(currentBalance)}`"
-        class="w-full"
-      />
-    </UFormField>
-
-    <!-- Diferencia en tiempo real -->
-    <div
-      v-if="state.closingAmount !== undefined && state.closingAmount !== null"
-      :class="[
-        'rounded-lg px-4 py-3 flex justify-between items-center text-sm font-medium',
-        diferencia === 0
-          ? 'bg-success/10 border border-success/30 text-success'
-          : diferencia > 0
-            ? 'bg-info/10 border border-info/30 text-info'
-            : 'bg-error/10 border border-error/30 text-error'
-      ]"
-    >
-      <span>{{ diferencia === 0 ? 'Sin diferencias' : diferencia > 0 ? 'Sobrante' : 'Faltante' }}</span>
-      <span class="text-base font-bold">
-        {{ diferencia >= 0 ? '+' : '' }}S/ {{ fmt(Math.abs(diferencia)) }}
-      </span>
-    </div>
-
-    <div class="flex justify-end gap-3 mt-2">
-      <UButton color="neutral" variant="ghost" @click="$emit('cancel')">
-        Cancelar
-      </UButton>
-      <UButton type="submit" color="primary" :loading="loading">
-        Cerrar Caja
-      </UButton>
-    </div>
-  </UForm>
-</template>
-
 <script lang="ts" setup>
 import { reactive, computed } from 'vue'
-import type { FormSubmitEvent } from '@nuxt/ui'
 import { closeCashboxSchema, type CloseCashboxRequest } from '~/utils/validations'
 
 const props = defineProps<{
@@ -81,7 +12,11 @@ const props = defineProps<{
 
 const emit = defineEmits<{ (e: 'submit', data: CloseCashboxRequest): void; (e: 'cancel'): void }>()
 
-const state = reactive<Partial<CloseCashboxRequest>>({ closingAmount: undefined })
+const state = reactive<CloseCashboxRequest>({
+  closingAmount: undefined as unknown as number
+})
+
+const { errorOf, touch, touchAll, validate } = useKantusForm(closeCashboxSchema, state)
 
 const diferencia = computed(() => {
   if (state.closingAmount == null) return 0
@@ -92,7 +27,102 @@ function fmt(value?: number) {
   return (value ?? 0).toFixed(2)
 }
 
-async function onSubmit(event: FormSubmitEvent<CloseCashboxRequest>) {
-  emit('submit', event.data)
+function onSubmit() {
+  touchAll()
+  if (!validate()) return
+  emit('submit', { ...state })
 }
 </script>
+
+<template>
+  <form class="flex flex-col gap-4" @submit.prevent="onSubmit">
+    <!-- System summary -->
+    <div class="rounded-xl border border-default/40 bg-elevated/40 p-4 flex flex-col gap-2 text-sm">
+      <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted mb-1">
+        Resumen del sistema
+      </p>
+      <div class="flex justify-between">
+        <span class="text-muted">Apertura</span>
+        <span class="font-semibold">S/ {{ fmt(openingAmount) }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-muted">Ventas cobradas</span>
+        <span class="font-semibold text-success">+ S/ {{ fmt(collectedSales) }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-muted">Vueltos entregados</span>
+        <span class="font-semibold text-error">− S/ {{ fmt(totalEgresos) }}</span>
+      </div>
+      <div class="flex justify-between border-t border-default/40 pt-2 mt-1">
+        <span class="font-semibold text-highlighted">Saldo esperado</span>
+        <span class="text-lg font-extrabold text-ember-gradient">S/ {{ fmt(currentBalance) }}</span>
+      </div>
+    </div>
+
+    <KantusInput
+      v-model="state.closingAmount"
+      label="Efectivo contado físicamente (S/)"
+      type="number"
+      inputmode="decimal"
+      icon="i-lucide-coins"
+      :step="0.5"
+      :min="0"
+      :placeholder="`Sistema espera: S/ ${fmt(currentBalance)}`"
+      required
+      :error="errorOf('closingAmount')"
+      @blur="touch('closingAmount')"
+    />
+
+    <!-- Real-time difference -->
+    <Transition
+      enter-active-class="transition-all duration-300"
+      enter-from-class="opacity-0 -translate-y-1"
+      enter-to-class="opacity-100 translate-y-0"
+    >
+      <div
+        v-if="state.closingAmount !== undefined && state.closingAmount !== null"
+        :class="[
+          'rounded-xl px-4 py-3 flex justify-between items-center text-sm font-semibold ring-1',
+          diferencia === 0
+            ? 'bg-success/10 ring-success/30 text-success'
+            : diferencia > 0
+              ? 'bg-info/10 ring-info/30 text-info'
+              : 'bg-error/10 ring-error/30 text-error'
+        ]"
+      >
+        <span class="flex items-center gap-2">
+          <UIcon
+            :name="diferencia === 0
+              ? 'i-lucide-check-circle-2'
+              : diferencia > 0
+                ? 'i-lucide-trending-up'
+                : 'i-lucide-trending-down'"
+            class="h-4 w-4"
+          />
+          {{ diferencia === 0 ? 'Cuadre perfecto' : diferencia > 0 ? 'Sobrante' : 'Faltante' }}
+        </span>
+        <span class="text-base font-extrabold tabular-nums">
+          {{ diferencia >= 0 ? '+' : '' }}S/ {{ fmt(Math.abs(diferencia)) }}
+        </span>
+      </div>
+    </Transition>
+
+    <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-2">
+      <button type="button" class="kantus-btn-ghost" @click="$emit('cancel')">
+        Cancelar
+      </button>
+      <button
+        v-motion
+        :hovered="{ scale: 1.015 }"
+        :tapped="{ scale: 0.97 }"
+        type="submit"
+        :disabled="loading"
+        class="kantus-btn-primary shimmer-on-hover"
+      >
+        <UIcon v-if="loading" name="i-lucide-loader-2" class="h-4 w-4 animate-spin" />
+        <UIcon v-else name="i-lucide-lock" class="h-4 w-4" />
+        Cerrar caja
+      </button>
+    </div>
+  </form>
+</template>

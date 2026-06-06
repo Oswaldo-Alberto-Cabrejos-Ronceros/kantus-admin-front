@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { eachDayOfInterval, eachWeekOfInterval, eachMonthOfInterval, format } from 'date-fns'
+import { format, parseISO } from 'date-fns'
 import { VisXYContainer, VisLine, VisAxis, VisArea, VisCrosshair, VisTooltip } from '@unovis/vue'
 import type { Period, Range } from '~/types'
 
@@ -17,95 +17,144 @@ type DataRecord = {
 
 const { width } = useElementSize(cardRef)
 
-const data = ref<DataRecord[]>([])
+// ── Datos reales del API ──────────────────────────────────────────────────────
+const { useChart } = useDashboard()
 
-watch([() => props.period, () => props.range], () => {
-  const dates = ({
-    daily: eachDayOfInterval,
-    weekly: eachWeekOfInterval,
-    monthly: eachMonthOfInterval
-  } as Record<Period, typeof eachDayOfInterval>)[props.period](props.range)
+const startStr = computed(() => format(props.range.start, 'yyyy-MM-dd'))
+const endStr   = computed(() => format(props.range.end,   'yyyy-MM-dd'))
 
-  const min = 1000
-  const max = 10000
+const { data: chartPoints, isPending: chartLoading } = useChart(startStr, endStr)
 
-  data.value = dates.map(date => ({ date, amount: Math.floor(Math.random() * (max - min + 1)) + min }))
-}, { immediate: true })
+const data = computed<DataRecord[]>(() => {
+  if (!chartPoints.value?.length) return []
+  return chartPoints.value.map(p => ({
+    date:   parseISO(p.date),
+    amount: p.total
+  }))
+})
 
 const x = (_: DataRecord, i: number) => i
 const y = (d: DataRecord) => d.amount
 
-const total = computed(() => data.value.reduce((acc: number, { amount }) => acc + amount, 0))
+const total = computed(() => data.value.reduce((acc, { amount }) => acc + amount, 0))
 
-const formatNumber = new Intl.NumberFormat('en', { style: 'currency', currency: 'PEN', maximumFractionDigits: 0 }).format
+const formatDateLabel = (date: Date): string =>
+  props.period === 'monthly'
+    ? format(date, 'MMM yyyy')
+    : format(date, 'd MMM')
 
-const formatDate = (date: Date): string => {
-  return ({
-    daily: format(date, 'd MMM'),
-    weekly: format(date, 'd MMM'),
-    monthly: format(date, 'MMM yyy')
-  })[props.period]
-}
+const formatNumber = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', maximumFractionDigits: 0 }).format
 
 const xTicks = (i: number) => {
-  if (i === 0 || i === data.value.length - 1 || !data.value[i]) {
-    return ''
-  }
-
-  return formatDate(data.value[i].date)
+  if (!data.value[i] || (i !== 0 && i !== data.value.length - 1 && i % Math.max(1, Math.floor(data.value.length / 6)) !== 0)) return ''
+  return formatDateLabel(data.value[i].date)
 }
 
-const template = (d: DataRecord) => `${formatDate(d.date)}: ${formatNumber(d.amount)}`
+const template = (d: DataRecord) => `${formatDateLabel(d.date)}: ${formatNumber(d.amount)}`
 </script>
 
 <template>
-  <UCard ref="cardRef" :ui="{ root: 'overflow-visible', body: '!px-0 !pt-0 !pb-3' }">
-    <template #header>
+  <div
+    ref="cardRef"
+    v-motion
+    :initial="{ opacity: 0, y: 24 }"
+    :visible-once="{ opacity: 1, y: 0, transition: { duration: 550, delay: 200 } }"
+    class="kantus-chart relative overflow-hidden rounded-2xl border border-default/60"
+  >
+    <!-- Decorative ambient gradient -->
+    <span class="absolute inset-0 pointer-events-none gradient-ember-soft opacity-60" />
+    <span class="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
+
+    <!-- Header -->
+    <div class="relative flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-default/40">
       <div>
-        <p class="text-xs text-muted uppercase mb-1.5">
-          Ventas
+        <p class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] uppercase text-muted mb-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary status-dot bg-primary/70" />
+          Ventas del periodo
         </p>
-        <p class="text-3xl text-highlighted font-semibold">
-          {{ formatNumber(total) }}
+        <p class="text-4xl font-extrabold leading-none">
+          <span class="text-ember-gradient">
+            <AnimatedCounter
+              :value="total"
+              prefix="S/ "
+              :decimals="0"
+            />
+          </span>
         </p>
       </div>
-    </template>
 
-    <VisXYContainer
-      :data="data"
-      :padding="{ top: 40 }"
-      class="h-96"
-      :width="width"
-    >
-      <VisLine
-        :x="x"
-        :y="y"
-        color="var(--ui-primary)"
-      />
-      <VisArea
-        :x="x"
-        :y="y"
-        color="var(--ui-primary)"
-        :opacity="0.1"
-      />
+      <div class="hidden sm:flex flex-col items-end gap-1">
+        <span class="text-[10px] font-medium tracking-widest uppercase text-dimmed">Periodo</span>
+        <span class="text-xs font-semibold text-toned capitalize">
+          {{ props.period === 'daily' ? 'Diario' : props.period === 'weekly' ? 'Semanal' : 'Mensual' }}
+        </span>
+      </div>
+    </div>
 
-      <VisAxis
-        type="x"
-        :x="x"
-        :tick-format="xTicks"
-      />
+    <!-- Chart -->
+    <div class="relative px-2 pb-4 pt-2">
+      <!-- Loading -->
+      <div v-if="chartLoading" class="h-80 sm:h-96 flex items-center justify-center gap-2 text-muted text-sm">
+        <UIcon name="i-lucide-loader-circle" class="w-5 h-5 animate-spin" />
+        Cargando datos…
+      </div>
+      <!-- Sin ventas -->
+      <div v-else-if="!data.length" class="h-80 sm:h-96 flex flex-col items-center justify-center gap-2 text-muted">
+        <UIcon name="i-lucide-chart-no-axes-column" class="w-10 h-10 opacity-25" />
+        <p class="text-sm">Sin ventas en este período</p>
+      </div>
+      <VisXYContainer
+        v-else
+        :data="data"
+        :padding="{ top: 40 }"
+        class="h-80 sm:h-96"
+        :width="width"
+      >
+        <VisArea
+          :x="x"
+          :y="y"
+          color="var(--ui-primary)"
+          :opacity="0.18"
+        />
+        <VisLine
+          :x="x"
+          :y="y"
+          color="var(--ui-primary)"
+        />
 
-      <VisCrosshair
-        color="var(--ui-primary)"
-        :template="template"
-      />
+        <VisAxis
+          type="x"
+          :x="x"
+          :tick-format="xTicks"
+        />
 
-      <VisTooltip />
-    </VisXYContainer>
-  </UCard>
+        <VisCrosshair
+          color="var(--ui-primary)"
+          :template="template"
+        />
+
+        <VisTooltip />
+      </VisXYContainer>
+    </div>
+  </div>
 </template>
 
 <style scoped>
+.kantus-chart {
+  background: var(--ui-bg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+:global(.dark) .kantus-chart {
+  background: rgba(28, 22, 14, 0.55);
+  box-shadow:
+    0 28px 60px -20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
 .unovis-xy-container {
   --vis-crosshair-line-stroke-color: var(--ui-primary);
   --vis-crosshair-circle-stroke-color: var(--ui-bg);

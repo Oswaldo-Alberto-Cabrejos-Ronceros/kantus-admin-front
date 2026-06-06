@@ -40,7 +40,7 @@
           <!-- Búsqueda por código -->
           <div class="flex-1 min-w-[200px]">
             <UInput
-              v-model="filters.codigo"
+              v-model="inputCodigo"
               placeholder="Buscar por código de venta…"
               icon="i-lucide-search"
               :ui="{ base: 'w-full' }"
@@ -137,14 +137,14 @@
 </template>
 
 <script lang="ts" setup>
-import { h, resolveComponent, withCtx, createTextVNode, computed, reactive, ref } from 'vue'
+import { h, resolveComponent, computed, reactive, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
 import type { Sale } from '~/types'
 import type { SaleFilters } from '~/composables/useSales'
 
 definePageMeta({ layout: 'admin' })
 
-const UBadge = resolveComponent('UBadge')
+const UIcon = resolveComponent('UIcon')
 const config = useRuntimeConfig()
 const backendUrl = (config.public as any).apiBaseUrl ?? 'http://localhost:8080'
 
@@ -159,6 +159,8 @@ const filters = reactive<SaleFilters & { page: number }>({
   page: 0,
   size: 20
 })
+// Ref separado para el input — solo actualiza filters.codigo tras 400ms de inactividad
+const inputCodigo = ref('')
 const activeDateFilter = ref<string | null>(null)
 
 // ── Búsqueda paginada ────────────────────────────────────────────
@@ -202,8 +204,8 @@ const methodBreakdown = computed(() => {
 })
 
 // ── Opciones de filtros ──────────────────────────────────────────
+// Nota: Reka UI prohíbe value='' en SelectItem — el placeholder maneja el estado vacío
 const metodoOptions = [
-  { label: 'Todos los métodos', value: '' },
   { label: 'Efectivo', value: 'EFECTIVO' },
   { label: 'Yape', value: 'YAPE' },
   { label: 'Tarjeta', value: 'TARJETA' },
@@ -249,6 +251,7 @@ function applyDateFilter(key: string) {
 function clearFilters() {
   filters.metodo = undefined
   filters.codigo = ''
+  inputCodigo.value = ''
   filters.startDate = undefined
   filters.endDate = undefined
   filters.page = 0
@@ -262,7 +265,10 @@ function resetPage() {
 let searchTimer: ReturnType<typeof setTimeout> | null = null
 function debouncedSearch() {
   if (searchTimer) clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => { filters.page = 0 }, 400)
+  searchTimer = setTimeout(() => {
+    filters.codigo = inputCodigo.value
+    filters.page = 0
+  }, 400)
 }
 
 // ── Helpers de render ────────────────────────────────────────────
@@ -270,11 +276,12 @@ function fmt(value?: number) {
   return new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value ?? 0)
 }
 
-const metodoBadgeColor: Record<string, string> = {
-  EFECTIVO: 'success',
-  YAPE: 'secondary',
-  TARJETA: 'primary',
-  MERCADO_PAGO: 'warning'
+// Clases de color por método — evita usar UBadge con slot en cell renderers (warning Vue)
+const metodoBadgeClass: Record<string, string> = {
+  EFECTIVO: 'bg-success/10 text-success ring-success/25',
+  YAPE: 'bg-secondary/10 text-secondary ring-secondary/25',
+  TARJETA: 'bg-primary/10 text-primary ring-primary/25',
+  MERCADO_PAGO: 'bg-warning/10 text-warning ring-warning/25'
 }
 const metodoLabel: Record<string, string> = {
   EFECTIVO: 'Efectivo',
@@ -298,10 +305,9 @@ const columns = computed<TableColumn<Sale>[]>(() => [
   {
     id: 'metodo',
     header: 'Método',
-    cell: ({ row }) => h(UBadge,
-      { color: metodoBadgeColor[row.original.metodo] ?? 'neutral', variant: 'subtle', size: 'xs' },
-      { default: withCtx(() => [createTextVNode(metodoLabel[row.original.metodo] ?? row.original.metodo)]) }
-    )
+    cell: ({ row }) => h('span', {
+      class: `font-medium inline-flex items-center text-[11px] px-1.5 py-0.5 rounded-md ring ring-inset ${metodoBadgeClass[row.original.metodo] ?? 'bg-neutral-500/10 text-neutral-500 ring-neutral-500/25'}`
+    }, metodoLabel[row.original.metodo] ?? row.original.metodo)
   },
   {
     accessorKey: 'orderCode',
@@ -325,7 +331,7 @@ const columns = computed<TableColumn<Sale>[]>(() => [
         return h('a',
           { href: url, target: '_blank', class: 'inline-flex items-center gap-1 text-xs text-primary hover:underline' },
           [
-            h(resolveComponent('UIcon'), { name: 'i-lucide-receipt', class: 'w-3.5 h-3.5' }),
+            h(UIcon, { name: 'i-lucide-receipt', class: 'w-3.5 h-3.5' }),
             'Ver'
           ]
         )
@@ -336,7 +342,7 @@ const columns = computed<TableColumn<Sale>[]>(() => [
         return h('a',
           { href: url, target: '_blank', class: 'inline-flex items-center gap-1 text-xs text-muted hover:text-primary hover:underline' },
           [
-            h(resolveComponent('UIcon'), { name: 'i-lucide-receipt', class: 'w-3.5 h-3.5' }),
+            h(UIcon, { name: 'i-lucide-receipt', class: 'w-3.5 h-3.5' }),
             'Buscar'
           ]
         )
