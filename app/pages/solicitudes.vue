@@ -277,7 +277,11 @@ function formatDate(date: string | Date | undefined): string {
 }
 
 function parsePayload(payload: string): RecipeChangePayloadItem[] {
-  try { return JSON.parse(payload) } catch { return [] }
+  try {
+    return JSON.parse(payload)
+  } catch {
+    return []
+  }
 }
 
 function getIngredientLabel(ingredientId: number): string {

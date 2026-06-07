@@ -87,14 +87,14 @@ const getNextStatusValue = (status: string): 'Pendiente' | 'Camino' | 'Entregado
 const state = reactive<ProcessDeliveryOrderRequest>({
   orderId: props.order.id,
   status: getNextStatusValue(props.order.status),
-  paymentMethod: (props.order.paymentMethod ?? 'EFECTIVO') as any,
+  paymentMethod: (props.order.paymentMethod ?? 'EFECTIVO') as ProcessDeliveryOrderRequest['paymentMethod'],
   amountReceived: undefined
 })
 
 watch(() => props.order, (o) => {
   state.orderId = o.id
   state.status = getNextStatusValue(o.status)
-  state.paymentMethod = (o.paymentMethod ?? 'EFECTIVO') as any
+  state.paymentMethod = (o.paymentMethod ?? 'EFECTIVO') as ProcessDeliveryOrderRequest['paymentMethod']
   state.amountReceived = undefined
 })
 

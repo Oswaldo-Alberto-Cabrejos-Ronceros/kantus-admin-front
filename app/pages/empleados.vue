@@ -240,8 +240,9 @@ const BADGE_COLORS: Record<EmployeePosition, string> = {
   Cashier: 'success',
   Delivery: 'warning'
 }
-function roleBadgeColor(pos: EmployeePosition): any {
-  return BADGE_COLORS[pos] ?? 'neutral'
+type UiColor = 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error' | 'neutral'
+function roleBadgeColor(pos: EmployeePosition): UiColor {
+  return (BADGE_COLORS[pos] ?? 'neutral') as UiColor
 }
 
 const ROLE_LABELS: Record<EmployeePosition, string> = {

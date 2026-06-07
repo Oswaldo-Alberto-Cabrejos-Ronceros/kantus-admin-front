@@ -181,7 +181,7 @@ const props = defineProps<{
 }>()
 
 const config = useRuntimeConfig()
-const backendUrl = computed(() => props.backendUrl ?? (config.public as any).apiBaseUrl ?? 'http://localhost:8080')
+const backendUrl = computed(() => props.backendUrl ?? config.public.apiBaseUrl ?? 'http://localhost:8080')
 
 // ── Expand state ─────────────────────────────────────────────────
 const expandedIds = ref<Set<string>>(new Set())

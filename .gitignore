@@ -28,3 +28,4 @@ logs
 
 #claude
 .claude
+.agents/

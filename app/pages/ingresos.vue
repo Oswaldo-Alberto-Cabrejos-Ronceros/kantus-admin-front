@@ -146,7 +146,7 @@ definePageMeta({ layout: 'admin' })
 
 const UIcon = resolveComponent('UIcon')
 const config = useRuntimeConfig()
-const backendUrl = (config.public as any).apiBaseUrl ?? 'http://localhost:8080'
+const backendUrl = config.public.apiBaseUrl ?? 'http://localhost:8080'
 
 const { useSearchSales, useFindLatestSales } = useSales()
 

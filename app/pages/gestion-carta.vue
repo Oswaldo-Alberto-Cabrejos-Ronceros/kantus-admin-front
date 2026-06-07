@@ -294,9 +294,11 @@ async function handleEditCategory(id: number, data: CategoryRequest) {
 
 async function toggleCategoryStatus(category: Category) {
   try {
-    category.status
-      ? await deactivateCategoryMutation.mutateAsync(category.id)
-      : await activateCategoryMutation.mutateAsync(category.id)
+    if (category.status) {
+      await deactivateCategoryMutation.mutateAsync(category.id)
+    } else {
+      await activateCategoryMutation.mutateAsync(category.id)
+    }
     toast.add({ title: category.status ? 'Categoría desactivada' : 'Categoría activada', color: 'success' })
   } catch { toast.add({ title: 'Error al cambiar estado', color: 'error' }) }
 }
@@ -314,7 +316,7 @@ async function handleCreate(data: ProductRequest) {
 async function handleEdit(id: number, data: Partial<ProductRequest>, recipe: RecipeRow[]) {
   isSubmitting.value = true
   try {
-    await updateProductMutation.mutateAsync({ id, data: data as any })
+    await updateProductMutation.mutateAsync({ id, data: data as Partial<Product> })
     // Guardar receta en paralelo (no bloquea si falla)
     try {
       await saveRecipeMutation.mutateAsync({ productId: id, rows: recipe })
@@ -335,9 +337,11 @@ async function handleDeleteProduct(product: Product) {
 
 async function toggleProductStatus(product: Product) {
   try {
-    product.status
-      ? await deactivateProductMutation.mutateAsync(Number(product.id))
-      : await activateProductMutation.mutateAsync(Number(product.id))
+    if (product.status) {
+      await deactivateProductMutation.mutateAsync(Number(product.id))
+    } else {
+      await activateProductMutation.mutateAsync(Number(product.id))
+    }
   } catch { toast.add({ title: 'Error al cambiar estado', color: 'error' }) }
 }
 

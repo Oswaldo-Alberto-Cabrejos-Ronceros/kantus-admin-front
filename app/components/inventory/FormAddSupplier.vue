@@ -18,7 +18,13 @@ const state = reactive<SupplierRequest>({
 })
 
 watch(() => props.initialData, (d) => {
-  if (d) { state.nombre = d.nombre; state.ruc = d.ruc; state.contacto = d.contacto; state.email = d.email; state.telefono = d.telefono }
+  if (d) {
+    state.nombre = d.nombre
+    state.ruc = d.ruc
+    state.contacto = d.contacto
+    state.email = d.email
+    state.telefono = d.telefono
+  }
 }, { immediate: true })
 
 const { errorOf, touch, touchAll, validate } = useKantusForm(supplierSchema, state)

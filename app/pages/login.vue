@@ -19,7 +19,10 @@ const touched = ref<{ email?: boolean, password?: boolean }>({})
 
 function validate(): boolean {
   const result = loginSchema.safeParse({ email: email.value, password: password.value })
-  if (result.success) { errors.value = {}; return true }
+  if (result.success) {
+    errors.value = {}
+    return true
+  }
   errors.value = {}
   for (const issue of (result.error as z.ZodError).issues) {
     const key = issue.path[0] as 'email' | 'password'
@@ -58,8 +61,14 @@ const emailTouched = ref(false)
 
 function validateRecoveryEmail(): boolean {
   const trimmed = recoveryEmail.value.trim()
-  if (!trimmed) { emailError.value = 'El correo es obligatorio'; return false }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) { emailError.value = 'Formato inválido'; return false }
+  if (!trimmed) {
+    emailError.value = 'El correo es obligatorio'
+    return false
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    emailError.value = 'Formato inválido'
+    return false
+  }
   emailError.value = ''
   return true
 }
@@ -162,8 +171,9 @@ async function resetPassword() {
       }
     })
     step.value = 'done'
-  } catch (err: any) {
-    const msg = err?.response?.data?.message ?? err?.data?.message ?? ''
+  } catch (err) {
+    const e = err as { response?: { data?: { message?: string } }, data?: { message?: string } }
+    const msg = e?.response?.data?.message ?? e?.data?.message ?? ''
     codeError.value = msg || 'Código inválido o expirado. Verifica e intenta de nuevo.'
   } finally {
     resetting.value = false

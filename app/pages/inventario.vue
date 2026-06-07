@@ -984,7 +984,8 @@
 <script lang="ts" setup>
 import { h, resolveComponent, computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import type { ProductInventory, MovementInventory, CategoryInventory, Supplier, InventoryReportMovementSummary } from '~/types'
+import type ExcelJS from 'exceljs'
+import type { ProductInventory, MovementInventory, CategoryInventory, Supplier, InventoryReport, InventoryReportMovementSummary, InventoryReportCategorySummary, InventoryReportSupplierSummary } from '~/types'
 import type { MovementInventoryRequest, ProductInventoryRequest, CategoryInventoryRequest, SupplierRequest } from '~/utils/validations'
 import { client } from '~/api/client.gen'
 
@@ -1034,7 +1035,7 @@ const search = ref('')
 
 // ── Vista de reposición por proveedor ────────────────────────────────────────
 const reposicionBySupplier = computed(() => {
-  const lowStock = (products.value ?? []).filter(p => (p as any).stockBajo)
+  const lowStock = (products.value ?? []).filter(p => p.stockBajo)
   if (!lowStock.length) return []
 
   const bySupplier = new Map<string, { supplierId: number | null, items: typeof lowStock }>()
@@ -1131,7 +1132,7 @@ const visibleProducts = computed(() => {
 })
 
 const visibleLowStockCount = computed(() =>
-  visibleProducts.value.filter(p => (p as any).stockBajo).length
+  visibleProducts.value.filter(p => p.stockBajo).length
 )
 
 // ── Tabs ─────────────────────────────────────────────────────────────────────
@@ -1158,7 +1159,7 @@ async function loadExcelJS() {
   // Carga diferida desde la dependencia local (Vite usa el bundle de navegador
   // declarado en el campo `browser` de exceljs). Sin CDN externo ni script inyectado.
   const mod = await import('exceljs')
-  return (mod as any).default ?? mod
+  return mod.default ?? mod
 }
 
 async function exportReportToExcel() {
@@ -1176,7 +1177,7 @@ async function exportReportToExcel() {
     const allReports = await Promise.all(
       PERIOD_KEYS.map(async (p) => {
         const res = await client.get({ url: `/api/inventory-movements/report?period=${p}` })
-        return (res as any).data as typeof report.value
+        return res.data as typeof report.value
       })
     )
 
@@ -1184,35 +1185,35 @@ async function exportReportToExcel() {
     const BORDER_THIN = (argb = 'FFD1D5DB') => ({ style: 'thin' as const, color: { argb } })
     const BORDERS_ALL = (argb = 'FFD1D5DB') => ({ top: BORDER_THIN(argb), bottom: BORDER_THIN(argb), left: BORDER_THIN(argb), right: BORDER_THIN(argb) })
 
-    function styleTitle(cell: any, bgArgb = 'FFF59E0B') {
+    function styleTitle(cell: ExcelJS.Cell, bgArgb = 'FFF59E0B') {
       cell.font = { name: 'Calibri', bold: true, size: 16, color: { argb: 'FFFFFFFF' } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bgArgb } }
       cell.alignment = { vertical: 'middle', horizontal: 'left' }
     }
-    function styleSubtitle(cell: any) {
+    function styleSubtitle(cell: ExcelJS.Cell) {
       cell.font = { name: 'Calibri', size: 10, italic: true, color: { argb: 'FF6B7280' } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF7ED' } }
       cell.alignment = { vertical: 'middle', horizontal: 'left' }
     }
-    function styleColHeader(cell: any, bgArgb = 'FFF59E0B') {
+    function styleColHeader(cell: ExcelJS.Cell, bgArgb = 'FFF59E0B') {
       cell.font = { name: 'Calibri', bold: true, size: 10, color: { argb: 'FFFFFFFF' } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bgArgb } }
       cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }
       cell.border = BORDERS_ALL(bgArgb)
     }
-    function styleData(cell: any, align: 'left' | 'center' | 'right' = 'left', alt = false, bold = false) {
+    function styleData(cell: ExcelJS.Cell, align: 'left' | 'center' | 'right' = 'left', alt = false, bold = false) {
       cell.font = { name: 'Calibri', size: 10, bold, color: { argb: 'FF111827' } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: alt ? 'FFFFF7ED' : 'FFFFFFFF' } }
       cell.alignment = { vertical: 'middle', horizontal: align }
       cell.border = BORDERS_ALL()
     }
-    function styleNum(cell: any, colorArgb: string, alt = false) {
+    function styleNum(cell: ExcelJS.Cell, colorArgb: string, alt = false) {
       cell.font = { name: 'Calibri', bold: true, size: 11, color: { argb: colorArgb } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: alt ? 'FFFFF7ED' : 'FFFFFFFF' } }
       cell.alignment = { vertical: 'middle', horizontal: 'center' }
       cell.border = BORDERS_ALL()
     }
-    function styleBadge(cell: any, type: 'ok' | 'warn' | 'error') {
+    function styleBadge(cell: ExcelJS.Cell, type: 'ok' | 'warn' | 'error') {
       const map = {
         ok: { font: 'FF065F46', bg: 'FFD1FAE5', border: 'FF6EE7B7' },
         warn: { font: 'FF92400E', bg: 'FFFEF3C7', border: 'FFFCD34D' },
@@ -1224,7 +1225,7 @@ async function exportReportToExcel() {
       cell.alignment = { vertical: 'middle', horizontal: 'center' }
       cell.border = BORDERS_ALL(m.border)
     }
-    function styleSectionHeader(cell: any) {
+    function styleSectionHeader(cell: ExcelJS.Cell) {
       cell.font = { name: 'Calibri', bold: true, size: 11, color: { argb: 'FFFFFFFF' } }
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF374151' } }
       cell.alignment = { vertical: 'middle', horizontal: 'left' }
@@ -1232,12 +1233,14 @@ async function exportReportToExcel() {
     }
 
     // ── Función para escribir una hoja de período ─────────────────────────────
-    function buildPeriodSheet(wb: any, rpt: any, label: string) {
+    function buildPeriodSheet(wb: ExcelJS.Workbook, rpt: InventoryReport | undefined, label: string) {
       if (!rpt) return
       const ws = wb.addWorksheet(label)
       ws.properties.defaultRowHeight = 18
       ws.getColumn(1).width = 30
-      ws.getColumn(2).width = 16; ws.getColumn(3).width = 16; ws.getColumn(4).width = 16
+      ws.getColumn(2).width = 16
+      ws.getColumn(3).width = 16
+      ws.getColumn(4).width = 16
       ws.getColumn(5).width = 14; ws.getColumn(6).width = 14
 
       let row = 1
@@ -1299,17 +1302,23 @@ async function exportReportToExcel() {
         ws.getRow(row).height = 20
         ws.getCell(row, 1).value = '  MOVIMIENTOS POR CATEGORÍA'
         styleSectionHeader(ws.getCell(row, 1))
-        for (let c = 2; c <= 5; c++) { ws.getCell(row, c).value = ''; styleSectionHeader(ws.getCell(row, c)) }
+        for (let c = 2; c <= 5; c++) {
+          ws.getCell(row, c).value = ''
+          styleSectionHeader(ws.getCell(row, c))
+        }
         ws.mergeCells(row, 1, row, 5)
         row++
 
         ws.getRow(row).height = 22
         const catHdrs = ['Categoría', 'N° Entradas', 'N° Salidas', 'N° Mermas', 'Cant. Merma']
         const catColors = ['FF374151', 'FF059669', 'FFDC2626', 'FFD97706', 'FFD97706']
-        catHdrs.forEach((h, i) => { ws.getCell(row, i + 1).value = h; styleColHeader(ws.getCell(row, i + 1), catColors[i]) })
+        catHdrs.forEach((h, i) => {
+          ws.getCell(row, i + 1).value = h
+          styleColHeader(ws.getCell(row, i + 1), catColors[i])
+        })
         row++
 
-        rpt.byCategory.forEach((cat: any, i: number) => {
+        rpt.byCategory.forEach((cat: InventoryReportCategorySummary, i: number) => {
           const alt = i % 2 === 1
           ws.getRow(row).height = 18
           ws.getCell(row, 1).value = cat.categoryName; styleData(ws.getCell(row, 1), 'left', alt)
@@ -1327,7 +1336,10 @@ async function exportReportToExcel() {
         ws.getRow(row).height = 20
         ws.getCell(row, 1).value = '  COMPRAS POR PROVEEDOR'
         styleSectionHeader(ws.getCell(row, 1))
-        for (let c = 2; c <= 3; c++) { ws.getCell(row, c).value = ''; styleSectionHeader(ws.getCell(row, c)) }
+        for (let c = 2; c <= 3; c++) {
+          ws.getCell(row, c).value = ''
+          styleSectionHeader(ws.getCell(row, c))
+        }
         ws.mergeCells(row, 1, row, 3)
         row++
 
@@ -1337,7 +1349,7 @@ async function exportReportToExcel() {
         })
         row++
 
-        rpt.bySupplier.forEach((sup: any, i: number) => {
+        rpt.bySupplier.forEach((sup: InventoryReportSupplierSummary, i: number) => {
           const alt = i % 2 === 1
           ws.getRow(row).height = 18
           ws.getCell(row, 1).value = sup.supplierName; styleData(ws.getCell(row, 1), 'left', alt)
@@ -1353,7 +1365,10 @@ async function exportReportToExcel() {
         ws.getRow(row).height = 20
         ws.getCell(row, 1).value = '  TOP INSUMOS CON MÁS MOVIMIENTO'
         styleSectionHeader(ws.getCell(row, 1))
-        for (let c = 2; c <= 3; c++) { ws.getCell(row, c).value = ''; styleSectionHeader(ws.getCell(row, c)) }
+        for (let c = 2; c <= 3; c++) {
+          ws.getCell(row, c).value = ''
+          styleSectionHeader(ws.getCell(row, c))
+        }
         ws.mergeCells(row, 1, row, 3)
         row++
 
@@ -1363,7 +1378,7 @@ async function exportReportToExcel() {
         })
         row++
 
-        rpt.topMovements.forEach((m: any, i: number) => {
+        rpt.topMovements.forEach((m: InventoryReportMovementSummary, i: number) => {
           const alt = i % 2 === 1
           ws.getRow(row).height = 18
           ws.getCell(row, 1).value = m.productName; styleData(ws.getCell(row, 1), 'left', alt)
@@ -1389,14 +1404,20 @@ async function exportReportToExcel() {
     wsComp.getRow(rComp).height = 32
     wsComp.getCell(rComp, 1).value = 'COMPARATIVO DE PERÍODOS — KANTUS'
     styleTitle(wsComp.getCell(rComp, 1))
-    for (let c = 2; c <= 5; c++) { wsComp.getCell(rComp, c).value = ''; styleTitle(wsComp.getCell(rComp, c)) }
+    for (let c = 2; c <= 5; c++) {
+      wsComp.getCell(rComp, c).value = ''
+      styleTitle(wsComp.getCell(rComp, c))
+    }
     wsComp.mergeCells(rComp, 1, rComp, 5)
     rComp++
 
     wsComp.getRow(rComp).height = 18
     wsComp.getCell(rComp, 1).value = `Generado: ${new Date().toLocaleString('es-PE')}`
     styleSubtitle(wsComp.getCell(rComp, 1))
-    for (let c = 2; c <= 5; c++) { wsComp.getCell(rComp, c).value = ''; styleSubtitle(wsComp.getCell(rComp, c)) }
+    for (let c = 2; c <= 5; c++) {
+      wsComp.getCell(rComp, c).value = ''
+      styleSubtitle(wsComp.getCell(rComp, c))
+    }
     wsComp.mergeCells(rComp, 1, rComp, 5)
     rComp++
 
@@ -1412,14 +1433,14 @@ async function exportReportToExcel() {
     rComp++
 
     const metrics = [
-      ['Insumos activos', (r: any) => r.totalProducts, 'FF2563EB'],
-      ['Unid. ingresadas', (r: any) => Number(r.cantidadEntradas), 'FF059669'],
-      ['Unid. retiradas', (r: any) => Number(r.cantidadSalidas), 'FFDC2626'],
-      ['Unid. en merma', (r: any) => Number(r.cantidadMermas), 'FFD97706'],
-      ['N° eventos merma', (r: any) => r.totalMermas, 'FFD97706'],
-      ['Bajo stock', (r: any) => r.lowStockCount, 'FFD97706'],
-      ['Por vencer (7d)', (r: any) => r.expiringCount, 'FFD97706'],
-      ['Vencidos', (r: any) => r.expiredCount, 'FFDC2626']
+      ['Insumos activos', (r: InventoryReport) => r.totalProducts, 'FF2563EB'],
+      ['Unid. ingresadas', (r: InventoryReport) => Number(r.cantidadEntradas), 'FF059669'],
+      ['Unid. retiradas', (r: InventoryReport) => Number(r.cantidadSalidas), 'FFDC2626'],
+      ['Unid. en merma', (r: InventoryReport) => Number(r.cantidadMermas), 'FFD97706'],
+      ['N° eventos merma', (r: InventoryReport) => r.totalMermas, 'FFD97706'],
+      ['Bajo stock', (r: InventoryReport) => r.lowStockCount, 'FFD97706'],
+      ['Por vencer (7d)', (r: InventoryReport) => r.expiringCount, 'FFD97706'],
+      ['Vencidos', (r: InventoryReport) => r.expiredCount, 'FFDC2626']
     ] as const
 
     metrics.forEach(([label, fn, color], mi) => {
@@ -1444,20 +1465,28 @@ async function exportReportToExcel() {
       wsStock.properties.defaultRowHeight = 18
       wsStock.getColumn(1).width = 30; wsStock.getColumn(2).width = 20
       wsStock.getColumn(3).width = 14; wsStock.getColumn(4).width = 14
-      wsStock.getColumn(5).width = 12; wsStock.getColumn(6).width = 14; wsStock.getColumn(7).width = 16
+      wsStock.getColumn(5).width = 12
+      wsStock.getColumn(6).width = 14
+      wsStock.getColumn(7).width = 16
 
       let rS = 1
       wsStock.getRow(rS).height = 32
       wsStock.getCell(rS, 1).value = 'STOCK ACTUAL DE INVENTARIO'
       styleTitle(wsStock.getCell(rS, 1))
-      for (let c = 2; c <= 7; c++) { wsStock.getCell(rS, c).value = ''; styleTitle(wsStock.getCell(rS, c)) }
+      for (let c = 2; c <= 7; c++) {
+        wsStock.getCell(rS, c).value = ''
+        styleTitle(wsStock.getCell(rS, c))
+      }
       wsStock.mergeCells(rS, 1, rS, 7)
       rS++
 
       wsStock.getRow(rS).height = 18
       wsStock.getCell(rS, 1).value = `Generado: ${new Date().toLocaleString('es-PE')}`
       styleSubtitle(wsStock.getCell(rS, 1))
-      for (let c = 2; c <= 7; c++) { wsStock.getCell(rS, c).value = ''; styleSubtitle(wsStock.getCell(rS, c)) }
+      for (let c = 2; c <= 7; c++) {
+        wsStock.getCell(rS, c).value = ''
+        styleSubtitle(wsStock.getCell(rS, c))
+      }
       wsStock.mergeCells(rS, 1, rS, 7)
       rS++
 
@@ -1465,7 +1494,10 @@ async function exportReportToExcel() {
 
       wsStock.getRow(rS).height = 22
       const stockHdrs = [['Insumo', 'FF374151'], ['Categoría', 'FF374151'], ['Stock actual', 'FF059669'], ['Stock mínimo', 'FF6B7280'], ['Unidad', 'FF6B7280'], ['Estado', 'FF6B7280'], ['Vencimiento', 'FFDC2626']]
-      stockHdrs.forEach(([h, c], i) => { wsStock.getCell(rS, i + 1).value = h; styleColHeader(wsStock.getCell(rS, i + 1), c) })
+      stockHdrs.forEach(([h, c], i) => {
+        wsStock.getCell(rS, i + 1).value = h
+        styleColHeader(wsStock.getCell(rS, i + 1), c)
+      })
       rS++
 
       products.value.forEach((p, i) => {
@@ -1478,7 +1510,16 @@ async function exportReportToExcel() {
         wsStock.getCell(rS, 4).value = Number(p.stockMinimo); styleData(wsStock.getCell(rS, 4), 'center', alt)
         wsStock.getCell(rS, 5).value = p.unitary; styleData(wsStock.getCell(rS, 5), 'center', alt)
         const statusCell = wsStock.getCell(rS, 6)
-        if (!p.status) { statusCell.value = 'Inactivo'; styleBadge(statusCell, 'error') } else if (p.stockBajo) { statusCell.value = 'Bajo stock'; styleBadge(statusCell, 'warn') } else { statusCell.value = 'Normal'; styleBadge(statusCell, 'ok') }
+        if (!p.status) {
+          statusCell.value = 'Inactivo'
+          styleBadge(statusCell, 'error')
+        } else if (p.stockBajo) {
+          statusCell.value = 'Bajo stock'
+          styleBadge(statusCell, 'warn')
+        } else {
+          statusCell.value = 'Normal'
+          styleBadge(statusCell, 'ok')
+        }
         const expCell = wsStock.getCell(rS, 7)
         expCell.value = p.fechaVencimiento ? formatDate(p.fechaVencimiento) : '—'
         const days = p.fechaVencimiento ? Math.ceil((new Date(p.fechaVencimiento).getTime() - Date.now()) / 86400000) : null
@@ -1500,7 +1541,7 @@ async function exportReportToExcel() {
     link.click()
     URL.revokeObjectURL(url)
     toast.add({ title: 'Reporte exportado correctamente', color: 'success' })
-  } catch (e: any) {
+  } catch (e) {
     console.error(e)
     toast.add({ title: 'Error al exportar', color: 'error' })
   } finally {
@@ -1552,9 +1593,18 @@ function confirmDelete(type: 'product' | 'category' | 'supplier', id: number, na
   deleteTarget.value = { type, id, name }
   isDeleteConfirmOpen.value = true
 }
-function openEditProduct(p: ProductInventory) { editingProduct.value = p; isEditProductModalOpen.value = true }
-function openEditCategory(c: CategoryInventory) { editingCategory.value = c; isEditCategoryModalOpen.value = true }
-function openEditSupplier(s: Supplier) { editingSupplier.value = s; isEditSupplierModalOpen.value = true }
+function openEditProduct(p: ProductInventory) {
+  editingProduct.value = p
+  isEditProductModalOpen.value = true
+}
+function openEditCategory(c: CategoryInventory) {
+  editingCategory.value = c
+  isEditCategoryModalOpen.value = true
+}
+function openEditSupplier(s: Supplier) {
+  editingSupplier.value = s
+  isEditSupplierModalOpen.value = true
+}
 
 function openMerma(p: ProductInventory) {
   mermaProduct.value = p
@@ -1576,7 +1626,7 @@ async function handleMerma() {
   try {
     await addMovementMutation.mutateAsync({
       productInventoryId: mermaProduct.value.id,
-      tipo: 'MERMA' as any,
+      tipo: 'MERMA',
       cantidad: mermaForm.value.cantidad,
       razon: mermaForm.value.razon
     })
@@ -1689,11 +1739,11 @@ async function handleCreateMovement(data: MovementInventoryRequest) {
   try {
     await addMovementMutation.mutateAsync({
       productInventoryId: data.productInventoryId,
-      tipo: data.tipo as any,
+      tipo: data.tipo,
       cantidad: data.cantidad,
       razon: data.razon,
       ...(data.fechaVencimiento ? { fechaVencimiento: data.fechaVencimiento } : {})
-    } as any)
+    })
     closeMovementModal()
     toast.add({ title: 'Movimiento registrado', color: 'success' })
   } catch { toast.add({ title: 'Error al registrar', color: 'error' }) } finally { isSubmitting.value = false }
@@ -1769,9 +1819,8 @@ async function handleDelete() {
     else await deleteSupplierMutation.mutateAsync(id)
     isDeleteConfirmOpen.value = false; deleteTarget.value = null
     toast.add({ title: 'Eliminado correctamente', color: 'success' })
-  } catch (err: any) {
-    const msg = err?.response?.data?.message || err?.message || 'No se puede eliminar'
-    toast.add({ title: msg, color: 'error', duration: 6000 })
+  } catch (err) {
+    toast.add({ title: getApiErrorMessage(err, 'No se puede eliminar'), color: 'error', duration: 6000 })
   } finally { isSubmitting.value = false }
 }
 </script>

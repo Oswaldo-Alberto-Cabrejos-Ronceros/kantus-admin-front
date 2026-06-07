@@ -484,7 +484,7 @@ onMounted(async () => {
   try {
     const { getProductsWithRecipe } = await import('~/api/sdk.gen')
     const res = await getProductsWithRecipe()
-    const ids: number[] = (res as any).data ?? []
+    const ids = (res.data as number[] | undefined) ?? []
     productIdsWithRecipe.value = new Set(ids)
   } catch { /* silencioso */ } finally {
     summaryLoaded.value = true
@@ -506,7 +506,10 @@ const loadingRecipeId = ref<number | null>(null)
 const editRows = ref<RecipeRow[]>([])
 
 async function toggleProduct(productId: number) {
-  if (openProductId.value === productId) { cancelEdit(); return }
+  if (openProductId.value === productId) {
+    cancelEdit()
+    return
+  }
 
   openProductId.value = productId
   editRows.value = []
@@ -520,8 +523,8 @@ async function toggleProduct(productId: number) {
   try {
     const { getProductRecipe } = await import('~/api/sdk.gen')
     const res = await getProductRecipe({ path: { productId } })
-    const data: any[] = (res as any).data ?? []
-    const rows: RecipeRow[] = data.map((item: any) => ({
+    const data = (res.data ?? []) as Array<{ ingredientId: number, quantity: number }>
+    const rows: RecipeRow[] = data.map(item => ({
       ingredientId: item.ingredientId,
       quantity: item.quantity
     }))

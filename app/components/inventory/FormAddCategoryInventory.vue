@@ -15,7 +15,10 @@ const state = reactive<CategoryInventoryRequest>({
 })
 
 watch(() => props.initialData, (d) => {
-  if (d) { state.name = d.name; state.description = d.description ?? '' }
+  if (d) {
+    state.name = d.name
+    state.description = d.description ?? ''
+  }
 }, { immediate: true })
 
 const { errorOf, touch, touchAll, validate } = useKantusForm(categoryInventorySchema, state)

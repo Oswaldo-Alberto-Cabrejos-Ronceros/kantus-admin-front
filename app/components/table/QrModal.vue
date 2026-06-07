@@ -56,7 +56,7 @@ const props = defineProps<{
 const open = defineModel<boolean>('open', { default: false })
 
 const config = useRuntimeConfig()
-const clientBaseUrl = (config.public as any).clientBaseUrl ?? 'http://localhost:3001'
+const clientBaseUrl = config.public.clientBaseUrl ?? 'http://localhost:3001'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const ready = ref(false)

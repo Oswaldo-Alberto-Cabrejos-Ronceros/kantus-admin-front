@@ -38,9 +38,9 @@
           <DeliveryOrderCard
             v-for="order in activeDeliveries"
             :key="order.id"
-            :order="order as any"
+            :order="order"
             class="stagger-item"
-            @click="openOrderDetails(order as any)"
+            @click="openOrderDetails(order)"
           />
         </div>
       </div>
@@ -84,11 +84,11 @@ const isModalOpen = ref(false)
 const selectedOrder = ref<OrderDelivery | null>(null)
 const isSubmitting = ref(false)
 
-const activeDeliveries = computed(() => deliveries.value?.filter((o: any) => o.status !== 'Entregado') ?? [])
+const activeDeliveries = computed(() => deliveries.value?.filter(o => o.status !== 'Entregado') ?? [])
 
-const deliveredCount = computed(() => deliveries.value?.filter((o: any) => o.status === 'Entregado').length ?? 0)
-const pendingCount = computed(() => deliveries.value?.filter((o: any) => o.status === 'Pendiente').length ?? 0)
-const inTransitCount = computed(() => deliveries.value?.filter((o: any) => o.status === 'Camino').length ?? 0)
+const deliveredCount = computed(() => deliveries.value?.filter(o => o.status === 'Entregado').length ?? 0)
+const pendingCount = computed(() => deliveries.value?.filter(o => o.status === 'Pendiente').length ?? 0)
+const inTransitCount = computed(() => deliveries.value?.filter(o => o.status === 'Camino').length ?? 0)
 
 function openOrderDetails(order: OrderDelivery) {
   selectedOrder.value = order
@@ -102,15 +102,15 @@ async function handleSubmit(data: ProcessDeliveryOrderRequest) {
       // Cobrar la entrega: crea la venta y el backend marca la orden como ENTREGADO automáticamente.
       // cashBoxId es omitido → backend busca la caja activa automáticamente.
       const saleRes = await createSaleMutation.mutateAsync({
-        sale: { metodo: (data.paymentMethod ?? 'EFECTIVO') as any },
+        sale: { metodo: data.paymentMethod ?? 'EFECTIVO' },
         orderId: data.orderId,
         amountReceived: data.amountReceived,
-        comprobante: data.comprobante as any
+        comprobante: data.comprobante
       })
       isModalOpen.value = false
 
       // Si se generó un comprobante, mostrar enlace de boleta
-      const comprobanteId = (saleRes as any)?.comprobanteId
+      const comprobanteId = (saleRes as { comprobanteId?: number })?.comprobanteId
       if (comprobanteId) {
         toast.add({
           title: '¡Entrega cobrada!',

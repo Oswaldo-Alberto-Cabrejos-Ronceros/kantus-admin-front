@@ -192,7 +192,7 @@ const lastComprobanteId = ref<number | null>(null)
 
 // URL base del backend (para abrir el comprobante en nueva pestaña)
 const config = useRuntimeConfig()
-const backendUrl = (config.public as any).apiBaseUrl ?? 'http://localhost:8080'
+const backendUrl = config.public.apiBaseUrl ?? 'http://localhost:8080'
 
 const selectedTable = computed(() => {
   if (selectedTableId.value === null) return null
@@ -222,14 +222,14 @@ async function handleSubmit(data: ProcessOrderRequest) {
   isSubmitting.value = true
   try {
     const saleResult = await createSaleMutation.mutateAsync({
-      sale: { metodo: data.paymentMethod as any },
+      sale: { metodo: data.paymentMethod },
       orderId: data.orderId,
       cashBoxId: activeCashbox.value!.id as number,
       amountReceived: data.paymentMethod === 'EFECTIVO' ? data.amountReceived : undefined,
-      comprobante: data.comprobante as any
+      comprobante: data.comprobante
     })
     // Guardar el ID del comprobante si fue generado
-    lastComprobanteId.value = (saleResult as any)?.comprobanteId ?? null
+    lastComprobanteId.value = (saleResult as { comprobanteId?: number })?.comprobanteId ?? null
     if (selectedTable.value) {
       await freeTableMutation.mutateAsync(selectedTable.value.id)
     }

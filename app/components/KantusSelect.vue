@@ -55,12 +55,13 @@ onUnmounted(() => { if (shakeTimer) clearTimeout(shakeTimer) })
 
 // ── Options normalization ─────────────────────────────────────
 const normalizedOptions = computed<Option[]>(() =>
-  (props.options as any[]).map((opt) => {
+  (props.options as unknown[]).map((opt) => {
     if (opt && typeof opt === 'object') {
+      const o = opt as Record<string, unknown>
       return {
-        label: String(opt[props.labelKey] ?? opt.label ?? opt.name ?? ''),
-        value: (opt[props.valueKey] ?? opt.value ?? opt.id) as T,
-        disabled: !!opt.disabled
+        label: String(o[props.labelKey] ?? o.label ?? o.name ?? ''),
+        value: (o[props.valueKey] ?? o.value ?? o.id) as T,
+        disabled: !!o.disabled
       }
     }
     return { label: String(opt), value: opt as T }
@@ -68,7 +69,7 @@ const normalizedOptions = computed<Option[]>(() =>
 )
 
 const hasValue = computed(() =>
-  props.modelValue !== undefined && props.modelValue !== null && props.modelValue !== ('' as any)
+  props.modelValue !== undefined && props.modelValue !== null && (props.modelValue as unknown) !== ''
 )
 
 const selectedLabel = computed(() =>
@@ -106,7 +107,8 @@ function closeDrop() {
 }
 
 function toggleOpen() {
-  isOpen.value ? closeDrop() : openDrop()
+  if (isOpen.value) closeDrop()
+  else openDrop()
 }
 
 function selectOption(opt: Option) {
@@ -128,7 +130,10 @@ function onKeydown(e: KeyboardEvent) {
     closeDrop()
   } else if (e.key === 'ArrowDown') {
     e.preventDefault()
-    if (!isOpen.value) { openDrop(); return }
+    if (!isOpen.value) {
+      openDrop()
+      return
+    }
     focusedIndex.value = Math.min(focusedIndex.value + 1, normalizedOptions.value.length - 1)
   } else if (e.key === 'ArrowUp') {
     e.preventDefault()

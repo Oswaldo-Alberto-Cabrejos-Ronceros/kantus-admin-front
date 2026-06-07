@@ -113,7 +113,7 @@ const openLow = ref(false)
 const openExpiring = ref(false)
 
 const lowStockProducts = computed(() =>
-  props.products.filter(p => p.status && (p as any).stockBajo)
+  props.products.filter(p => p.status && p.stockBajo)
 )
 
 const expiringProducts = computed(() =>

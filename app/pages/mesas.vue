@@ -315,9 +315,8 @@ async function handleDelete() {
     await deleteMutation.mutateAsync(Number(tableToDelete.value.id))
     isDeleteModalOpen.value = false
     toast.add({ title: `Mesa "${tableToDelete.value.name}" eliminada`, color: 'success' })
-  } catch (e: any) {
-    const msg = e?.body?.message || e?.message || 'Error al eliminar la mesa'
-    toast.add({ title: msg, color: 'error' })
+  } catch (e) {
+    toast.add({ title: getApiErrorMessage(e, 'Error al eliminar la mesa'), color: 'error' })
   } finally {
     isDeleting.value = false
     tableToDelete.value = null
