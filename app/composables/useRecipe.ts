@@ -16,8 +16,8 @@ export const useRecipe = () => {
         const id = toValue(productId)
         if (!id) return []
         const res = await getProductRecipe({ path: { productId: id } })
-        const data: any[] = (res as any).data ?? []
-        return data.map((item: any) => ({
+        const data = (res.data ?? []) as RecipeItem[]
+        return data.map(item => ({
           id: item.id,
           ingredientId: item.ingredientId,
           ingredientName: item.ingredientName,
@@ -30,13 +30,13 @@ export const useRecipe = () => {
 
   const useSaveRecipe = () => {
     return useMutation({
-      mutationFn: async ({ productId, rows }: { productId: number; rows: RecipeRow[] }) => {
+      mutationFn: async ({ productId, rows }: { productId: number, rows: RecipeRow[] }) => {
         const body = rows
           .filter(r => r.ingredientId !== null && r.quantity !== null && r.quantity > 0)
           .map(r => ({ ingredientId: r.ingredientId!, quantity: r.quantity! }))
         const res = await saveProductRecipe({ path: { productId }, body })
-        if ((res as any).error) throw (res as any).error
-        return (res as any).data ?? []
+        if (res.error) throw res.error
+        return res.data ?? []
       },
       onSuccess: (_, variables) => {
         queryClient.invalidateQueries({ queryKey: ['recipe', variables.productId] })

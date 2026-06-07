@@ -12,7 +12,7 @@ export const useServiceRequests = () => {
     queryKey: ['service-requests'],
     queryFn: async (): Promise<ServiceRequest[]> => {
       const res = await client.get({ url: BASE })
-      return ((res as any).data ?? []) as ServiceRequest[]
+      return (res.data ?? []) as ServiceRequest[]
     }
   })
 
@@ -21,7 +21,7 @@ export const useServiceRequests = () => {
     queryKey: ['service-requests', 'pending'],
     queryFn: async (): Promise<ServiceRequest[]> => {
       const res = await client.get({ url: `${BASE}/pending` })
-      return ((res as any).data ?? []) as ServiceRequest[]
+      return (res.data ?? []) as ServiceRequest[]
     }
   })
 
@@ -30,7 +30,7 @@ export const useServiceRequests = () => {
     queryKey: ['service-requests', 'my'],
     queryFn: async (): Promise<ServiceRequest[]> => {
       const res = await client.get({ url: `${BASE}/my` })
-      return ((res as any).data ?? []) as ServiceRequest[]
+      return (res.data ?? []) as ServiceRequest[]
     }
   })
 
@@ -43,8 +43,8 @@ export const useServiceRequests = () => {
       justification: string
     }): Promise<ServiceRequest> => {
       const res = await client.post({ url: BASE, body: payload })
-      if ((res as any).error) throw (res as any).error
-      return (res as any).data as ServiceRequest
+      if (res.error) throw res.error
+      return res.data as ServiceRequest
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['service-requests'] })
@@ -53,10 +53,10 @@ export const useServiceRequests = () => {
 
   // ── Admin: aprobar ────────────────────────────────────────────────────────────
   const useApproveRequest = () => useMutation({
-    mutationFn: async ({ id, adminComment }: { id: number; adminComment?: string }): Promise<ServiceRequest> => {
+    mutationFn: async ({ id, adminComment }: { id: number, adminComment?: string }): Promise<ServiceRequest> => {
       const res = await client.patch({ url: `${BASE}/${id}/approve`, body: { adminComment } })
-      if ((res as any).error) throw (res as any).error
-      return (res as any).data as ServiceRequest
+      if (res.error) throw res.error
+      return res.data as ServiceRequest
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['service-requests'] })
@@ -65,10 +65,10 @@ export const useServiceRequests = () => {
 
   // ── Admin: rechazar ───────────────────────────────────────────────────────────
   const useRejectRequest = () => useMutation({
-    mutationFn: async ({ id, adminComment }: { id: number; adminComment?: string }): Promise<ServiceRequest> => {
+    mutationFn: async ({ id, adminComment }: { id: number, adminComment?: string }): Promise<ServiceRequest> => {
       const res = await client.patch({ url: `${BASE}/${id}/reject`, body: { adminComment } })
-      if ((res as any).error) throw (res as any).error
-      return (res as any).data as ServiceRequest
+      if (res.error) throw res.error
+      return res.data as ServiceRequest
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['service-requests'] })

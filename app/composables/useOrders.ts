@@ -8,7 +8,7 @@ import {
   updateOrderStatus,
   getDeliveryOrders
 } from '~/api/sdk.gen'
-import type { OrderResponse } from '~/api/types.gen'
+import type { OrderResponse, UpdateOrderStatusData } from '~/api/types.gen'
 import { mapOrderResponseToUI, mapOrderRequestFromUI } from '~/adapters/order'
 import { extractItems, STALE } from '~/utils/query'
 import type { Order, OrderDelivery, OrderDeliveryStatus } from '~/types'
@@ -22,7 +22,7 @@ export const useOrders = () => {
       staleTime: STALE.LIVE,
       queryFn: async (): Promise<Order[]> => {
         const res = await getOrders()
-        return extractItems<OrderResponse>(res.data as any).map(mapOrderResponseToUI)
+        return extractItems<OrderResponse>(res.data).map(mapOrderResponseToUI)
       }
     })
   }
@@ -53,10 +53,12 @@ export const useOrders = () => {
           Pendiente: 'Pendiente', Camino: 'Camino', Entregado: 'Entregado'
         }
 
-        return extractItems<any>(res.data as any).map((item) => ({
+        // El backend de delivery devuelve campos extra no declarados en OrderResponse;
+        // lo tratamos como OrderDelivery tras normalizar el estado.
+        return extractItems<OrderResponse>(res.data).map(item => ({
           ...item,
-          status: statusMapFromBackend[item.status] ?? item.status
-        }))
+          status: statusMapFromBackend[item.status as string] ?? item.status
+        })) as unknown as OrderDelivery[]
       }
     })
   }
@@ -77,8 +79,11 @@ export const useOrders = () => {
 
   const useUpdateOrderStatus = () => {
     return useMutation({
-      mutationFn: async ({ id, status }: { id: number; status: string }) => {
-        const res = await updateOrderStatus({ path: { id }, query: { status } as any })
+      mutationFn: async ({ id, status }: { id: number, status: string }) => {
+        const res = await updateOrderStatus({
+          path: { id },
+          query: { status: status as UpdateOrderStatusData['query']['status'] }
+        })
         if (res.error) throw res.error
         return res.data ? mapOrderResponseToUI(res.data as OrderResponse) : null
       },

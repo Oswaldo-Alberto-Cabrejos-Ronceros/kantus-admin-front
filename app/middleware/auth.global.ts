@@ -1,8 +1,8 @@
 const ROLE_ROUTES: Record<string, string[]> = {
-  ADMIN: ['/', '/gestion-carta', '/pedidos-cocina', '/cajas', '/inventario', '/ingresos', '/empleados', '/mesas', '/solicitudes'],
+  ADMIN: ['/', '/gestion-carta', '/pedidos-cocina', '/cajas', '/inventario', '/ingresos', '/empleados', '/mesas', '/solicitudes', '/chat'],
   MOZO: ['/mozo/mesas', '/pedidos-cocina'],
   COCINERO: ['/pedidos-cocina', '/cocina/recetas', '/cocina/mis-solicitudes'],
-  CAJERO: ['/cajas'],
+  CAJERO: ['/cajas', '/chat'],
   DELIVERY: ['/delivery/pedidos'],
   CLIENTE: ['/mesa', '/delivery-order']
 }
@@ -19,7 +19,7 @@ const PUBLIC_ROUTES = [
 
 function isPublicRoute(path: string): boolean {
   const decodedPath = decodeURI(path)
-  return PUBLIC_ROUTES.some(route => {
+  return PUBLIC_ROUTES.some((route) => {
     if (decodedPath === route) return true
     if (decodedPath.startsWith(route + '/')) return true
     return false
@@ -81,13 +81,13 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   }
 
   const userRole = authStore.user?.role
-  
+
   if (!userRole) {
     return navigateTo('/login')
   }
   if (!hasRouteAccess(userRole, path)) {
     const targetRoute = getDefaultRoute(userRole)
-    
+
     if (path === targetRoute || fromPath === targetRoute) {
       return
     }

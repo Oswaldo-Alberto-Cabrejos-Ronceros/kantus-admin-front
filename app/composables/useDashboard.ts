@@ -13,25 +13,24 @@ export interface DashboardSummary {
 }
 
 export interface ChartPoint {
-  date: string   // 'YYYY-MM-DD'
+  date: string // 'YYYY-MM-DD'
   total: number
 }
 
 export const useDashboard = () => {
-
   const useSummary = () => useQuery({
     queryKey: ['dashboard-summary'],
     refetchInterval: 1000 * 60 * 2, // refrescar cada 2 minutos
     queryFn: async (): Promise<DashboardSummary> => {
       const res = await client.get({ url: '/api/dashboard/summary' })
-      const d = (res as any).data ?? {}
+      const d = (res.data ?? {}) as Partial<DashboardSummary>
       return {
-        ventasHoy:          Number(d.ventasHoy ?? 0),
-        ventasSemana:       Number(d.ventasSemana ?? 0),
-        pedidosHoy:         Number(d.pedidosHoy ?? 0),
-        efectivoEnCaja:     Number(d.efectivoEnCaja ?? 0),
+        ventasHoy: Number(d.ventasHoy ?? 0),
+        ventasSemana: Number(d.ventasSemana ?? 0),
+        pedidosHoy: Number(d.pedidosHoy ?? 0),
+        efectivoEnCaja: Number(d.efectivoEnCaja ?? 0),
         totalRecaudadoCaja: Number(d.totalRecaudadoCaja ?? 0),
-        cajaActiva:         d.cajaActiva ?? null,
+        cajaActiva: d.cajaActiva ?? null
       }
     }
   })
@@ -43,10 +42,12 @@ export const useDashboard = () => {
       const e = toValue(endDate)
       if (!s || !e) return []
       const res = await client.get({ url: `/api/dashboard/chart?startDate=${s}&endDate=${e}` })
-      const data = (res as any).data ?? []
-      return Array.isArray(data)
-        ? data.map((p: any) => ({ date: String(p.date), total: Number(p.total ?? 0) }))
-        : []
+      const data = res.data
+      if (!Array.isArray(data)) return []
+      return (data as Array<{ date?: unknown, total?: unknown }>).map(p => ({
+        date: String(p.date),
+        total: Number(p.total ?? 0)
+      }))
     },
     enabled: computed(() => !!toValue(startDate) && !!toValue(endDate))
   })

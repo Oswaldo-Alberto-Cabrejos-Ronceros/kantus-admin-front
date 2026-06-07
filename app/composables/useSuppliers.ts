@@ -24,7 +24,7 @@ export const useSuppliers = () => {
       staleTime: STALE.STATIC,
       queryFn: async (): Promise<Supplier[]> => {
         const res = await getAllSuppliers()
-        return extractItems<SupplierResponse>(res.data as any).map(mapSupplierResponseToUI)
+        return extractItems<SupplierResponse>(res.data).map(mapSupplierResponseToUI)
       }
     })
   }
@@ -58,7 +58,7 @@ export const useSuppliers = () => {
 
   const useUpdateSupplier = () => {
     return useMutation({
-      mutationFn: async ({ id, data }: { id: number; data: Partial<Supplier> }) => {
+      mutationFn: async ({ id, data }: { id: number, data: Partial<Supplier> }) => {
         const body = mapSupplierRequestFromUI(data)
         const res = await updateSupplier({ path: { id }, body })
         if (res.error) throw res.error
@@ -103,7 +103,7 @@ export const useSuppliers = () => {
     return useMutation({
       mutationFn: async (id: number) => {
         const res = await client.delete({ url: `/api/suppliers/${id}` })
-        if ((res as any).error) throw (res as any).error
+        if (res.error) throw res.error
       },
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['suppliers'], exact: true })

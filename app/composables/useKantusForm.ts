@@ -1,13 +1,13 @@
 import type { ZodType, ZodError } from 'zod'
 
-export function useKantusForm<T extends Record<string, any>>(
+export function useKantusForm<T extends object>(
   schema: ZodType<T>,
   state: T
 ) {
   const errors = ref<Record<string, string>>({})
   const touched = ref<Record<string, boolean>>({})
 
-  function pathKey(path: (string | number)[]) {
+  function pathKey(path: readonly PropertyKey[]) {
     return path.join('.')
   }
 
@@ -28,13 +28,14 @@ export function useKantusForm<T extends Record<string, any>>(
 
   function touchAll() {
     const keys: Record<string, boolean> = {}
-    const walk = (obj: any, prefix = '') => {
+    const walk = (obj: unknown, prefix = '') => {
       if (obj === null || typeof obj !== 'object') return
       for (const k of Object.keys(obj)) {
         const path = prefix ? `${prefix}.${k}` : k
         keys[path] = true
-        if (obj[k] && typeof obj[k] === 'object' && !Array.isArray(obj[k])) {
-          walk(obj[k], path)
+        const val = (obj as Record<string, unknown>)[k]
+        if (val && typeof val === 'object' && !Array.isArray(val)) {
+          walk(val, path)
         }
       }
     }

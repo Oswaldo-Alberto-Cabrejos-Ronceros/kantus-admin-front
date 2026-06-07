@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { login as apiLogin } from '~/api/sdk.gen'
 import { useAuthStore } from '~/stores/auth'
-import type { AuthRequest, AuthResponse, BackendUserRole, UserRole } from '~/types'
+import type { AuthRequest, AuthResponse, BackendUserRole } from '~/types'
 
 export const useAuth = () => {
   const authStore = useAuthStore()
@@ -44,7 +44,7 @@ export const useAuth = () => {
 
     return useMutation({
       mutationFn: async (credentials: AuthRequest) => {
-        const res = await apiLogin({ body: { email: credentials.email, password: credentials.password } as any })
+        const res = await apiLogin({ body: { email: credentials.email, password: credentials.password } })
         if (res.error) throw res.error
         return res.data as unknown as AuthResponse
       },

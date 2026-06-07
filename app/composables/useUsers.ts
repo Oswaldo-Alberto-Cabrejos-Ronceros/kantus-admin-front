@@ -22,7 +22,7 @@ export const useUsers = () => {
       staleTime: STALE.STATIC,
       queryFn: async () => {
         const res = await getAllUsers()
-        return extractItems<UserResponse>(res.data as any).map(mapUserResponseToUI)
+        return extractItems<UserResponse>(res.data).map(mapUserResponseToUI)
       }
     })
   }
@@ -42,8 +42,8 @@ export const useUsers = () => {
 
   const useCreateUser = () => {
     return useMutation({
-      mutationFn: async (data: { username: string; password: string; roleId?: number; status?: boolean }) => {
-        const res = await createUser({ body: data as any })
+      mutationFn: async (data: { username: string, password: string, roleId: number, employeeId: number, status?: boolean }) => {
+        const res = await createUser({ body: data })
         if (res.error) throw res.error
         return res.data ? mapUserResponseToUI(res.data as UserResponse) : null
       },

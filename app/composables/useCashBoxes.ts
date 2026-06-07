@@ -30,7 +30,7 @@ export const useCashBoxes = () => {
       staleTime: STALE.MEDIUM,
       queryFn: async (): Promise<CashBox[]> => {
         const res = await getCashBoxes({ query: { page: 0, size: 100 } })
-        return extractItems<CashBoxResponse>(res.data as any).map(mapCashBoxResponseToUI)
+        return extractItems<CashBoxResponse>(res.data).map(mapCashBoxResponseToUI)
       }
     })
   }
@@ -48,11 +48,11 @@ export const useCashBoxes = () => {
           path: { employeeId: toValue(employeeId) },
           query: { page: toValue(page), size: toValue(size) }
         })
-        const content = extractItems<CashBoxResponse>(res.data as any)
+        const pageData = res.data as SpringPage<CashBoxResponse> | undefined
         return {
-          content: content.map(mapCashBoxResponseToUI),
-          totalElements: (res.data as any)?.totalElements ?? 0,
-          totalPages: (res.data as any)?.totalPages ?? 0
+          content: extractItems<CashBoxResponse>(pageData).map(mapCashBoxResponseToUI),
+          totalElements: pageData?.totalElements ?? 0,
+          totalPages: pageData?.totalPages ?? 0
         }
       },
       enabled: computed(() => !!toValue(employeeId))
@@ -67,8 +67,8 @@ export const useCashBoxes = () => {
       queryFn: async (): Promise<CashBox | null> => {
         try {
           const res = await getCashBoxes({ query: { status: 'ABIERTA', page: 0, size: 1 } })
-          const items = extractItems<CashBoxResponse>(res.data as any)
-          return items.length > 0 ? mapCashBoxResponseToUI(items[0]) : null
+          const items = extractItems<CashBoxResponse>(res.data)
+          return items.length > 0 ? mapCashBoxResponseToUI(items[0]!) : null
         } catch {
           return null
         }
@@ -114,7 +114,7 @@ export const useCashBoxes = () => {
       staleTime: STALE.MEDIUM,
       queryFn: async (): Promise<MovementCashbox[]> => {
         const res = await getMovements1({ path: { id: toValue(cashBoxId) } })
-        return extractItems<MovementCashboxResponse>(res.data as any).map(mapMovementCashboxResponseToUI)
+        return extractItems<MovementCashboxResponse>(res.data).map(mapMovementCashboxResponseToUI)
       },
       enabled: computed(() => !!toValue(cashBoxId))
     })
@@ -137,11 +137,14 @@ export const useCashBoxes = () => {
 
   const useCloseCashBox = () => {
     return useMutation({
-      mutationFn: async ({ id, closingAmount }: { id: number; closingAmount?: number }) => {
+      mutationFn: async ({ id, closingAmount }: { id: number, closingAmount?: number }) => {
         const res = await closeCashBox({
           path: { id },
-          body: closingAmount != null ? { closingAmount } : undefined
-        } as any)
+          // La spec generada declara este endpoint sin body, pero el backend acepta
+          // `closingAmount`. Regenerar la API (`pnpm generate:api`) elimina este cast.
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          body: (closingAmount != null ? { closingAmount } : undefined) as any
+        })
         if (res.error) throw res.error
         return res.data ? mapCashBoxResponseToUI(res.data as CashBoxResponse) : null
       },
@@ -155,11 +158,11 @@ export const useCashBoxes = () => {
 
   const useAddMovementCashbox = () => {
     return useMutation({
-      mutationFn: async ({ movement, cashBoxId }: { movement: Partial<MovementCashbox>; cashBoxId: number }) => {
+      mutationFn: async ({ movement, cashBoxId }: { movement: Partial<MovementCashbox>, cashBoxId: number }) => {
         const body = mapMovementCashboxRequestFromUI(movement, cashBoxId)
         const res = await addMovement1({ body })
         if (res.error) throw res.error
-        return res.data ? mapMovementCashboxResponseToUI(res.data as any) : null
+        return res.data ? mapMovementCashboxResponseToUI(res.data as MovementCashboxResponse) : null
       },
       onSuccess: (_, variables) => {
         queryClient.invalidateQueries({ queryKey: ['cashboxes', variables.cashBoxId] })

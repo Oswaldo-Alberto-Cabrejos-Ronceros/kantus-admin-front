@@ -26,7 +26,7 @@ export const useTables = () => {
       staleTime: STALE.LIVE,
       queryFn: async (): Promise<Table[]> => {
         const res = await getAllTables()
-        return extractItems<RestaurantTableResponse>(res.data as any).map(mapTableResponseToUI)
+        return extractItems<RestaurantTableResponse>(res.data).map(mapTableResponseToUI)
       }
     })
   }
@@ -60,7 +60,7 @@ export const useTables = () => {
 
   const useUpdateTable = () => {
     return useMutation({
-      mutationFn: async ({ id, data }: { id: number; data: Partial<Table> }) => {
+      mutationFn: async ({ id, data }: { id: number, data: Partial<Table> }) => {
         const body = mapTableRequestFromUI(data)
         const res = await updateTable({ path: { id }, body })
         if (res.error) throw res.error
@@ -133,7 +133,7 @@ export const useTables = () => {
     return useMutation({
       mutationFn: async (id: number) => {
         const res = await deleteTable({ path: { id } })
-        if ((res as any).error) throw (res as any).error
+        if (res.error) throw res.error
       },
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['tables'], exact: true })

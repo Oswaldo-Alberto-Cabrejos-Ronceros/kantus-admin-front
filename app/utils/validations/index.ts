@@ -6,8 +6,6 @@ export const loginSchema = z.object({
     .min(6, 'La contraseña debe tener al menos 6 caracteres')
 })
 
-export type LoginRequest = z.infer<typeof loginSchema>
-
 // ===== CARTA =====
 
 export const categorySchema = z.object({
@@ -30,8 +28,9 @@ export const productSchema = z.object({
     .min(10, 'La descripción debe tener al menos 10 caracteres')
     .max(256, 'La descripción no puede superar los 256 caracteres'),
   price: z.number({ message: 'El precio es obligatorio' })
-    .positive('El precio debe ser mayor a 0')
-  // imageUrl no se envía al backend, se gestiona por separado si aplica
+    .positive('El precio debe ser mayor a 0'),
+  // URL de Cloudinary — opcional, el frontend sube la imagen y almacena solo la URL
+  imageUrl: z.string().url().optional().or(z.literal(''))
 })
 
 export type ProductRequest = z.infer<typeof productSchema>
@@ -173,7 +172,6 @@ export const comprobanteSchema = z.object({
   clienteNombre: z.string().optional(),
   clienteDocumento: z.string().optional()
 })
-export type ComprobanteFormData = z.infer<typeof comprobanteSchema>
 
 export const processOrderSchema = z.object({
   orderId: z.number({ message: 'El ID de la orden es obligatorio' }),
@@ -210,24 +208,6 @@ export const takeOrderSchema = z.object({
 })
 
 export type TakeOrderRequest = z.infer<typeof takeOrderSchema>
-
-// ===== DELIVERY CLIENT =====
-
-export const deliveryClientOrderSchema = z.object({
-  nombre: z.string().min(1, 'El nombre es obligatorio'),
-  celular: z.string().min(9, 'El celular debe tener al menos 9 dígitos'),
-  email: z.email('El formato del correo no es válido'),
-  dni: z.string().min(8, 'El DNI debe tener al menos 8 dígitos'),
-  direccion: z.string().min(1, 'La dirección es obligatoria'),
-  productos: z.array(z.object({
-    productId: z.number(),
-    name: z.string(),
-    quantity: z.number().positive(),
-    priceUnitary: z.number()
-  })).min(1, 'Debe agregar al menos un producto')
-})
-
-export type DeliveryClientOrderRequest = z.infer<typeof deliveryClientOrderSchema>
 
 // ===== TABLES =====
 

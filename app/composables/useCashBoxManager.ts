@@ -26,7 +26,7 @@ export const useCashBoxManager = (options: {
   const boxes = computed<CashBox[]>(() => allBoxesData.value ?? [])
 
   const activeCashbox = computed(() =>
-    boxes.value.find((b) => b.status === 'ABIERTA') ?? null
+    boxes.value.find(b => b.status === 'ABIERTA') ?? null
   )
 
   const hasOpenCashbox = computed(() => !!activeCashbox.value)
@@ -69,12 +69,8 @@ export const useCashBoxManager = (options: {
       })
       isModalOpen.value = false
       toast.add({ title: `${name} abierta correctamente`, color: 'success' })
-    } catch (err: unknown) {
-      const msg =
-        (err as any)?.body?.message ??
-        (err as Error)?.message ??
-        'Error al abrir caja'
-      toast.add({ title: msg, color: 'error' })
+    } catch (err) {
+      toast.add({ title: getApiErrorMessage(err, 'Error al abrir caja'), color: 'error' })
     } finally {
       isSubmitting.value = false
     }

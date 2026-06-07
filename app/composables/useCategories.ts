@@ -7,7 +7,7 @@ import {
   updateCategory,
   activateCategory,
   deactivateCategory,
-  getCategoryById,
+  getCategoryById
 } from '~/api/sdk.gen'
 import type { CategoryResponse } from '~/api/types.gen'
 import { mapCategoryResponseToUI, mapCategoryRequestFromUI } from '~/adapters/category'
@@ -23,7 +23,7 @@ export const useCategories = () => {
       staleTime: STALE.STATIC,
       queryFn: async (): Promise<Category[]> => {
         const res = await getAllCategories()
-        return extractItems<CategoryResponse>(res.data as any).map(mapCategoryResponseToUI)
+        return extractItems<CategoryResponse>(res.data).map(mapCategoryResponseToUI)
       }
     })
   }
@@ -57,7 +57,7 @@ export const useCategories = () => {
 
   const useUpdateCategory = () => {
     return useMutation({
-      mutationFn: async ({ id, data }: { id: number; data: Partial<Category> }) => {
+      mutationFn: async ({ id, data }: { id: number, data: Partial<Category> }) => {
         const body = mapCategoryRequestFromUI(data)
         const res = await updateCategory({ path: { id }, body })
         if (res.error) throw res.error

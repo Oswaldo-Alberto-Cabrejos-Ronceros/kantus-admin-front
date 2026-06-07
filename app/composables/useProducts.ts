@@ -25,7 +25,7 @@ export const useProducts = () => {
       staleTime: STALE.STATIC,
       queryFn: async (): Promise<Product[]> => {
         const res = await getAllProducts()
-        return extractItems<ProductResponse>(res.data as any).map(mapProductResponseToUI)
+        return extractItems<ProductResponse>(res.data).map(mapProductResponseToUI)
       }
     })
   }
@@ -49,7 +49,7 @@ export const useProducts = () => {
       staleTime: STALE.STATIC,
       queryFn: async (): Promise<Product[]> => {
         const res = await getProductsByCategory({ path: { categoryId: toValue(categoryId) } })
-        return extractItems<ProductResponse>(res.data as any).map(mapProductResponseToUI)
+        return extractItems<ProductResponse>(res.data).map(mapProductResponseToUI)
       },
       enabled: computed(() => !!toValue(categoryId))
     })
@@ -71,7 +71,7 @@ export const useProducts = () => {
 
   const useUpdateProduct = () => {
     return useMutation({
-      mutationFn: async ({ id, data }: { id: number; data: Partial<Product> }) => {
+      mutationFn: async ({ id, data }: { id: number, data: Partial<Product> }) => {
         const body = mapProductRequestFromUI(data)
         const res = await updateProduct({ path: { id }, body })
         if (res.error) throw res.error
@@ -119,7 +119,7 @@ export const useProducts = () => {
       queryFn: async (): Promise<ProductTop[]> => {
         const res = await getTopProducts()
         if (res.error) throw res.error
-        return extractItems<ProductTop>(res.data as any)
+        return extractItems<ProductTop>(res.data)
       }
     })
   }

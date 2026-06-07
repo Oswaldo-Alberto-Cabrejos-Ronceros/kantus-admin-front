@@ -30,7 +30,7 @@ export const useSales = () => {
       staleTime: STALE.MEDIUM,
       queryFn: async (): Promise<Sale[]> => {
         const res = await getSales()
-        return extractItems<SaleResponse>(res.data as any).map(mapSaleResponseToUI)
+        return extractItems<SaleResponse>(res.data).map(mapSaleResponseToUI)
       }
     })
   }
@@ -53,8 +53,8 @@ export const useSales = () => {
       queryKey: ['sales', 'latest', limit],
       staleTime: STALE.MEDIUM,
       queryFn: async (): Promise<Sale[]> => {
-        const res = await getLatestSales({ query: { limit } as any })
-        return extractItems<any>(res.data as any).map(mapSaleResponseToUI)
+        const res = await getLatestSales({ query: { limit } })
+        return extractItems<SaleResponse>(res.data).map(mapSaleResponseToUI)
       }
     })
   }
@@ -65,7 +65,7 @@ export const useSales = () => {
       staleTime: STALE.LIVE,
       queryFn: async () => {
         const f = toValue(filters)
-        const query: Record<string, any> = {
+        const query: Record<string, string | number> = {
           page: f.page ?? 0,
           size: f.size ?? 20
         }
@@ -73,14 +73,13 @@ export const useSales = () => {
         if (f.codigo?.trim()) query.codigo = f.codigo.trim()
         if (f.startDate) query.startDate = f.startDate
         if (f.endDate) query.endDate = f.endDate
-        const res = await getSales({ query } as any)
-        const data = res.data as any
-        const content: Sale[] = (data?.content || []).map((s: SaleResponse) => mapSaleResponseToUI(s))
+        const res = await getSales({ query })
+        const data = res.data as SpringPage<SaleResponse> | undefined
         return {
-          content,
-          totalElements: (data?.totalElements as number) || 0,
-          totalPages: (data?.totalPages as number) || 0,
-          page: (data?.number as number) || 0
+          content: extractItems<SaleResponse>(data).map(mapSaleResponseToUI),
+          totalElements: data?.totalElements ?? 0,
+          totalPages: data?.totalPages ?? 0,
+          page: data?.number ?? 0
         }
       }
     })
@@ -94,7 +93,7 @@ export const useSales = () => {
         /** Opcional — si es undefined el backend busca la caja activa automáticamente */
         cashBoxId?: number
         amountReceived?: number
-        comprobante?: { tipo: string; clienteNombre?: string; clienteDocumento?: string }
+        comprobante?: { tipo: string, clienteNombre?: string, clienteDocumento?: string }
       }) => {
         const body = mapSaleRequestFromUI(sale, orderId, cashBoxId, amountReceived, comprobante)
         const res = await createSale({ body })

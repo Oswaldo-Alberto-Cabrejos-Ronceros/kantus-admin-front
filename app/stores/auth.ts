@@ -23,7 +23,7 @@ export const useAuthStore = defineStore('auth', () => {
       user.value = JSON.parse(storedUser)
       return true
     }
-    return false  
+    return false
   }
 
   return {

@@ -26,7 +26,7 @@ export const useEmployees = () => {
       staleTime: STALE.STATIC,
       queryFn: async (): Promise<Employee[]> => {
         const res = await getAllEmployees()
-        return extractItems<EmployeeResponse>(res.data as any).map(mapEmployeeResponseToUI)
+        return extractItems<EmployeeResponse>(res.data).map(mapEmployeeResponseToUI)
       }
     })
   }
@@ -73,7 +73,7 @@ export const useEmployees = () => {
 
   const useCreateEmployeeWithUser = () => {
     return useMutation({
-      mutationFn: async ({ employee, user }: { employee: Partial<Employee>; user: Record<string, unknown> }) => {
+      mutationFn: async ({ employee, user }: { employee: Partial<Employee>, user: Record<string, unknown> }) => {
         const body = mapEmployeeUserRequestFromUI(employee, user)
         const res = await createEmployeeWithUser({ body })
         if (res.error) throw res.error
@@ -87,7 +87,7 @@ export const useEmployees = () => {
 
   const useUpdateEmployee = () => {
     return useMutation({
-      mutationFn: async ({ id, data }: { id: number; data: Partial<Employee> }) => {
+      mutationFn: async ({ id, data }: { id: number, data: Partial<Employee> }) => {
         const body = mapEmployeeRequestFromUI(data)
         const res = await updateEmployee({ path: { id }, body })
         if (res.error) throw res.error

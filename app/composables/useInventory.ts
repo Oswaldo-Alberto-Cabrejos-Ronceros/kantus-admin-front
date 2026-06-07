@@ -38,10 +38,7 @@ export const useInventory = () => {
     queryKey: ['categories-inventory'],
     queryFn: async (): Promise<CategoryInventory[]> => {
       const res = await getAllCategoriesInventory()
-      const data = res.data || []
-      return Array.isArray(data)
-        ? data.map((item) => mapCategoryInventoryResponseToUI(item as CategoryInventoryResponse))
-        : (data as any)?.content?.map((item: any) => mapCategoryInventoryResponseToUI(item as CategoryInventoryResponse)) || []
+      return extractItems<CategoryInventoryResponse>(res.data).map(mapCategoryInventoryResponseToUI)
     }
   })
 
@@ -66,7 +63,7 @@ export const useInventory = () => {
   })
 
   const useUpdateCategoryInventory = () => useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<CategoryInventory> }) => {
+    mutationFn: async ({ id, data }: { id: number, data: Partial<CategoryInventory> }) => {
       const body = mapCategoryInventoryRequestFromUI(data)
       const res = await updateCategoryInventory({ path: { id }, body })
       if (res.error) throw res.error
@@ -107,10 +104,7 @@ export const useInventory = () => {
     queryKey: ['products-inventory'],
     queryFn: async (): Promise<ProductInventory[]> => {
       const res = await getAllProductsInventory()
-      const data = res.data || []
-      return Array.isArray(data)
-        ? data.map((item) => mapProductInventoryResponseToUI(item as ProductInventoryResponse))
-        : (data as any)?.content?.map((item: any) => mapProductInventoryResponseToUI(item as ProductInventoryResponse)) || []
+      return extractItems<ProductInventoryResponse>(res.data).map(mapProductInventoryResponseToUI)
     }
   })
 
@@ -135,7 +129,7 @@ export const useInventory = () => {
   })
 
   const useUpdateProductInventory = () => useMutation({
-    mutationFn: async ({ id, data }: { id: number; data: Partial<ProductInventory> }) => {
+    mutationFn: async ({ id, data }: { id: number, data: Partial<ProductInventory> }) => {
       const body = mapProductInventoryRequestFromUI(data)
       const res = await updateProductInventory({ path: { id }, body })
       if (res.error) throw res.error
@@ -176,10 +170,7 @@ export const useInventory = () => {
     queryKey: ['movements-inventory'],
     queryFn: async (): Promise<MovementInventory[]> => {
       const res = await getMovements()
-      const data = res.data || []
-      return Array.isArray(data)
-        ? data.map((item) => mapMovementInventoryResponseToUI(item as MovementInventoryResponse))
-        : (data as any)?.content?.map((item: any) => mapMovementInventoryResponseToUI(item as MovementInventoryResponse)) || []
+      return extractItems<MovementInventoryResponse>(res.data).map(mapMovementInventoryResponseToUI)
     }
   })
 
@@ -226,7 +217,7 @@ export const useInventory = () => {
   const useDeleteProductInventory = () => useMutation({
     mutationFn: async (id: number) => {
       const res = await client.delete({ url: `/api/products-inventory/${id}` })
-      if ((res as any).error) throw (res as any).error
+      if (res.error) throw res.error
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products-inventory'] })
@@ -236,7 +227,7 @@ export const useInventory = () => {
   const useDeleteCategoryInventory = () => useMutation({
     mutationFn: async (id: number) => {
       const res = await client.delete({ url: `/api/categories-inventory/${id}` })
-      if ((res as any).error) throw (res as any).error
+      if (res.error) throw res.error
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories-inventory'] })
@@ -249,7 +240,7 @@ export const useInventory = () => {
     queryKey: ['inventory-alerts', 'low-stock'],
     queryFn: async (): Promise<ProductInventory[]> => {
       const res = await client.get({ url: '/api/products-inventory/alerts/low-stock' })
-      const data = (res as any).data || []
+      const data = res.data || []
       return Array.isArray(data) ? data.map(mapProductInventoryResponseToUI) : []
     }
   })
@@ -258,7 +249,7 @@ export const useInventory = () => {
     queryKey: ['inventory-alerts', 'expiring', days],
     queryFn: async (): Promise<ProductInventory[]> => {
       const res = await client.get({ url: `/api/products-inventory/alerts/expiring?days=${toValue(days)}` })
-      const data = (res as any).data || []
+      const data = res.data || []
       return Array.isArray(data) ? data.map(mapProductInventoryResponseToUI) : []
     }
   })
@@ -267,7 +258,7 @@ export const useInventory = () => {
     queryKey: ['inventory-alerts', 'expired'],
     queryFn: async (): Promise<ProductInventory[]> => {
       const res = await client.get({ url: '/api/products-inventory/alerts/expired' })
-      const data = (res as any).data || []
+      const data = res.data || []
       return Array.isArray(data) ? data.map(mapProductInventoryResponseToUI) : []
     }
   })
@@ -277,7 +268,7 @@ export const useInventory = () => {
     queryKey: ['inventory-report', period],
     queryFn: async (): Promise<InventoryReport> => {
       const res = await client.get({ url: `/api/inventory-movements/report?period=${toValue(period)}` })
-      return (res as any).data as InventoryReport
+      return res.data as InventoryReport
     }
   })
 
