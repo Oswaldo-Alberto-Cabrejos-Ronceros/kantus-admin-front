@@ -18,52 +18,52 @@
         <UIcon name="i-lucide-loader-2" class="w-8 h-8 animate-spin text-primary" />
       </div>
       <template v-else>
-      <!-- Stats -->
-      <HomeStats :stats="orderStats" :columns="3" />
+        <!-- Stats -->
+        <HomeStats :stats="orderStats" :columns="3" />
 
-      <!-- Tabs by type -->
-      <UTabs
-        v-if="items && items.length"
-        :items="items"
-        class="w-full mt-6"
-      >
-        <template
-          v-for="type in orderTypes"
-          :key="type.id"
-          #[`type-${type.id}`]
+        <!-- Tabs by type -->
+        <UTabs
+          v-if="items && items.length"
+          :items="items"
+          class="w-full mt-6"
         >
-          <!-- Kanban-style columns -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
-            <div v-for="statusCol in statusColumns" :key="statusCol.value" class="kanban-column bg-elevated/30 p-3 rounded-xl">
-              <div class="flex items-center gap-2 mb-3 pb-2 border-b border-default">
-                <UBadge :color="statusCol.color" variant="subtle" size="xs">
-                  {{ statusCol.label }}
-                </UBadge>
-                <span class="text-xs text-muted">({{ getOrdersByTypeAndStatus(type.value, statusCol.value).length }})</span>
-              </div>
-              <div class="space-y-3">
-                <OrderCard
-                  v-for="order in getOrdersByTypeAndStatus(type.value, statusCol.value)"
-                  :key="order.id"
-                  v-bind="order"
-                  :hide-deliver-action="true"
-                  class="stagger-item"
-                  @action="handleOrderAction"
-                />
-                <div v-if="getOrdersByTypeAndStatus(type.value, statusCol.value).length === 0" class="text-center text-sm text-muted py-8">
-                  Sin pedidos
+          <template
+            v-for="type in orderTypes"
+            :key="type.id"
+            #[`type-${type.id}`]
+          >
+            <!-- Kanban-style columns -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+              <div v-for="statusCol in statusColumns" :key="statusCol.value" class="kanban-column bg-elevated/30 p-3 rounded-xl">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-default">
+                  <UBadge :color="statusCol.color" variant="subtle" size="xs">
+                    {{ statusCol.label }}
+                  </UBadge>
+                  <span class="text-xs text-muted">({{ getOrdersByTypeAndStatus(type.value, statusCol.value).length }})</span>
+                </div>
+                <div class="space-y-3">
+                  <OrderCard
+                    v-for="order in getOrdersByTypeAndStatus(type.value, statusCol.value)"
+                    :key="order.id"
+                    v-bind="order"
+                    :hide-deliver-action="true"
+                    class="stagger-item"
+                    @action="handleOrderAction"
+                  />
+                  <div v-if="getOrdersByTypeAndStatus(type.value, statusCol.value).length === 0" class="text-center text-sm text-muted py-8">
+                    Sin pedidos
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </template>
-      </UTabs>
-      <div v-else class="empty-state">
-        <UIcon name="i-lucide-cooking-pot" class="w-16 h-16 mb-4" />
-        <p class="text-lg font-medium">
-          No hay pedidos para mostrar
-        </p>
-      </div>
+          </template>
+        </UTabs>
+        <div v-else class="empty-state">
+          <UIcon name="i-lucide-cooking-pot" class="w-16 h-16 mb-4" />
+          <p class="text-lg font-medium">
+            No hay pedidos para mostrar
+          </p>
+        </div>
       </template>
     </template>
   </UDashboardPanel>
@@ -93,7 +93,6 @@ definePageMeta({
   ]
 })
 
-const { user } = useAuth()
 const toast = useToast()
 
 const { useFindAllOrders, useUpdateOrderStatus } = useOrders()

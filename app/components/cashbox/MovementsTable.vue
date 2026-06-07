@@ -18,12 +18,24 @@
           <tr class="bg-elevated/60 text-muted text-xs uppercase tracking-wider">
             <!-- expand toggle column (narrow) -->
             <th class="w-8 px-2 py-2 border-b border-default" />
-            <th class="px-3 py-2 border-b border-default text-left font-semibold">Fecha · Hora</th>
-            <th class="px-3 py-2 border-b border-default text-left font-semibold">Pedido</th>
-            <th class="px-3 py-2 border-b border-default text-left font-semibold">Método</th>
-            <th class="px-3 py-2 border-b border-default text-left font-semibold">Descripción</th>
-            <th class="px-3 py-2 border-b border-default text-left font-semibold">Tipo</th>
-            <th class="px-3 py-2 border-b border-default text-right font-semibold">Monto</th>
+            <th class="px-3 py-2 border-b border-default text-left font-semibold">
+              Fecha · Hora
+            </th>
+            <th class="px-3 py-2 border-b border-default text-left font-semibold">
+              Pedido
+            </th>
+            <th class="px-3 py-2 border-b border-default text-left font-semibold">
+              Método
+            </th>
+            <th class="px-3 py-2 border-b border-default text-left font-semibold">
+              Descripción
+            </th>
+            <th class="px-3 py-2 border-b border-default text-left font-semibold">
+              Tipo
+            </th>
+            <th class="px-3 py-2 border-b border-default text-right font-semibold">
+              Monto
+            </th>
             <th class="w-8 px-2 py-2 border-b border-default" />
           </tr>
         </thead>
@@ -132,7 +144,12 @@
                 <td colspan="6" class="px-3 py-2 border-b border-warning/20 border-dashed">
                   <div class="flex items-center gap-4 pl-3 border-l-2 border-warning/40">
                     <span class="text-xs text-muted whitespace-nowrap">{{ formatDate(group.vuelto) }}</span>
-                    <UBadge color="warning" variant="subtle" size="xs" icon="i-lucide-arrow-down-left">
+                    <UBadge
+                      color="warning"
+                      variant="subtle"
+                      size="xs"
+                      icon="i-lucide-arrow-down-left"
+                    >
                       VUELTO
                     </UBadge>
                     <span class="text-xs text-muted flex-1 truncate" :title="group.vuelto.descripcion">
@@ -204,10 +221,10 @@ const groupedMovements = computed((): MovementGroup[] => {
     if (m.tipo === 'INGRESO' && m.codigoPedidos) {
       // Buscar vuelto: EGRESO del mismo pedido cuya descripción empiece con "Vuelto"
       const vuelto = list.find(v =>
-        !usedIds.has(v.id) &&
-        v.tipo === 'EGRESO' &&
-        v.codigoPedidos === m.codigoPedidos &&
-        v.descripcion?.startsWith('Vuelto')
+        !usedIds.has(v.id)
+        && v.tipo === 'EGRESO'
+        && v.codigoPedidos === m.codigoPedidos
+        && v.descripcion?.startsWith('Vuelto')
       )
 
       groups.push({ id: String(m.id), main: m, vuelto })

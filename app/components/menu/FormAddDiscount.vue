@@ -40,8 +40,12 @@ function onSubmit() {
         <UIcon name="i-lucide-flame" class="h-4 w-4" />
       </span>
       <div class="min-w-0">
-        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">Oferta para</p>
-        <p class="text-sm font-semibold text-highlighted truncate">{{ productName }}</p>
+        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">
+          Oferta para
+        </p>
+        <p class="text-sm font-semibold text-highlighted truncate">
+          {{ productName }}
+        </p>
       </div>
     </div>
 

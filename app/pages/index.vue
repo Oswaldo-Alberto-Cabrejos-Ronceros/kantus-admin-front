@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { sub, format } from 'date-fns'
+import { sub } from 'date-fns'
 import { computed } from 'vue'
 import type { Period, Range } from '~/types'
 
@@ -14,9 +14,6 @@ const period = ref<Period>('daily')
 // ── Dashboard real ────────────────────────────────────────────────────────────
 const { useSummary } = useDashboard()
 const { data: summary, isPending: loadingSummary } = useSummary()
-
-const startDateStr = computed(() => format(range.value.start, 'yyyy-MM-dd'))
-const endDateStr   = computed(() => format(range.value.end,   'yyyy-MM-dd'))
 
 const stats = computed(() => [
   {
@@ -45,7 +42,7 @@ const stats = computed(() => [
     value: summary.value?.efectivoEnCaja ?? 0,
     prefix: 'S/ ',
     loading: loadingSummary.value
-  },
+  }
 ])
 
 // ── Top productos ─────────────────────────────────────────────────────────────
@@ -208,8 +205,12 @@ function formatPEN(value: number) {
                       {{ idx + 1 }}
                     </span>
                     <div class="flex-1 min-w-0">
-                      <p class="text-sm font-semibold text-highlighted truncate">{{ p.productName }}</p>
-                      <p class="text-[11px] text-muted">{{ p.quantity }} vendidos</p>
+                      <p class="text-sm font-semibold text-highlighted truncate">
+                        {{ p.productName }}
+                      </p>
+                      <p class="text-[11px] text-muted">
+                        {{ p.quantity }} vendidos
+                      </p>
                     </div>
                     <span class="text-sm font-bold text-primary whitespace-nowrap">
                       {{ formatPEN(p.totalCollected) }}
@@ -219,7 +220,9 @@ function formatPEN(value: number) {
 
                 <div v-else class="flex flex-col items-center justify-center py-12 text-muted gap-2">
                   <UIcon name="i-lucide-package-x" class="h-10 w-10 opacity-30" />
-                  <p class="text-xs">Sin ventas aún</p>
+                  <p class="text-xs">
+                    Sin ventas aún
+                  </p>
                 </div>
               </div>
             </div>

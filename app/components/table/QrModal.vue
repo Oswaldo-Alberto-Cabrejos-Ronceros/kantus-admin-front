@@ -11,8 +11,12 @@
 
         <!-- URL que codifica -->
         <div class="w-full rounded-lg bg-elevated/60 border border-default px-4 py-2.5 text-center">
-          <p class="text-xs text-muted mb-0.5 uppercase tracking-wide font-medium">URL del QR</p>
-          <p class="font-mono text-xs text-highlighted break-all">{{ tableUrl }}</p>
+          <p class="text-xs text-muted mb-0.5 uppercase tracking-wide font-medium">
+            URL del QR
+          </p>
+          <p class="font-mono text-xs text-highlighted break-all">
+            {{ tableUrl }}
+          </p>
         </div>
 
         <!-- Acciones -->

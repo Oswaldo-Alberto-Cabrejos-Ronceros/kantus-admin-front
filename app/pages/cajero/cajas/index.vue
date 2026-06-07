@@ -7,10 +7,14 @@
         </template>
         <template #right>
           <UTooltip v-if="hasOpenCashbox" text="Debes cerrar la caja actual antes de abrir una nueva">
-            <UButton icon="i-lucide-unlock" color="primary" disabled>Abrir Caja</UButton>
+            <UButton icon="i-lucide-unlock" color="primary" disabled>
+              Abrir Caja
+            </UButton>
           </UTooltip>
           <UModal v-else v-model:open="isModalOpen" title="Abrir Caja">
-            <UButton icon="i-lucide-unlock" color="primary">Abrir Caja</UButton>
+            <UButton icon="i-lucide-unlock" color="primary">
+              Abrir Caja
+            </UButton>
             <template #body>
               <CashboxFormOpenCashbox
                 :loading="isSubmitting"
@@ -51,8 +55,15 @@
         </div>
         <div v-else class="flex flex-col justify-center items-center h-full text-gray-500 gap-4">
           <UIcon name="i-lucide-wallet-cards" class="w-16 h-16 text-gray-300" />
-          <p class="text-lg">No tienes cajas registradas.</p>
-          <UButton icon="i-lucide-unlock" label="Abrir Caja Ahora" color="primary" @click="isModalOpen = true" />
+          <p class="text-lg">
+            No tienes cajas registradas.
+          </p>
+          <UButton
+            icon="i-lucide-unlock"
+            label="Abrir Caja Ahora"
+            color="primary"
+            @click="isModalOpen = true"
+          />
         </div>
       </template>
     </template>

@@ -12,21 +12,21 @@ const emit = defineEmits<{
 
 const documentTypeOptions = [
   { label: 'DNI', value: 'DNI' as const },
-  { label: 'CE',  value: 'CE' as const }
+  { label: 'CE', value: 'CE' as const }
 ]
 
 const contractTypeOptions = [
   { label: 'Tiempo completo', value: 'FULL_TIME' as const },
-  { label: 'Medio tiempo',    value: 'PART_TIME' as const },
-  { label: 'Por contrato',    value: 'CONTRACT' as const }
+  { label: 'Medio tiempo', value: 'PART_TIME' as const },
+  { label: 'Por contrato', value: 'CONTRACT' as const }
 ]
 
 const roleOptions = [
   { label: 'Administrador', value: 'ADMIN' as const },
-  { label: 'Mozo',          value: 'MOZO' as const },
-  { label: 'Cajero',        value: 'CAJERO' as const },
-  { label: 'Cocinero',      value: 'COCINERO' as const },
-  { label: 'Repartidor',    value: 'DELIVERY' as const }
+  { label: 'Mozo', value: 'MOZO' as const },
+  { label: 'Cajero', value: 'CAJERO' as const },
+  { label: 'Cocinero', value: 'COCINERO' as const },
+  { label: 'Repartidor', value: 'DELIVERY' as const }
 ]
 
 interface FormState {
@@ -85,7 +85,9 @@ function onSubmit() {
   <form class="flex flex-col gap-5" @submit.prevent="onSubmit">
     <!-- Personal -->
     <section class="flex flex-col gap-3">
-      <p class="kantus-section-label">Datos personales</p>
+      <p class="kantus-section-label">
+        Datos personales
+      </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <KantusInput
@@ -135,7 +137,9 @@ function onSubmit() {
 
     <!-- Contract -->
     <section class="flex flex-col gap-3">
-      <p class="kantus-section-label">Contrato</p>
+      <p class="kantus-section-label">
+        Contrato
+      </p>
 
       <KantusSelect
         v-model="state.contractType"

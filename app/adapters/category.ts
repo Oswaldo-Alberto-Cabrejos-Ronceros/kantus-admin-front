@@ -10,5 +10,5 @@ export const mapCategoryResponseToUI = (data: CategoryResponse): Category => ({
 
 export const mapCategoryRequestFromUI = (data: Partial<Category>): CategoryRequest => ({
   name: data.name || '',
-  description: data.description || ''  // requerido por el backend
+  description: data.description || '' // requerido por el backend
 })

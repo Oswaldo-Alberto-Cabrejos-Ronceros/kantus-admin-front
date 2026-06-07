@@ -22,7 +22,18 @@ export const mapCategoryInventoryRequestFromUI = (data: Partial<CategoryInventor
 })
 
 // Product Inventory
-export const mapProductInventoryResponseToUI = (data: any): ProductInventory => ({
+// El backend devuelve campos extra (stock, vencimiento, proveedor) aún no declarados
+// en ProductInventoryResponse — los añadimos por intersección hasta regenerar la API.
+type ProductInventoryRaw = ProductInventoryResponse & {
+  cantidad?: number
+  stockMinimo?: number
+  stockBajo?: boolean
+  fechaVencimiento?: string
+  supplierId?: number
+  supplierName?: string
+}
+
+export const mapProductInventoryResponseToUI = (data: ProductInventoryRaw): ProductInventory => ({
   id: data.id || 0,
   name: data.name || '',
   description: data.description,
@@ -38,9 +49,11 @@ export const mapProductInventoryResponseToUI = (data: any): ProductInventory => 
   supplierName: data.supplierName || undefined
 })
 
-export const mapProductInventoryRequestFromUI = (data: Partial<ProductInventory>): any => ({
+export const mapProductInventoryRequestFromUI = (
+  data: Partial<ProductInventory>
+): ProductInventoryRequest & { cantidad?: number, stockMinimo?: number, fechaVencimiento?: string | Date | null, supplierId?: number | null } => ({
   name: data.name || '',
-  description: data.description || null,
+  description: data.description || undefined,
   categoryId: data.categoryId || 0,
   unitary: data.unitary || 'Unidad',
   cantidad: data.cantidad ?? 0,

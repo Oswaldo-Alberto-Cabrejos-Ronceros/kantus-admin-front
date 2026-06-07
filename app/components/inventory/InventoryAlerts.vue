@@ -10,7 +10,6 @@
 
   <!-- Con alertas -->
   <div v-else class="flex flex-col gap-2">
-
     <!-- VENCIDOS -->
     <div v-if="expiredProducts.length" class="rounded-lg border border-error/30 bg-error/5 overflow-hidden">
       <button
@@ -94,7 +93,6 @@
         </div>
       </div>
     </div>
-
   </div>
 </template>
 
@@ -110,8 +108,8 @@ const props = defineProps<{
 const threshold = computed(() => props.daysThreshold ?? 7)
 
 // Estado de colapso — vencidos abierto por defecto, los demás cerrados
-const openExpired  = ref(true)
-const openLow      = ref(false)
+const openExpired = ref(true)
+const openLow = ref(false)
 const openExpiring = ref(false)
 
 const lowStockProducts = computed(() =>
@@ -119,7 +117,7 @@ const lowStockProducts = computed(() =>
 )
 
 const expiringProducts = computed(() =>
-  props.products.filter(p => {
+  props.products.filter((p) => {
     if (!p.status || !p.fechaVencimiento) return false
     const days = getDaysUntilExpiry(p.fechaVencimiento)
     return days >= 0 && days <= threshold.value
@@ -127,7 +125,7 @@ const expiringProducts = computed(() =>
 )
 
 const expiredProducts = computed(() =>
-  props.products.filter(p => {
+  props.products.filter((p) => {
     if (!p.status || !p.fechaVencimiento) return false
     return getDaysUntilExpiry(p.fechaVencimiento) < 0
   })

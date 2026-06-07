@@ -36,11 +36,11 @@ function handleAction(action: SpeedDialAction) {
 const colorClasses = (color?: string) => {
   switch (color) {
     case 'success': return 'bg-success/15 text-success ring-1 ring-success/30'
-    case 'info':    return 'bg-info/15 text-info ring-1 ring-info/30'
+    case 'info': return 'bg-info/15 text-info ring-1 ring-info/30'
     case 'warning': return 'bg-warning/15 text-warning ring-1 ring-warning/30'
-    case 'error':   return 'bg-error/15 text-error ring-1 ring-error/30'
+    case 'error': return 'bg-error/15 text-error ring-1 ring-error/30'
     case 'neutral': return 'bg-neutral/15 text-muted ring-1 ring-neutral/30'
-    default:        return 'bg-primary/15 text-primary ring-1 ring-primary/30'
+    default: return 'bg-primary/15 text-primary ring-1 ring-primary/30'
   }
 }
 

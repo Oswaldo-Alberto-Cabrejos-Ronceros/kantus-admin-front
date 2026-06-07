@@ -55,8 +55,8 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <ClientProductCard
               v-for="product in filteredProducts"
-              :key="product.id"
               :id="product.id"
+              :key="product.id"
               :name="product.name"
               :description="product.description"
               :price="product.price"

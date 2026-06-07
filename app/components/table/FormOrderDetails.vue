@@ -24,21 +24,6 @@
       <span>{{ order.customerName }}</span>
     </div>
 
-    <!-- Status change (for Mozo/Chef) -->
-     <!--     <div v-if="canChangeStatus && nextStatusInfo" class="space-y-2">
-      <h3 class="text-sm font-semibold text-muted uppercase tracking-wider">
-        Cambiar Estado
-      </h3>
-      <UButton
-        size="sm"
-        :color="nextStatusInfo.color"
-        :icon="nextStatusInfo.icon"
-        @click="emit('changeStatus', order.id, nextStatus!)"
-      >
-        {{ nextStatusInfo.label }}
-      </UButton>
-    </div> -->
-
     <div class="flex flex-col gap-3">
       <h3 class="text-sm font-semibold text-muted uppercase tracking-wider">
         Productos
@@ -138,8 +123,10 @@
           </UButton>
         </div>
 
-        <p class="text-xs text-muted mb-3">La boleta se genera automáticamente. Completa los datos solo si el cliente los necesita impresos.</p>
-        <div class="flex flex-col gap-3">
+        <p class="text-xs text-muted mb-3">
+          La boleta se genera automáticamente. Completa los datos solo si el cliente los necesita impresos.
+        </p>
+        <div v-if="wantsComprobante" class="flex flex-col gap-3">
           <UFormField label="Tipo" name="comprobante.tipo">
             <URadioGroup
               v-model="comprobanteState.tipo"
@@ -234,6 +221,9 @@ const comprobanteState = reactive({
   clienteDocumento: ''
 })
 
+// El cliente activa esto solo si quiere personalizar/imprimir el comprobante
+const wantsComprobante = ref(false)
+
 const statusColor = computed(() => {
   const colors: Record<string, 'warning' | 'info' | 'success' | 'primary' | 'error'> = {
     PENDIENTE: 'warning',
@@ -254,22 +244,6 @@ const statusDisplay = computed(() => {
     CANCELADO: 'Cancelado'
   }
   return displays[props.order.status] || props.order.status
-})
-
-const nextStatus = computed<OrderStatus | null>(() => {
-  if (props.order.status === 'LISTO') return 'ENTREGADO'
-  return null
-})
-
-const nextStatusInfo = computed(() => {
-  const info: Record<string, { label: string; color: 'info' | 'success' | 'primary'; icon: string }> = {
-    ENTREGADO: { label: 'Marcar como Entregado', color: 'primary', icon: 'i-lucide-package-check' }
-  }
-  return nextStatus.value ? info[nextStatus.value] : null
-})
-
-const canChangeStatus = computed(() => {
-  return props.order.status !== 'CANCELADO'
 })
 
 const canProcessPayment = computed(() => {
@@ -317,12 +291,14 @@ function formatPrice(value: number) {
 
 async function onSubmit(event: FormSubmitEvent<ProcessOrderRequest>) {
   const data: ProcessOrderRequest = { ...event.data }
-  // Siempre se incluye el objeto comprobante (backend usa defaults si los campos están vacíos)
-  data.comprobante = {
-    tipo: comprobanteState.tipo,
-    clienteNombre: comprobanteState.clienteNombre || undefined,
-    clienteDocumento: comprobanteState.clienteDocumento || undefined
-  }
+  // El backend siempre genera una boleta; solo enviamos los datos del cliente si se solicitó comprobante.
+  data.comprobante = wantsComprobante.value
+    ? {
+        tipo: comprobanteState.tipo,
+        clienteNombre: comprobanteState.clienteNombre || undefined,
+        clienteDocumento: comprobanteState.clienteDocumento || undefined
+      }
+    : { tipo: 'BOLETA' }
   emit('submit', data)
 }
 </script>

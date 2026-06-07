@@ -21,14 +21,14 @@ const { width } = useElementSize(cardRef)
 const { useChart } = useDashboard()
 
 const startStr = computed(() => format(props.range.start, 'yyyy-MM-dd'))
-const endStr   = computed(() => format(props.range.end,   'yyyy-MM-dd'))
+const endStr = computed(() => format(props.range.end, 'yyyy-MM-dd'))
 
 const { data: chartPoints, isPending: chartLoading } = useChart(startStr, endStr)
 
 const data = computed<DataRecord[]>(() => {
   if (!chartPoints.value?.length) return []
   return chartPoints.value.map(p => ({
-    date:   parseISO(p.date),
+    date: parseISO(p.date),
     amount: p.total
   }))
 })
@@ -101,7 +101,9 @@ const template = (d: DataRecord) => `${formatDateLabel(d.date)}: ${formatNumber(
       <!-- Sin ventas -->
       <div v-else-if="!data.length" class="h-80 sm:h-96 flex flex-col items-center justify-center gap-2 text-muted">
         <UIcon name="i-lucide-chart-no-axes-column" class="w-10 h-10 opacity-25" />
-        <p class="text-sm">Sin ventas en este período</p>
+        <p class="text-sm">
+          Sin ventas en este período
+        </p>
       </div>
       <VisXYContainer
         v-else

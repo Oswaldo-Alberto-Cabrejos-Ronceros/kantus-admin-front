@@ -6,14 +6,19 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
-          <UInput v-model="search" icon="i-lucide-search" placeholder="Buscar…" size="sm" class="w-36 md:w-48" />
+          <UInput
+            v-model="search"
+            icon="i-lucide-search"
+            placeholder="Buscar…"
+            size="sm"
+            class="w-36 md:w-48"
+          />
         </template>
       </UDashboardNavbar>
     </template>
 
     <template #body>
       <div class="flex flex-col overflow-y-auto h-full">
-
         <!-- ── Dashboard de estado ─────────────────────────────────────────── -->
         <div class="shrink-0 grid grid-cols-2 sm:grid-cols-4 gap-3 px-4 py-4 border-b border-default">
           <div class="rounded-xl border border-default bg-elevated/30 px-4 py-3 flex items-center gap-3">
@@ -21,8 +26,12 @@
               <UIcon name="i-lucide-utensils" class="w-4 h-4 text-primary" />
             </div>
             <div>
-              <p class="text-xs text-muted leading-none mb-0.5">Total</p>
-              <p class="text-2xl font-bold text-highlighted tabular-nums">{{ totalProducts }}</p>
+              <p class="text-xs text-muted leading-none mb-0.5">
+                Total
+              </p>
+              <p class="text-2xl font-bold text-highlighted tabular-nums">
+                {{ totalProducts }}
+              </p>
             </div>
           </div>
 
@@ -31,8 +40,12 @@
               <UIcon name="i-lucide-book-check" class="w-4 h-4 text-success" />
             </div>
             <div>
-              <p class="text-xs text-muted leading-none mb-0.5">Con receta</p>
-              <p class="text-2xl font-bold text-success tabular-nums">{{ withRecipe }}</p>
+              <p class="text-xs text-muted leading-none mb-0.5">
+                Con receta
+              </p>
+              <p class="text-2xl font-bold text-success tabular-nums">
+                {{ withRecipe }}
+              </p>
             </div>
           </div>
 
@@ -41,15 +54,23 @@
               <UIcon name="i-lucide-book-x" class="w-4 h-4 text-warning" />
             </div>
             <div>
-              <p class="text-xs text-muted leading-none mb-0.5">Sin receta</p>
-              <p class="text-2xl font-bold text-warning tabular-nums">{{ withoutRecipe }}</p>
+              <p class="text-xs text-muted leading-none mb-0.5">
+                Sin receta
+              </p>
+              <p class="text-2xl font-bold text-warning tabular-nums">
+                {{ withoutRecipe }}
+              </p>
             </div>
           </div>
 
           <div class="rounded-xl border border-default bg-elevated/30 px-4 py-3 flex flex-col justify-center gap-2">
             <div class="flex items-center justify-between">
-              <p class="text-xs text-muted">Completado</p>
-              <p class="text-sm font-bold text-highlighted tabular-nums">{{ completionPct }}%</p>
+              <p class="text-xs text-muted">
+                Completado
+              </p>
+              <p class="text-sm font-bold text-highlighted tabular-nums">
+                {{ completionPct }}%
+              </p>
             </div>
             <div class="w-full h-2 rounded-full bg-default overflow-hidden">
               <div
@@ -71,10 +92,11 @@
 
         <!-- ── Contenido: sidebar + lista ──────────────────────────────────── -->
         <div class="flex flex-1">
-
           <!-- Sidebar categorías (desktop) -->
           <aside class="hidden md:flex flex-col w-52 shrink-0 border-r border-default py-3 px-2 gap-0.5">
-            <p class="text-xs font-semibold text-muted uppercase tracking-wider px-2 mb-2">Categorías</p>
+            <p class="text-xs font-semibold text-muted uppercase tracking-wider px-2 mb-2">
+              Categorías
+            </p>
 
             <button
               class="flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left"
@@ -116,7 +138,6 @@
 
           <!-- Contenido principal -->
           <div class="flex-1 min-w-0">
-
             <!-- Tabs categoría móvil -->
             <div class="md:hidden flex gap-1.5 px-4 py-2 overflow-x-auto scrollbar-none border-b border-default">
               <button
@@ -139,7 +160,6 @@
 
             <!-- Lista de productos -->
             <div class="px-4 py-4 flex flex-col gap-3">
-
               <div v-if="isPendingProducts" class="flex items-center justify-center gap-2 text-muted text-sm py-16">
                 <UIcon name="i-lucide-loader-circle" class="w-4 h-4 animate-spin" />
                 Cargando…
@@ -147,7 +167,9 @@
 
               <div v-else-if="!visibleProducts.length" class="flex flex-col items-center justify-center py-16 text-muted gap-2">
                 <UIcon name="i-lucide-search-x" class="w-8 h-8 opacity-25" />
-                <p class="text-sm">Sin resultados</p>
+                <p class="text-sm">
+                  Sin resultados
+                </p>
               </div>
 
               <template v-else>
@@ -186,11 +208,13 @@
 
                     <!-- Info producto -->
                     <div class="flex-1 min-w-0">
-                      <p class="text-base font-semibold text-highlighted truncate">{{ product.name }}</p>
+                      <p class="text-base font-semibold text-highlighted truncate">
+                        {{ product.name }}
+                      </p>
                       <p class="text-sm mt-0.5">
                         <template v-if="recipeStatus(product.id) === 'has'">
                           <span v-if="recipeMap[product.id]?.length" class="text-success">
-                            ✓ {{ recipeMap[product.id].length }} ingrediente{{ recipeMap[product.id].length !== 1 ? 's' : '' }} configurado{{ recipeMap[product.id].length !== 1 ? 's' : '' }}
+                            ✓ {{ recipeMap[product.id]?.length }} ingrediente{{ recipeMap[product.id]?.length !== 1 ? 's' : '' }} configurado{{ recipeMap[product.id]?.length !== 1 ? 's' : '' }}
                           </span>
                           <span v-else class="text-success">✓ Receta configurada</span>
                         </template>
@@ -211,7 +235,6 @@
 
                   <!-- Editor de receta (expandible) -->
                   <div v-if="openProductId === product.id" class="border-t border-default/70 px-4 py-4 bg-elevated/20">
-
                     <!-- Loading -->
                     <div v-if="loadingRecipeId === product.id" class="flex items-center gap-2 text-xs text-muted py-2">
                       <UIcon name="i-lucide-loader-2" class="w-3.5 h-3.5 animate-spin" />
@@ -259,7 +282,9 @@
                             v-model="row.ingredientId"
                             class="w-full h-9 rounded-lg border border-default bg-default px-2.5 text-sm text-default focus:outline-none focus:ring-2 focus:ring-primary/30"
                           >
-                            <option :value="null" disabled>Seleccionar ingrediente…</option>
+                            <option :value="null" disabled>
+                              Seleccionar ingrediente…
+                            </option>
                             <option v-for="opt in getOptionsForRow(row)" :key="opt.value" :value="opt.value">
                               {{ opt.label }}
                             </option>
@@ -295,7 +320,9 @@
                       <!-- Estado vacío -->
                       <div v-if="!editRows.length" class="flex flex-col items-center py-4 text-muted gap-1.5 mb-3">
                         <UIcon name="i-lucide-clipboard-list" class="w-7 h-7 opacity-25" />
-                        <p class="text-xs">Agrega el primer ingrediente de esta receta.</p>
+                        <p class="text-xs">
+                          Agrega el primer ingrediente de esta receta.
+                        </p>
                       </div>
 
                       <!-- Acciones -->
@@ -310,7 +337,12 @@
                         </button>
 
                         <div class="flex items-center gap-2">
-                          <UButton size="xs" color="neutral" variant="ghost" @click="cancelEdit">
+                          <UButton
+                            size="xs"
+                            color="neutral"
+                            variant="ghost"
+                            @click="cancelEdit"
+                          >
                             Cancelar
                           </UButton>
                           <UButton
@@ -353,12 +385,16 @@
         </div>
 
         <div v-if="requestJustification.trim()" class="rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5">
-          <p class="text-xs font-semibold text-warning mb-1">Ingredientes propuestos:</p>
+          <p class="text-xs font-semibold text-warning mb-1">
+            Ingredientes propuestos:
+          </p>
           <ul class="text-xs text-muted space-y-0.5">
-            <li v-for="row in editRows.filter(r => r.ingredientId && r.quantity)" :key="row.ingredientId">
+            <li v-for="row in editRows.filter(r => r.ingredientId && r.quantity)" :key="row.ingredientId ?? undefined">
               • {{ getIngredientName(row.ingredientId) }}: {{ row.quantity }} {{ getUnit(row.ingredientId) }}
             </li>
-            <li v-if="!editRows.filter(r => r.ingredientId && r.quantity).length" class="italic">Sin ingredientes configurados</li>
+            <li v-if="!editRows.filter(r => r.ingredientId && r.quantity).length" class="italic">
+              Sin ingredientes configurados
+            </li>
           </ul>
         </div>
       </div>
@@ -366,7 +402,9 @@
 
     <template #footer>
       <div class="flex justify-end gap-2">
-        <UButton color="neutral" variant="ghost" @click="showRequestModal = false">Cancelar</UButton>
+        <UButton color="neutral" variant="ghost" @click="showRequestModal = false">
+          Cancelar
+        </UButton>
         <UButton
           color="warning"
           icon="i-lucide-send"
@@ -419,7 +457,7 @@ const productsByCategory = (catId: number) =>
   (products.value ?? []).filter(p => p.categoryId === catId)
 
 const visibleProducts = computed(() => {
-  let list = activeCategoryId.value === null
+  const list = activeCategoryId.value === null
     ? (products.value ?? [])
     : productsByCategory(activeCategoryId.value)
   const q = search.value.trim().toLowerCase()
@@ -466,7 +504,6 @@ function recipeStatus(productId: number): 'has' | 'none' | 'loading' {
 const openProductId = ref<number | null>(null)
 const loadingRecipeId = ref<number | null>(null)
 const editRows = ref<RecipeRow[]>([])
-const savingId = ref<number | null>(null)
 
 async function toggleProduct(productId: number) {
   if (openProductId.value === productId) { cancelEdit(); return }

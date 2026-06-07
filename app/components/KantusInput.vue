@@ -37,8 +37,8 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: string | number | undefined]
-  blur: [e: FocusEvent]
-  focus: [e: FocusEvent]
+  'blur': [e: FocusEvent]
+  'focus': [e: FocusEvent]
 }>()
 
 const showPassword = ref(false)

@@ -17,7 +17,9 @@
       <div class="flex items-center justify-between mb-2.5">
         <div class="flex items-baseline gap-2">
           <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-muted">Pedido</span>
-          <h3 class="text-lg font-extrabold text-highlighted leading-none">#{{ code }}</h3>
+          <h3 class="text-lg font-extrabold text-highlighted leading-none">
+            #{{ code }}
+          </h3>
         </div>
         <span class="text-[11px] text-muted font-medium">{{ timeAgo }}</span>
       </div>

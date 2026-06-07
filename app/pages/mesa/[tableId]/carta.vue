@@ -56,7 +56,7 @@
           :description="product.description"
           :price="product.price"
           :image-url="product.imageUrl || ''"
-          :promotion="product.promotion"  
+          :promotion="product.promotion"
           class="stagger-item"
           @add="addToCart(product)"
         />
@@ -83,7 +83,7 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue'
-import type { Category, Product } from '~/types'
+import type { Product } from '~/types'
 
 definePageMeta({ layout: false })
 

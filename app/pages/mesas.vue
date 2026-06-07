@@ -20,7 +20,6 @@
 
     <template #body>
       <div class="flex flex-col gap-5 pb-24 sm:pb-6 px-3 sm:px-4">
-
         <!-- Resumen rápido -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3">
           <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
@@ -28,8 +27,12 @@
               <UIcon name="i-lucide-layout-grid" class="w-4 h-4 text-primary" />
             </div>
             <div class="text-center sm:text-left">
-              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Total</p>
-              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ tables?.length ?? 0 }}</p>
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">
+                Total
+              </p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">
+                {{ tables?.length ?? 0 }}
+              </p>
             </div>
           </div>
           <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
@@ -37,8 +40,12 @@
               <UIcon name="i-lucide-users" class="w-4 h-4 text-error" />
             </div>
             <div class="text-center sm:text-left">
-              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Ocupadas</p>
-              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ occupied }}</p>
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">
+                Ocupadas
+              </p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">
+                {{ occupied }}
+              </p>
             </div>
           </div>
           <div class="rounded-2xl border border-default/60 bg-elevated/40 backdrop-blur-sm px-3 py-3 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
@@ -46,8 +53,12 @@
               <UIcon name="i-lucide-circle-check" class="w-4 h-4 text-success" />
             </div>
             <div class="text-center sm:text-left">
-              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">Libres</p>
-              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">{{ free }}</p>
+              <p class="text-[10px] sm:text-xs text-muted uppercase tracking-wider font-semibold">
+                Libres
+              </p>
+              <p class="text-base sm:text-lg font-extrabold text-highlighted leading-none mt-0.5">
+                {{ free }}
+              </p>
             </div>
           </div>
         </div>
@@ -111,7 +122,9 @@
 
             <!-- Nombre + estado bajo el círculo -->
             <div class="text-center">
-              <p class="text-sm font-semibold text-highlighted leading-tight">{{ table.name }}</p>
+              <p class="text-sm font-semibold text-highlighted leading-tight">
+                {{ table.name }}
+              </p>
               <div class="flex items-center justify-center gap-1 mt-0.5">
                 <UBadge
                   :color="table.occupied ? 'error' : 'success'"
@@ -122,7 +135,6 @@
                 </UBadge>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -131,7 +143,6 @@
           <p>No hay mesas registradas</p>
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 
@@ -229,10 +240,10 @@ function tableCircleClass(table: Table) {
 
 // Sillas decorativas alrededor del círculo
 const chairPositions = [
-  { key: 'top',    class: '-top-2 left-1/2 -translate-x-1/2' },
+  { key: 'top', class: '-top-2 left-1/2 -translate-x-1/2' },
   { key: 'bottom', class: '-bottom-2 left-1/2 -translate-x-1/2' },
-  { key: 'left',   class: 'top-1/2 -left-2 -translate-y-1/2' },
-  { key: 'right',  class: 'top-1/2 -right-2 -translate-y-1/2' }
+  { key: 'left', class: 'top-1/2 -left-2 -translate-y-1/2' },
+  { key: 'right', class: 'top-1/2 -right-2 -translate-y-1/2' }
 ]
 
 // ── Menú contextual por mesa ─────────────────────────────────────

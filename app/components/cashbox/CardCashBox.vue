@@ -18,7 +18,8 @@
           : 'bg-default/20 opacity-30'"
       />
       <!-- Status strip -->
-      <span class="absolute left-0 top-0 bottom-0 w-1"
+      <span
+        class="absolute left-0 top-0 bottom-0 w-1"
         :class="status === 'ABIERTA'
           ? 'bg-gradient-to-b from-primary/80 to-primary/30'
           : 'bg-gradient-to-b from-default/40 to-default/10'"

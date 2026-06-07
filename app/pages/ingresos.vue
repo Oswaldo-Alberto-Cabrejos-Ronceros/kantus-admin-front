@@ -9,7 +9,6 @@
     </template>
 
     <template #body>
-
       <!-- ── Stats dinámicas (últimas 50 ventas) ── -->
       <HomeStats :stats="summaryStats" :columns="4" />
 
@@ -29,7 +28,9 @@
       <!-- ── Filtros ── -->
       <div class="mt-8 flex flex-col gap-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-xl font-semibold text-highlighted">Ventas</h2>
+          <h2 class="text-xl font-semibold text-highlighted">
+            Ventas
+          </h2>
           <span class="text-xs text-muted">
             {{ searchResult?.totalElements ?? 0 }} resultado{{ (searchResult?.totalElements ?? 0) !== 1 ? 's' : '' }}
           </span>
@@ -131,7 +132,6 @@
           </div>
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 </template>

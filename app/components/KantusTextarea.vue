@@ -25,8 +25,8 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
-  blur: [e: FocusEvent]
-  focus: [e: FocusEvent]
+  'blur': [e: FocusEvent]
+  'focus': [e: FocusEvent]
 }>()
 
 const inputId = computed(() => props.id || `kantus-textarea-${Math.random().toString(36).slice(2, 8)}`)

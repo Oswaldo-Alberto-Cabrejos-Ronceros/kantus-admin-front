@@ -8,10 +8,21 @@
         <template #right>
           <div class="flex items-center gap-3">
             <template v-if="employee">
-              <UBadge v-if="hasOpenCashbox" color="success" variant="soft" size="sm">
+              <UBadge
+                v-if="hasOpenCashbox"
+                color="success"
+                variant="soft"
+                size="sm"
+              >
                 Caja Abierta: {{ activeCashbox?.name }}
               </UBadge>
-              <UBadge v-else color="error" variant="soft" size="sm" icon="i-lucide-lock">
+              <UBadge
+                v-else
+                color="error"
+                variant="soft"
+                size="sm"
+                icon="i-lucide-lock"
+              >
                 Sin caja abierta
               </UBadge>
             </template>
@@ -40,7 +51,6 @@
           />
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 
@@ -60,8 +70,12 @@
             </div>
           </div>
           <div class="text-center">
-            <p class="text-xl font-bold text-highlighted">¡Cobro registrado!</p>
-            <p class="text-sm text-muted mt-1">El pago fue procesado correctamente.</p>
+            <p class="text-xl font-bold text-highlighted">
+              ¡Cobro registrado!
+            </p>
+            <p class="text-sm text-muted mt-1">
+              El pago fue procesado correctamente.
+            </p>
           </div>
           <UButton
             v-if="lastComprobanteId"
@@ -91,7 +105,9 @@
         />
         <div v-else class="empty-state py-8">
           <UIcon name="i-lucide-armchair" class="w-12 h-12 mb-3" />
-          <p class="text-sm font-medium text-muted">Esta mesa está libre.</p>
+          <p class="text-sm font-medium text-muted">
+            Esta mesa está libre.
+          </p>
         </div>
       </template>
     </template>
@@ -114,14 +130,15 @@
 </template>
 
 <script lang="ts" setup>
-definePageMeta({
-  layout: 'waiter'
-})
 import { ref, computed } from 'vue'
 import type { Table, OrderStatus } from '~/types'
 import type { ProcessOrderRequest, TakeOrderRequest } from '~/utils/validations'
 import { useAuth } from '~/composables/auth'
 import { useEmployees } from '~/composables/useEmployees'
+
+definePageMeta({
+  layout: 'waiter'
+})
 
 const toast = useToast()
 
@@ -160,8 +177,7 @@ const tables = computed<Table[]>(() => {
   if (!rawTables.value) return []
   return (rawTables.value as Table[]).map((table: Table) => {
     const tableOrder = orders.value?.find(
-      (o: { tableId: number; status: string }) =>
-        o.tableId === table.id && o.status !== 'ENTREGADO' && o.status !== 'CANCELADO'
+      o => o.tableId === table.id && o.status !== 'ENTREGADO' && o.status !== 'CANCELADO'
     )
     return { ...table, order: tableOrder }
   })

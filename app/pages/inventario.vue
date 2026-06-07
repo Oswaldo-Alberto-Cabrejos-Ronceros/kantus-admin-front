@@ -6,13 +6,30 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
-          <UButton icon="i-lucide-folder-plus" color="neutral" variant="outline" size="sm" @click="isCategoryModalOpen = true">
+          <UButton
+            icon="i-lucide-folder-plus"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            @click="isCategoryModalOpen = true"
+          >
             Categoría
           </UButton>
-          <UButton icon="i-lucide-package-plus" color="neutral" variant="outline" size="sm" @click="isProductModalOpen = true">
+          <UButton
+            icon="i-lucide-package-plus"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            @click="isProductModalOpen = true"
+          >
             Insumo
           </UButton>
-          <UButton icon="i-lucide-plus" color="primary" size="sm" @click="isMovementModalOpen = true">
+          <UButton
+            icon="i-lucide-plus"
+            color="primary"
+            size="sm"
+            @click="isMovementModalOpen = true"
+          >
             Movimiento
           </UButton>
         </template>
@@ -21,7 +38,6 @@
 
     <template #body>
       <div class="flex flex-col h-full">
-
         <!-- Alertas -->
         <div class="shrink-0 px-4 pt-3">
           <InventoryAlerts :products="products || []" />
@@ -29,14 +45,14 @@
 
         <!-- Tabs principales -->
         <UTabs :items="tabItems" class="flex-1 flex flex-col min-h-0 px-4 pt-2">
-
           <!-- ── Tab Stock ────────────────────────────────────────────────── -->
           <template #stock>
             <div class="flex h-full min-h-0 gap-0 -mx-4 border-t border-default mt-3">
-
               <!-- Sidebar categorías (desktop) -->
               <aside class="hidden md:flex flex-col w-52 shrink-0 border-r border-default py-3 px-2 gap-0.5 overflow-y-auto">
-                <p class="text-xs font-semibold text-muted uppercase tracking-wider px-2 mb-2">Categorías</p>
+                <p class="text-xs font-semibold text-muted uppercase tracking-wider px-2 mb-2">
+                  Categorías
+                </p>
 
                 <button
                   class="flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left"
@@ -69,7 +85,6 @@
 
               <!-- Contenido principal -->
               <div class="flex-1 flex flex-col min-w-0 min-h-0">
-
                 <!-- Tabs categoría móvil -->
                 <div class="md:hidden flex gap-1.5 px-4 py-2 overflow-x-auto scrollbar-none border-b border-default shrink-0">
                   <button
@@ -125,19 +140,35 @@
 
                   <div v-else-if="!visibleProducts.length" class="flex flex-col items-center justify-center py-20 text-muted gap-3">
                     <UIcon name="i-lucide-package-x" class="w-10 h-10 opacity-25" />
-                    <p class="text-sm">Sin insumos</p>
-                    <p v-if="search" class="text-xs">Prueba otro término de búsqueda</p>
+                    <p class="text-sm">
+                      Sin insumos
+                    </p>
+                    <p v-if="search" class="text-xs">
+                      Prueba otro término de búsqueda
+                    </p>
                   </div>
 
                   <table v-else class="w-full text-sm border-collapse min-w-[640px]">
                     <thead class="sticky top-0 z-10 bg-elevated/90 backdrop-blur-sm">
                       <tr>
-                        <th class="text-left px-4 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">Insumo</th>
-                        <th class="text-left px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden md:table-cell">Categoría</th>
-                        <th class="text-right px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">Stock actual</th>
-                        <th class="text-right px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden sm:table-cell">Mínimo</th>
-                        <th class="text-left px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden lg:table-cell">Vencimiento</th>
-                        <th class="text-center px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">Estado</th>
+                        <th class="text-left px-4 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">
+                          Insumo
+                        </th>
+                        <th class="text-left px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden md:table-cell">
+                          Categoría
+                        </th>
+                        <th class="text-right px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">
+                          Stock actual
+                        </th>
+                        <th class="text-right px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden sm:table-cell">
+                          Mínimo
+                        </th>
+                        <th class="text-left px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default hidden lg:table-cell">
+                          Vencimiento
+                        </th>
+                        <th class="text-center px-3 py-2.5 text-xs font-semibold text-muted uppercase tracking-wider border-b border-default">
+                          Estado
+                        </th>
                         <th class="px-3 py-2.5 border-b border-default w-10" />
                       </tr>
                     </thead>
@@ -161,14 +192,20 @@
                               />
                             </div>
                             <div>
-                              <p class="font-medium text-highlighted text-sm leading-tight">{{ p.name }}</p>
-                              <p class="text-xs text-muted md:hidden">{{ p.categoryName }}</p>
+                              <p class="font-medium text-highlighted text-sm leading-tight">
+                                {{ p.name }}
+                              </p>
+                              <p class="text-xs text-muted md:hidden">
+                                {{ p.categoryName }}
+                              </p>
                             </div>
                           </div>
                         </td>
 
                         <!-- Categoría (desktop) -->
-                        <td class="px-3 py-2.5 text-xs text-muted hidden md:table-cell">{{ p.categoryName }}</td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden md:table-cell">
+                          {{ p.categoryName }}
+                        </td>
 
                         <!-- Stock actual -->
                         <td class="px-3 py-2.5 text-right">
@@ -251,8 +288,12 @@
                 <div class="w-14 h-14 rounded-full bg-success/10 flex items-center justify-center">
                   <UIcon name="i-lucide-circle-check" class="w-7 h-7 text-success" />
                 </div>
-                <p class="text-sm font-medium text-success">Todo el stock está sobre el mínimo</p>
-                <p class="text-xs text-muted">No hay insumos que reponer por ahora.</p>
+                <p class="text-sm font-medium text-success">
+                  Todo el stock está sobre el mínimo
+                </p>
+                <p class="text-xs text-muted">
+                  No hay insumos que reponer por ahora.
+                </p>
               </div>
 
               <template v-else>
@@ -274,9 +315,15 @@
                           <UIcon name="i-lucide-truck" class="w-4 h-4 text-primary" />
                         </div>
                         <div>
-                          <p v-if="group.supplierName" class="text-sm font-bold text-highlighted">{{ group.supplierName }}</p>
-                          <p v-else class="text-sm font-bold text-warning">Sin proveedor asignado</p>
-                          <p class="text-xs text-muted">{{ group.items.length }} insumo{{ group.items.length !== 1 ? 's' : '' }} a reponer</p>
+                          <p v-if="group.supplierName" class="text-sm font-bold text-highlighted">
+                            {{ group.supplierName }}
+                          </p>
+                          <p v-else class="text-sm font-bold text-warning">
+                            Sin proveedor asignado
+                          </p>
+                          <p class="text-xs text-muted">
+                            {{ group.items.length }} insumo{{ group.items.length !== 1 ? 's' : '' }} a reponer
+                          </p>
                         </div>
                       </div>
                       <!-- Info de contacto del proveedor -->
@@ -296,10 +343,18 @@
                     <table class="w-full text-sm">
                       <thead class="bg-elevated/20">
                         <tr>
-                          <th class="text-left px-4 py-2 text-xs font-semibold text-muted">Insumo</th>
-                          <th class="text-right px-4 py-2 text-xs font-semibold text-muted">Stock actual</th>
-                          <th class="text-right px-4 py-2 text-xs font-semibold text-muted">Stock mínimo</th>
-                          <th class="text-right px-4 py-2 text-xs font-semibold text-error">Faltan</th>
+                          <th class="text-left px-4 py-2 text-xs font-semibold text-muted">
+                            Insumo
+                          </th>
+                          <th class="text-right px-4 py-2 text-xs font-semibold text-muted">
+                            Stock actual
+                          </th>
+                          <th class="text-right px-4 py-2 text-xs font-semibold text-muted">
+                            Stock mínimo
+                          </th>
+                          <th class="text-right px-4 py-2 text-xs font-semibold text-error">
+                            Faltan
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -308,7 +363,9 @@
                           :key="item.id"
                           class="border-t border-default/50 hover:bg-elevated/20 transition-colors"
                         >
-                          <td class="px-4 py-2.5 font-medium text-highlighted">{{ item.name }}</td>
+                          <td class="px-4 py-2.5 font-medium text-highlighted">
+                            {{ item.name }}
+                          </td>
                           <td class="px-4 py-2.5 text-right tabular-nums text-warning font-semibold">
                             {{ item.cantidad }} {{ item.unitary }}
                           </td>
@@ -330,7 +387,6 @@
           <!-- ── Tab Movimientos ──────────────────────────────────────────── -->
           <template #movimientos>
             <div class="flex flex-col gap-3 mt-3">
-
               <!-- Toolbar: toggle vista + filtro tipo -->
               <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div class="flex items-center gap-1 p-0.5 rounded-lg bg-elevated border border-default">
@@ -357,13 +413,29 @@
                     v-model="movTypeFilter"
                     class="h-8 rounded-lg border border-default bg-default px-2 text-xs text-default focus:outline-none"
                   >
-                    <option value="">Todos los tipos</option>
-                    <option value="ENTRADA">Entradas</option>
-                    <option value="SALIDA_VENTA">Ventas</option>
-                    <option value="MERMA">Mermas</option>
-                    <option value="SALIDA">Salidas manuales</option>
+                    <option value="">
+                      Todos los tipos
+                    </option>
+                    <option value="ENTRADA">
+                      Entradas
+                    </option>
+                    <option value="SALIDA_VENTA">
+                      Ventas
+                    </option>
+                    <option value="MERMA">
+                      Mermas
+                    </option>
+                    <option value="SALIDA">
+                      Salidas manuales
+                    </option>
                   </select>
-                  <UInput v-model="movSearch" icon="i-lucide-search" placeholder="Buscar insumo…" size="sm" class="w-40" />
+                  <UInput
+                    v-model="movSearch"
+                    icon="i-lucide-search"
+                    placeholder="Buscar insumo…"
+                    size="sm"
+                    class="w-40"
+                  />
                 </div>
               </div>
 
@@ -384,11 +456,21 @@
                     <table class="w-full text-sm border-collapse min-w-[560px]">
                       <thead>
                         <tr class="bg-elevated/50">
-                          <th class="text-left px-3 py-2 text-xs font-semibold text-muted border-y border-default first:border-l last:border-r first:rounded-l-lg last:rounded-r-lg">Insumo</th>
-                          <th class="text-right px-3 py-2 text-xs font-semibold text-success border-y border-default">+ Entradas</th>
-                          <th class="text-right px-3 py-2 text-xs font-semibold text-error border-y border-default">− Ventas</th>
-                          <th class="text-right px-3 py-2 text-xs font-semibold text-warning border-y border-default">⚠ Mermas</th>
-                          <th class="text-right px-3 py-2 text-xs font-semibold text-muted border-y border-default last:border-r last:rounded-r-lg">Neto</th>
+                          <th class="text-left px-3 py-2 text-xs font-semibold text-muted border-y border-default first:border-l last:border-r first:rounded-l-lg last:rounded-r-lg">
+                            Insumo
+                          </th>
+                          <th class="text-right px-3 py-2 text-xs font-semibold text-success border-y border-default">
+                            + Entradas
+                          </th>
+                          <th class="text-right px-3 py-2 text-xs font-semibold text-error border-y border-default">
+                            − Ventas
+                          </th>
+                          <th class="text-right px-3 py-2 text-xs font-semibold text-warning border-y border-default">
+                            ⚠ Mermas
+                          </th>
+                          <th class="text-right px-3 py-2 text-xs font-semibold text-muted border-y border-default last:border-r last:rounded-r-lg">
+                            Neto
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -397,7 +479,9 @@
                           :key="row.productName"
                           class="border-b border-default/50 last:border-0 hover:bg-elevated/30 transition-colors"
                         >
-                          <td class="px-3 py-2.5 font-medium text-highlighted">{{ row.productName }}</td>
+                          <td class="px-3 py-2.5 font-medium text-highlighted">
+                            {{ row.productName }}
+                          </td>
                           <td class="px-3 py-2.5 text-right tabular-nums text-success">
                             <span v-if="row.entradas > 0">+{{ row.entradas }} <span class="text-xs font-normal opacity-60">{{ row.unit }}</span></span>
                             <span v-else class="text-muted">—</span>
@@ -410,7 +494,8 @@
                             <span v-if="row.mermas > 0">−{{ row.mermas }} <span class="text-xs font-normal opacity-60">{{ row.unit }}</span></span>
                             <span v-else class="text-muted">—</span>
                           </td>
-                          <td class="px-3 py-2.5 text-right tabular-nums font-bold"
+                          <td
+                            class="px-3 py-2.5 text-right tabular-nums font-bold"
                             :class="row.neto >= 0 ? 'text-success' : 'text-error'"
                           >
                             {{ row.neto >= 0 ? '+' : '' }}{{ row.neto.toFixed(3).replace(/\.?0+$/, '') }}
@@ -451,7 +536,13 @@
           <!-- ── Tab Proveedores ─────────────────────────────────────────── -->
           <template #proveedores>
             <div class="flex justify-end mb-3 mt-3">
-              <UButton icon="i-lucide-truck" color="neutral" variant="outline" size="sm" @click="isSupplierModalOpen = true">
+              <UButton
+                icon="i-lucide-truck"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                @click="isSupplierModalOpen = true"
+              >
                 Agregar proveedor
               </UButton>
             </div>
@@ -468,7 +559,6 @@
           <!-- ── Tab Reportes ────────────────────────────────────────────── -->
           <template #reportes>
             <div class="mt-3 space-y-5">
-
               <!-- Toolbar: periodo + exportar -->
               <div class="flex items-center justify-between gap-3 flex-wrap">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -501,28 +591,52 @@
               <!-- Stats principales -->
               <div v-if="report" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold text-primary">{{ report.totalProducts }}</p>
-                  <p class="text-xs text-muted mt-0.5">Insumos activos</p>
+                  <p class="text-xl font-bold text-primary">
+                    {{ report.totalProducts }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Insumos activos
+                  </p>
                 </div>
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold text-success">{{ report.cantidadEntradas }}</p>
-                  <p class="text-xs text-muted mt-0.5">Unid. ingresadas</p>
+                  <p class="text-xl font-bold text-success">
+                    {{ report.cantidadEntradas }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Unid. ingresadas
+                  </p>
                 </div>
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold text-error">{{ report.cantidadSalidas }}</p>
-                  <p class="text-xs text-muted mt-0.5">Unid. retiradas</p>
+                  <p class="text-xl font-bold text-error">
+                    {{ report.cantidadSalidas }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Unid. retiradas
+                  </p>
                 </div>
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold text-warning">{{ report.cantidadMermas }}</p>
-                  <p class="text-xs text-muted mt-0.5">Unid. en merma</p>
+                  <p class="text-xl font-bold text-warning">
+                    {{ report.cantidadMermas }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Unid. en merma
+                  </p>
                 </div>
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold" :class="report.expiringCount > 0 ? 'text-warning' : 'text-success'">{{ report.expiringCount }}</p>
-                  <p class="text-xs text-muted mt-0.5">Por vencer</p>
+                  <p class="text-xl font-bold" :class="report.expiringCount > 0 ? 'text-warning' : 'text-success'">
+                    {{ report.expiringCount }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Por vencer
+                  </p>
                 </div>
                 <div class="rounded-xl border border-default p-3 text-center">
-                  <p class="text-xl font-bold" :class="report.lowStockCount > 0 ? 'text-warning' : 'text-success'">{{ report.lowStockCount }}</p>
-                  <p class="text-xs text-muted mt-0.5">Bajo stock</p>
+                  <p class="text-xl font-bold" :class="report.lowStockCount > 0 ? 'text-warning' : 'text-success'">
+                    {{ report.lowStockCount }}
+                  </p>
+                  <p class="text-xs text-muted mt-0.5">
+                    Bajo stock
+                  </p>
                 </div>
               </div>
 
@@ -535,20 +649,40 @@
                   <table class="w-full text-sm">
                     <thead class="bg-elevated/50">
                       <tr>
-                        <th class="text-left px-4 py-2 text-xs font-semibold text-muted">Categoría</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-success">Entradas</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-error">Salidas</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-warning">Mermas</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-warning">Cant. merma</th>
+                        <th class="text-left px-4 py-2 text-xs font-semibold text-muted">
+                          Categoría
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-success">
+                          Entradas
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-error">
+                          Salidas
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-warning">
+                          Mermas
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-warning">
+                          Cant. merma
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr v-for="cat in report.byCategory" :key="cat.categoryName" class="border-t border-default/50 hover:bg-elevated/20">
-                        <td class="px-4 py-2.5 font-medium">{{ cat.categoryName }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-success">{{ cat.totalEntradas }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-error">{{ cat.totalSalidas }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-warning">{{ cat.totalMermas }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-warning font-medium">{{ cat.cantidadMermas }}</td>
+                        <td class="px-4 py-2.5 font-medium">
+                          {{ cat.categoryName }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-success">
+                          {{ cat.totalEntradas }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-error">
+                          {{ cat.totalSalidas }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-warning">
+                          {{ cat.totalMermas }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-warning font-medium">
+                          {{ cat.cantidadMermas }}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -564,16 +698,28 @@
                   <table class="w-full text-sm">
                     <thead class="bg-elevated/50">
                       <tr>
-                        <th class="text-left px-4 py-2 text-xs font-semibold text-muted">Proveedor</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-muted">N° entradas</th>
-                        <th class="text-right px-4 py-2 text-xs font-semibold text-success">Cant. recibida</th>
+                        <th class="text-left px-4 py-2 text-xs font-semibold text-muted">
+                          Proveedor
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-muted">
+                          N° entradas
+                        </th>
+                        <th class="text-right px-4 py-2 text-xs font-semibold text-success">
+                          Cant. recibida
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr v-for="sup in report.bySupplier" :key="sup.supplierName" class="border-t border-default/50 hover:bg-elevated/20">
-                        <td class="px-4 py-2.5 font-medium">{{ sup.supplierName }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-muted">{{ sup.totalEntradas }}</td>
-                        <td class="px-4 py-2.5 text-right tabular-nums text-success font-semibold">{{ sup.cantidadEntradas }}</td>
+                        <td class="px-4 py-2.5 font-medium">
+                          {{ sup.supplierName }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-muted">
+                          {{ sup.totalEntradas }}
+                        </td>
+                        <td class="px-4 py-2.5 text-right tabular-nums text-success font-semibold">
+                          {{ sup.cantidadEntradas }}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -585,7 +731,12 @@
                 <h4 class="text-xs font-bold text-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <UIcon name="i-lucide-trending-up" class="w-3.5 h-3.5" /> Top insumos con más movimiento
                 </h4>
-                <UTable class="min-w-[480px]" :data="report.topMovements" :columns="topMovementColumns" :ui="tableUi" />
+                <UTable
+                  class="min-w-[480px]"
+                  :data="report.topMovements"
+                  :columns="topMovementColumns"
+                  :ui="tableUi"
+                />
               </div>
 
               <p v-if="report" class="text-xs text-muted text-right">
@@ -651,8 +802,12 @@
         <div class="flex items-center gap-3 p-3 rounded-lg bg-warning/10 border border-warning/20">
           <UIcon name="i-lucide-alert-triangle" class="w-5 h-5 text-warning shrink-0" />
           <div>
-            <p class="text-sm font-semibold">{{ mermaProduct?.name }}</p>
-            <p class="text-xs text-muted">Stock actual: {{ mermaProduct?.cantidad }} {{ mermaProduct?.unitary }}</p>
+            <p class="text-sm font-semibold">
+              {{ mermaProduct?.name }}
+            </p>
+            <p class="text-xs text-muted">
+              Stock actual: {{ mermaProduct?.cantidad }} {{ mermaProduct?.unitary }}
+            </p>
           </div>
         </div>
 
@@ -684,7 +839,9 @@
         </div>
 
         <div class="flex justify-end gap-2">
-          <UButton color="neutral" variant="ghost" @click="isMermaModalOpen = false">Cancelar</UButton>
+          <UButton color="neutral" variant="ghost" @click="isMermaModalOpen = false">
+            Cancelar
+          </UButton>
           <UButton
             color="warning"
             icon="i-lucide-trash-2"
@@ -707,8 +864,12 @@
           <UIcon name="i-lucide-file-spreadsheet" class="w-7 h-7 text-success animate-pulse" />
         </div>
         <div class="text-center">
-          <p class="text-sm font-bold text-highlighted">Generando reporte Excel…</p>
-          <p class="text-xs text-muted mt-1">Aplicando formato profesional</p>
+          <p class="text-sm font-bold text-highlighted">
+            Generando reporte Excel…
+          </p>
+          <p class="text-xs text-muted mt-1">
+            Aplicando formato profesional
+          </p>
         </div>
         <UIcon name="i-lucide-loader-circle" class="w-5 h-5 text-muted animate-spin" />
       </div>
@@ -778,8 +939,12 @@
         <div class="flex items-start gap-3 p-3 rounded-lg bg-error/10 border border-error/20">
           <UIcon name="i-lucide-triangle-alert" class="w-5 h-5 text-error shrink-0 mt-0.5" />
           <div>
-            <p class="text-sm font-semibold text-error">¿Eliminar "{{ deleteTarget?.name }}"?</p>
-            <p class="text-xs text-muted mt-1">Esta acción es permanente y no se puede deshacer.</p>
+            <p class="text-sm font-semibold text-error">
+              ¿Eliminar "{{ deleteTarget?.name }}"?
+            </p>
+            <p class="text-xs text-muted mt-1">
+              Esta acción es permanente y no se puede deshacer.
+            </p>
             <p v-if="deleteTarget?.type === 'product'" class="text-xs text-warning mt-1">
               Solo es posible si el insumo no tiene movimientos registrados.
             </p>
@@ -789,8 +954,15 @@
           </div>
         </div>
         <div class="flex justify-end gap-2">
-          <UButton color="neutral" variant="ghost" @click="isDeleteConfirmOpen = false">Cancelar</UButton>
-          <UButton color="error" icon="i-lucide-trash-2" :loading="isSubmitting" @click="handleDelete">
+          <UButton color="neutral" variant="ghost" @click="isDeleteConfirmOpen = false">
+            Cancelar
+          </UButton>
+          <UButton
+            color="error"
+            icon="i-lucide-trash-2"
+            :loading="isSubmitting"
+            @click="handleDelete"
+          >
             Eliminar
           </UButton>
         </div>
@@ -802,9 +974,9 @@
   <KantusFabSpeedDial
     :actions="[
       { key: 'movement', label: 'Movimiento', icon: 'i-lucide-arrow-left-right', color: 'primary', onClick: () => { isMovementModalOpen = true } },
-      { key: 'product',  label: 'Insumo',     icon: 'i-lucide-package-plus',     color: 'success', onClick: () => { isProductModalOpen = true } },
-      { key: 'category', label: 'Categoría',  icon: 'i-lucide-folder-plus',      color: 'info',    onClick: () => { isCategoryModalOpen = true } },
-      { key: 'supplier', label: 'Proveedor',  icon: 'i-lucide-truck',            color: 'warning', onClick: () => { isSupplierModalOpen = true } }
+      { key: 'product', label: 'Insumo', icon: 'i-lucide-package-plus', color: 'success', onClick: () => { isProductModalOpen = true } },
+      { key: 'category', label: 'Categoría', icon: 'i-lucide-folder-plus', color: 'info', onClick: () => { isCategoryModalOpen = true } },
+      { key: 'supplier', label: 'Proveedor', icon: 'i-lucide-truck', color: 'warning', onClick: () => { isSupplierModalOpen = true } }
     ]"
   />
 </template>
@@ -812,7 +984,7 @@
 <script lang="ts" setup>
 import { h, resolveComponent, computed, ref } from 'vue'
 import type { TableColumn } from '@nuxt/ui'
-import type { ProductInventory, MovementInventory, CategoryInventory, Supplier, InventoryReportMovementSummary, InventoryReportCategorySummary, InventoryReportSupplierSummary } from '~/types'
+import type { ProductInventory, MovementInventory, CategoryInventory, Supplier, InventoryReportMovementSummary } from '~/types'
 import type { MovementInventoryRequest, ProductInventoryRequest, CategoryInventoryRequest, SupplierRequest } from '~/utils/validations'
 import { client } from '~/api/client.gen'
 
@@ -865,7 +1037,7 @@ const reposicionBySupplier = computed(() => {
   const lowStock = (products.value ?? []).filter(p => (p as any).stockBajo)
   if (!lowStock.length) return []
 
-  const bySupplier = new Map<string, { supplierId: number | null; items: typeof lowStock }>()
+  const bySupplier = new Map<string, { supplierId: number | null, items: typeof lowStock }>()
 
   for (const p of lowStock) {
     const key = p.supplierName || '__sin_proveedor__'
@@ -912,7 +1084,7 @@ const groupedMovements = computed(() => {
 
   return [...byDay.entries()].map(([date, movs]) => {
     // Dentro de cada día, agrupar por producto
-    const byProduct = new Map<string, { entradas: number; ventas: number; mermas: number; salidas: number }>()
+    const byProduct = new Map<string, { entradas: number, ventas: number, mermas: number, salidas: number }>()
     for (const m of movs) {
       const name = m.productName ?? '—'
       if (!byProduct.has(name)) byProduct.set(name, { entradas: 0, ventas: 0, mermas: 0, salidas: 0 })
@@ -983,15 +1155,10 @@ const reportPeriods = [
 const isExporting = ref(false)
 
 async function loadExcelJS() {
-  if ((window as any).ExcelJS) return (window as any).ExcelJS
-  await new Promise<void>((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'
-    s.onload = () => resolve()
-    s.onerror = reject
-    document.head.appendChild(s)
-  })
-  return (window as any).ExcelJS
+  // Carga diferida desde la dependencia local (Vite usa el bundle de navegador
+  // declarado en el campo `browser` de exceljs). Sin CDN externo ni script inyectado.
+  const mod = await import('exceljs')
+  return (mod as any).default ?? mod
 }
 
 async function exportReportToExcel() {
@@ -1007,7 +1174,7 @@ async function exportReportToExcel() {
     const PERIOD_LABELS: Record<string, string> = { weekly: 'Semanal', monthly: 'Mensual', quarterly: 'Trimestral', yearly: 'Anual' }
 
     const allReports = await Promise.all(
-      PERIOD_KEYS.map(async p => {
+      PERIOD_KEYS.map(async (p) => {
         const res = await client.get({ url: `/api/inventory-movements/report?period=${p}` })
         return (res as any).data as typeof report.value
       })
@@ -1047,9 +1214,9 @@ async function exportReportToExcel() {
     }
     function styleBadge(cell: any, type: 'ok' | 'warn' | 'error') {
       const map = {
-        ok:    { font: 'FF065F46', bg: 'FFD1FAE5', border: 'FF6EE7B7' },
-        warn:  { font: 'FF92400E', bg: 'FFFEF3C7', border: 'FFFCD34D' },
-        error: { font: 'FF7F1D1D', bg: 'FFFEE2E2', border: 'FFFCA5A5' },
+        ok: { font: 'FF065F46', bg: 'FFD1FAE5', border: 'FF6EE7B7' },
+        warn: { font: 'FF92400E', bg: 'FFFEF3C7', border: 'FFFCD34D' },
+        error: { font: 'FF7F1D1D', bg: 'FFFEE2E2', border: 'FFFCA5A5' }
       }
       const m = map[type]
       cell.font = { name: 'Calibri', bold: true, size: 10, color: { argb: m.font } }
@@ -1062,11 +1229,6 @@ async function exportReportToExcel() {
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF374151' } }
       cell.alignment = { vertical: 'middle', horizontal: 'left' }
       cell.border = BORDERS_ALL('FF374151')
-    }
-
-    function fillMerge(ws: any, row: number, fromCol: number, toCol: number, styleFn: (c: any) => void) {
-      for (let c = fromCol; c <= toCol; c++) { const cell = ws.getCell(row, c); cell.value = ''; styleFn(cell) }
-      ws.mergeCells(row, fromCol, row, toCol)
     }
 
     // ── Función para escribir una hoja de período ─────────────────────────────
@@ -1125,7 +1287,7 @@ async function exportReportToExcel() {
       const kpiVals = [rpt.totalProducts, Number(rpt.cantidadEntradas), Number(rpt.cantidadSalidas), Number(rpt.cantidadMermas), rpt.expiringCount, rpt.lowStockCount]
       kpiVals.forEach((v, i) => {
         ws.getCell(row, i + 1).value = v
-        styleNum(ws.getCell(row, i + 1), kpiColors[i])
+        styleNum(ws.getCell(row, i + 1), kpiColors[i]!)
       })
       row++
 
@@ -1257,7 +1419,7 @@ async function exportReportToExcel() {
       ['N° eventos merma', (r: any) => r.totalMermas, 'FFD97706'],
       ['Bajo stock', (r: any) => r.lowStockCount, 'FFD97706'],
       ['Por vencer (7d)', (r: any) => r.expiringCount, 'FFD97706'],
-      ['Vencidos', (r: any) => r.expiredCount, 'FFDC2626'],
+      ['Vencidos', (r: any) => r.expiredCount, 'FFDC2626']
     ] as const
 
     metrics.forEach(([label, fn, color], mi) => {
@@ -1273,7 +1435,7 @@ async function exportReportToExcel() {
 
     // ── Hojas de períodos ─────────────────────────────────────────────────────
     PERIOD_KEYS.forEach((key, i) => {
-      buildPeriodSheet(wb, allReports[i], PERIOD_LABELS[key])
+      buildPeriodSheet(wb, allReports[i], PERIOD_LABELS[key]!)
     })
 
     // ── Hoja de Stock Actual ──────────────────────────────────────────────────
@@ -1316,9 +1478,7 @@ async function exportReportToExcel() {
         wsStock.getCell(rS, 4).value = Number(p.stockMinimo); styleData(wsStock.getCell(rS, 4), 'center', alt)
         wsStock.getCell(rS, 5).value = p.unitary; styleData(wsStock.getCell(rS, 5), 'center', alt)
         const statusCell = wsStock.getCell(rS, 6)
-        if (!p.status) { statusCell.value = 'Inactivo'; styleBadge(statusCell, 'error') }
-        else if (p.stockBajo) { statusCell.value = 'Bajo stock'; styleBadge(statusCell, 'warn') }
-        else { statusCell.value = 'Normal'; styleBadge(statusCell, 'ok') }
+        if (!p.status) { statusCell.value = 'Inactivo'; styleBadge(statusCell, 'error') } else if (p.stockBajo) { statusCell.value = 'Bajo stock'; styleBadge(statusCell, 'warn') } else { statusCell.value = 'Normal'; styleBadge(statusCell, 'ok') }
         const expCell = wsStock.getCell(rS, 7)
         expCell.value = p.fechaVencimiento ? formatDate(p.fechaVencimiento) : '—'
         const days = p.fechaVencimiento ? Math.ceil((new Date(p.fechaVencimiento).getTime() - Date.now()) / 86400000) : null
@@ -1340,7 +1500,6 @@ async function exportReportToExcel() {
     link.click()
     URL.revokeObjectURL(url)
     toast.add({ title: 'Reporte exportado correctamente', color: 'success' })
-
   } catch (e: any) {
     console.error(e)
     toast.add({ title: 'Error al exportar', color: 'error' })
@@ -1354,7 +1513,7 @@ function productMenuItems(p: ProductInventory) {
   return [
     [
       { label: 'Registrar entrada', icon: 'i-lucide-package-plus', onSelect: () => openEntrada(p) },
-      { label: 'Registrar merma',   icon: 'i-lucide-trash-2',       onSelect: () => openMerma(p) }
+      { label: 'Registrar merma', icon: 'i-lucide-trash-2', onSelect: () => openMerma(p) }
     ],
     [
       { label: 'Eliminar insumo', icon: 'i-lucide-x-circle', color: 'error' as const, onSelect: () => confirmDelete('product', p.id, p.name) }
@@ -1364,42 +1523,42 @@ function productMenuItems(p: ProductInventory) {
 
 // ── Modales ──────────────────────────────────────────────────────────────────
 const isMovementModalOpen = ref(false)
-const isProductModalOpen  = ref(false)
+const isProductModalOpen = ref(false)
 const isCategoryModalOpen = ref(false)
 const isSupplierModalOpen = ref(false)
-const isSubmitting        = ref(false)
+const isSubmitting = ref(false)
 
 // Merma
 const isMermaModalOpen = ref(false)
-const mermaProduct     = ref<ProductInventory | null>(null)
-const mermaForm        = ref({ cantidad: null as number | null, razon: '' })
+const mermaProduct = ref<ProductInventory | null>(null)
+const mermaForm = ref({ cantidad: null as number | null, razon: '' })
 
 // Entrada rápida desde los 3 puntitos
 const movementInitialProductId = ref<number | undefined>(undefined)
 
 // ── Edición ──────────────────────────────────────────────────────────────────
-const isEditProductModalOpen  = ref(false)
-const editingProduct          = ref<ProductInventory | null>(null)
+const isEditProductModalOpen = ref(false)
+const editingProduct = ref<ProductInventory | null>(null)
 const isEditCategoryModalOpen = ref(false)
-const editingCategory         = ref<CategoryInventory | null>(null)
+const editingCategory = ref<CategoryInventory | null>(null)
 const isEditSupplierModalOpen = ref(false)
-const editingSupplier         = ref<Supplier | null>(null)
+const editingSupplier = ref<Supplier | null>(null)
 
 // ── Confirmación de eliminación ───────────────────────────────────────────────
 const isDeleteConfirmOpen = ref(false)
-const deleteTarget = ref<{ type: 'product' | 'category' | 'supplier'; id: number; name: string } | null>(null)
+const deleteTarget = ref<{ type: 'product' | 'category' | 'supplier', id: number, name: string } | null>(null)
 
 function confirmDelete(type: 'product' | 'category' | 'supplier', id: number, name: string) {
   deleteTarget.value = { type, id, name }
   isDeleteConfirmOpen.value = true
 }
-function openEditProduct(p: ProductInventory)  { editingProduct.value  = p; isEditProductModalOpen.value  = true }
-function openEditCategory(c: CategoryInventory){ editingCategory.value = c; isEditCategoryModalOpen.value = true }
-function openEditSupplier(s: Supplier)         { editingSupplier.value = s; isEditSupplierModalOpen.value = true }
+function openEditProduct(p: ProductInventory) { editingProduct.value = p; isEditProductModalOpen.value = true }
+function openEditCategory(c: CategoryInventory) { editingCategory.value = c; isEditCategoryModalOpen.value = true }
+function openEditSupplier(s: Supplier) { editingSupplier.value = s; isEditSupplierModalOpen.value = true }
 
 function openMerma(p: ProductInventory) {
   mermaProduct.value = p
-  mermaForm.value    = { cantidad: null, razon: '' }
+  mermaForm.value = { cantidad: null, razon: '' }
   isMermaModalOpen.value = true
 }
 function openEntrada(p: ProductInventory) {
@@ -1423,8 +1582,7 @@ async function handleMerma() {
     })
     isMermaModalOpen.value = false
     toast.add({ title: 'Merma registrada', color: 'warning' })
-  } catch { toast.add({ title: 'Error al registrar la merma', color: 'error' }) }
-  finally { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al registrar la merma', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 // ── Columnas ─────────────────────────────────────────────────────────────────
@@ -1438,7 +1596,7 @@ const tableUi = {
 }
 
 const movementColumns = computed<TableColumn<MovementInventory>[]>(() => [
-  { accessorKey: 'fecha',       header: 'Fecha',  cell: ({ row }) => new Date(row.original.fecha).toLocaleString('es-PE') },
+  { accessorKey: 'fecha', header: 'Fecha', cell: ({ row }) => new Date(row.original.fecha).toLocaleString('es-PE') },
   { accessorKey: 'productName', header: 'Insumo' },
   {
     id: 'tipo', header: 'Tipo',
@@ -1462,7 +1620,7 @@ const movementColumns = computed<TableColumn<MovementInventory>[]>(() => [
 const UButton = resolveComponent('UButton')
 
 const categoryColumns = computed<TableColumn<CategoryInventory>[]>(() => [
-  { accessorKey: 'name',        header: 'Nombre' },
+  { accessorKey: 'name', header: 'Nombre' },
   { accessorKey: 'description', header: 'Descripción' },
   {
     id: 'status', header: 'Estado',
@@ -1471,17 +1629,17 @@ const categoryColumns = computed<TableColumn<CategoryInventory>[]>(() => [
   {
     id: 'acciones', header: '',
     cell: ({ row }) => h('div', { class: 'flex items-center gap-1 justify-end' }, [
-      h(UButton, { size: 'xs', color: 'neutral', variant: 'ghost', icon: 'i-lucide-pencil',  onClick: () => openEditCategory(row.original) }),
-      h(UButton, { size: 'xs', color: 'error',   variant: 'ghost', icon: 'i-lucide-trash-2', onClick: () => confirmDelete('category', row.original.id, row.original.name) })
+      h(UButton, { size: 'xs', color: 'neutral', variant: 'ghost', icon: 'i-lucide-pencil', onClick: () => openEditCategory(row.original) }),
+      h(UButton, { size: 'xs', color: 'error', variant: 'ghost', icon: 'i-lucide-trash-2', onClick: () => confirmDelete('category', row.original.id, row.original.name) })
     ])
   }
 ])
 
 const supplierColumns = computed<TableColumn<Supplier>[]>(() => [
-  { accessorKey: 'nombre',   header: 'Nombre' },
-  { accessorKey: 'ruc',      header: 'RUC' },
+  { accessorKey: 'nombre', header: 'Nombre' },
+  { accessorKey: 'ruc', header: 'RUC' },
   { accessorKey: 'contacto', header: 'Contacto' },
-  { accessorKey: 'email',    header: 'Email' },
+  { accessorKey: 'email', header: 'Email' },
   { accessorKey: 'telefono', header: 'Teléfono' },
   {
     id: 'estado', header: 'Estado',
@@ -1490,8 +1648,8 @@ const supplierColumns = computed<TableColumn<Supplier>[]>(() => [
   {
     id: 'acciones', header: '',
     cell: ({ row }) => h('div', { class: 'flex items-center gap-1 justify-end' }, [
-      h(UButton, { size: 'xs', color: 'neutral', variant: 'ghost', icon: 'i-lucide-pencil',  onClick: () => openEditSupplier(row.original) }),
-      h(UButton, { size: 'xs', color: 'error',   variant: 'ghost', icon: 'i-lucide-trash-2', onClick: () => confirmDelete('supplier', row.original.id, row.original.nombre) })
+      h(UButton, { size: 'xs', color: 'neutral', variant: 'ghost', icon: 'i-lucide-pencil', onClick: () => openEditSupplier(row.original) }),
+      h(UButton, { size: 'xs', color: 'error', variant: 'ghost', icon: 'i-lucide-trash-2', onClick: () => confirmDelete('supplier', row.original.id, row.original.nombre) })
     ])
   }
 ])
@@ -1499,7 +1657,7 @@ const supplierColumns = computed<TableColumn<Supplier>[]>(() => [
 const topMovementColumns = computed<TableColumn<InventoryReportMovementSummary>[]>(() => [
   { accessorKey: 'productName', header: 'Insumo' },
   { accessorKey: 'totalEntradas', header: 'Entradas', cell: ({ row }) => h('span', { class: 'text-success font-medium' }, `+${row.original.totalEntradas}`) },
-  { accessorKey: 'totalSalidas',  header: 'Salidas',  cell: ({ row }) => h('span', { class: 'text-error font-medium'   }, `-${row.original.totalSalidas}`) },
+  { accessorKey: 'totalSalidas', header: 'Salidas', cell: ({ row }) => h('span', { class: 'text-error font-medium' }, `-${row.original.totalSalidas}`) },
   {
     id: 'neto', header: 'Neto',
     cell: ({ row }) => {
@@ -1511,7 +1669,7 @@ const topMovementColumns = computed<TableColumn<InventoryReportMovementSummary>[
 
 // ── Helpers de proveedor ──────────────────────────────────────────────────────
 function getSupplierPhone(name: string) { return suppliers.value?.find(s => s.nombre === name)?.telefono ?? '' }
-function getSupplierEmail(name: string) { return suppliers.value?.find(s => s.nombre === name)?.email    ?? '' }
+function getSupplierEmail(name: string) { return suppliers.value?.find(s => s.nombre === name)?.email ?? '' }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function getDaysUntilExpiry(date: string | Date): number {
@@ -1538,8 +1696,7 @@ async function handleCreateMovement(data: MovementInventoryRequest) {
     } as any)
     closeMovementModal()
     toast.add({ title: 'Movimiento registrado', color: 'success' })
-  } catch { toast.add({ title: 'Error al registrar', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al registrar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleCreateProduct(data: ProductInventoryRequest) {
@@ -1548,8 +1705,7 @@ async function handleCreateProduct(data: ProductInventoryRequest) {
     await createProductInventoryMutation.mutateAsync(data)
     isProductModalOpen.value = false
     toast.add({ title: 'Insumo agregado', color: 'success' })
-  } catch { toast.add({ title: 'Error al crear', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al crear', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleCreateCategory(data: CategoryInventoryRequest) {
@@ -1558,8 +1714,7 @@ async function handleCreateCategory(data: CategoryInventoryRequest) {
     await createCategoryInventoryMutation.mutateAsync(data)
     isCategoryModalOpen.value = false
     toast.add({ title: 'Categoría creada', color: 'success' })
-  } catch { toast.add({ title: 'Error al crear', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al crear', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleCreateSupplier(data: SupplierRequest) {
@@ -1568,8 +1723,7 @@ async function handleCreateSupplier(data: SupplierRequest) {
     await createSupplierMutation.mutateAsync({ nombre: data.nombre, ruc: data.ruc, contacto: data.contacto, telefono: data.telefono, email: data.email })
     isSupplierModalOpen.value = false
     toast.add({ title: 'Proveedor agregado', color: 'success' })
-  } catch { toast.add({ title: 'Error al crear', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al crear', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleUpdateProduct(data: ProductInventoryRequest) {
@@ -1579,8 +1733,7 @@ async function handleUpdateProduct(data: ProductInventoryRequest) {
     await updateProductMutation.mutateAsync({ id: editingProduct.value.id, data })
     isEditProductModalOpen.value = false; editingProduct.value = null
     toast.add({ title: 'Insumo actualizado', color: 'success' })
-  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleUpdateCategory(data: CategoryInventoryRequest) {
@@ -1590,8 +1743,7 @@ async function handleUpdateCategory(data: CategoryInventoryRequest) {
     await updateCategoryMutation.mutateAsync({ id: editingCategory.value.id, data })
     isEditCategoryModalOpen.value = false; editingCategory.value = null
     toast.add({ title: 'Categoría actualizada', color: 'success' })
-  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleUpdateSupplier(data: SupplierRequest) {
@@ -1604,8 +1756,7 @@ async function handleUpdateSupplier(data: SupplierRequest) {
     })
     isEditSupplierModalOpen.value = false; editingSupplier.value = null
     toast.add({ title: 'Proveedor actualizado', color: 'success' })
-  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }
-  finally  { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleDelete() {
@@ -1613,14 +1764,14 @@ async function handleDelete() {
   isSubmitting.value = true
   try {
     const { type, id } = deleteTarget.value
-    if (type === 'product')       await deleteProductMutation.mutateAsync(id)
+    if (type === 'product') await deleteProductMutation.mutateAsync(id)
     else if (type === 'category') await deleteCategoryMutation.mutateAsync(id)
-    else                           await deleteSupplierMutation.mutateAsync(id)
+    else await deleteSupplierMutation.mutateAsync(id)
     isDeleteConfirmOpen.value = false; deleteTarget.value = null
     toast.add({ title: 'Eliminado correctamente', color: 'success' })
   } catch (err: any) {
     const msg = err?.response?.data?.message || err?.message || 'No se puede eliminar'
-    toast.add({ title: msg, color: 'error', timeout: 6000 })
+    toast.add({ title: msg, color: 'error', duration: 6000 })
   } finally { isSubmitting.value = false }
 }
 </script>

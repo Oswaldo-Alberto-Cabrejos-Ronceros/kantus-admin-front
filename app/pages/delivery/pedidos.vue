@@ -44,7 +44,6 @@
           />
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 
@@ -119,7 +118,7 @@ async function handleSubmit(data: ProcessDeliveryOrderRequest) {
           color: 'success',
           actions: [{
             label: 'Ver boleta',
-            click: () => window.open(`${apiBaseUrl}/api/comprobantes/${comprobanteId}/view`, '_blank')
+            onClick: () => { window.open(`${apiBaseUrl}/api/comprobantes/${comprobanteId}/view`, '_blank') }
           }]
         })
       } else {

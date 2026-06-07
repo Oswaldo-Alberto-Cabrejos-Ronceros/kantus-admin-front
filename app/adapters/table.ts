@@ -12,5 +12,5 @@ export const mapTableResponseToUI = (data: RestaurantTableResponse): Table => ({
 
 export const mapTableRequestFromUI = (data: Partial<Table>): RestaurantTableRequest => ({
   name: data.name || '',
-  capacity: data.capacity || 1   // Backend requiere capacity
+  capacity: data.capacity || 1 // Backend requiere capacity
 })

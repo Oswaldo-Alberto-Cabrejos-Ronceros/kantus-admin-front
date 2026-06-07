@@ -10,7 +10,7 @@ const props = defineProps<{
   totalEgresos?: number
 }>()
 
-const emit = defineEmits<{ (e: 'submit', data: CloseCashboxRequest): void; (e: 'cancel'): void }>()
+const emit = defineEmits<{ (e: 'submit', data: CloseCashboxRequest): void, (e: 'cancel'): void }>()
 
 const state = reactive<CloseCashboxRequest>({
   closingAmount: undefined as unknown as number

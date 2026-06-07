@@ -34,7 +34,9 @@ function onSubmit() {
       </span>
       <div class="min-w-0 flex-1">
         <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">Nombre de la caja</span>
-        <p class="text-sm font-semibold text-highlighted truncate">{{ cashboxName }}</p>
+        <p class="text-sm font-semibold text-highlighted truncate">
+          {{ cashboxName }}
+        </p>
       </div>
     </div>
 

@@ -4,7 +4,7 @@ import { categoryInventorySchema, type CategoryInventoryRequest } from '~/utils/
 
 const props = defineProps<{
   loading?: boolean
-  initialData?: { name: string; description?: string }
+  initialData?: { name: string, description?: string }
 }>()
 
 const emit = defineEmits<{ submit: [data: CategoryInventoryRequest], cancel: [] }>()

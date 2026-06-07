@@ -16,11 +16,11 @@ const emit = defineEmits<{
 }>()
 
 const unitOptions = [
-  { label: 'Unidad',     value: 'Unidad' },
-  { label: 'Kilogramo',  value: 'Kilogramo' },
-  { label: 'Gramo',      value: 'Gramo' },
-  { label: 'Litro',      value: 'Litro' },
-  { label: 'Mililitro',  value: 'Mililitro' }
+  { label: 'Unidad', value: 'Unidad' },
+  { label: 'Kilogramo', value: 'Kilogramo' },
+  { label: 'Gramo', value: 'Gramo' },
+  { label: 'Litro', value: 'Litro' },
+  { label: 'Mililitro', value: 'Mililitro' }
 ]
 
 const state = reactive<ProductInventoryRequest>({
@@ -31,7 +31,7 @@ const state = reactive<ProductInventoryRequest>({
   cantidad: props.initialData?.cantidad ?? 0,
   stockMinimo: props.initialData?.stockMinimo ?? 5,
   fechaVencimiento: props.initialData?.fechaVencimiento ?? undefined,
-  supplierId: props.initialData?.supplierId ?? undefined
+  supplierId: props.initialData?.supplierId ?? (undefined as unknown as number)
 })
 
 watch(() => props.initialData, (d) => {
@@ -43,7 +43,7 @@ watch(() => props.initialData, (d) => {
   state.cantidad = d.cantidad ?? 0
   state.stockMinimo = d.stockMinimo ?? 5
   state.fechaVencimiento = d.fechaVencimiento ?? undefined
-  state.supplierId = d.supplierId ?? undefined
+  state.supplierId = d.supplierId ?? (undefined as unknown as number)
 }, { immediate: true })
 
 const { errorOf, touch, touchAll, validate } = useKantusForm(productInventorySchema, state)
@@ -107,7 +107,12 @@ function onSubmit() {
       <div v-if="props.initialData" class="flex flex-col gap-1">
         <div class="kantus-input has-icon opacity-60 pointer-events-none select-none">
           <UIcon name="i-lucide-hash" class="kantus-input-icon" />
-          <input type="text" :value="state.cantidad" disabled placeholder="0" />
+          <input
+            type="text"
+            :value="state.cantidad"
+            disabled
+            placeholder="0"
+          >
           <label>Stock actual</label>
         </div>
         <p class="text-[11px] text-muted ml-1 flex items-center gap-1">

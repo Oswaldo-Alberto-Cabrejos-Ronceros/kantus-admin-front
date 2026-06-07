@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { z } from 'zod'
+import type { z } from 'zod'
 import type { AuthRequest } from '~/types'
 import { loginSchema } from '~/utils/validations'
 import { client } from '~/api/client.gen'
@@ -11,11 +11,11 @@ const { useLogin } = useAuth()
 const { mutate: login, isPending } = useLogin()
 
 // ── Login state ───────────────────────────────────────────────────────────────
-const email    = ref('')
+const email = ref('')
 const password = ref('')
 const showPassword = ref(false)
-const errors   = ref<{ email?: string; password?: string }>({})
-const touched  = ref<{ email?: boolean; password?: boolean }>({})
+const errors = ref<{ email?: string, password?: string }>({})
+const touched = ref<{ email?: boolean, password?: boolean }>({})
 
 function validate(): boolean {
   const result = loginSchema.safeParse({ email: email.value, password: password.value })
@@ -51,10 +51,10 @@ watch([email, password], () => {
 const step = ref<'login' | 'email' | 'code' | 'done'>('login')
 
 // Step 1 – email
-const recoveryEmail    = ref('')
-const sendingCode      = ref(false)
-const emailError       = ref('')
-const emailTouched     = ref(false)
+const recoveryEmail = ref('')
+const sendingCode = ref(false)
+const emailError = ref('')
+const emailTouched = ref(false)
 
 function validateRecoveryEmail(): boolean {
   const trimmed = recoveryEmail.value.trim()
@@ -86,16 +86,16 @@ async function sendCode() {
 }
 
 // Step 2 – código + nueva contraseña
-const codeDigits       = ref<string[]>(['', '', '', '', '', ''])
-const codeEmail        = ref('')
-const newPassword      = ref('')
-const confirmPassword  = ref('')
-const showNewPassword  = ref(false)
-const showConfirmPw    = ref(false)
-const resetting        = ref(false)
-const codeError        = ref('')
-const passwordError    = ref('')
-const resendCooldown   = ref(0)
+const codeDigits = ref<string[]>(['', '', '', '', '', ''])
+const codeEmail = ref('')
+const newPassword = ref('')
+const confirmPassword = ref('')
+const showNewPassword = ref(false)
+const showConfirmPw = ref(false)
+const resetting = ref(false)
+const codeError = ref('')
+const passwordError = ref('')
+const resendCooldown = ref(0)
 
 const fullCode = computed(() => codeDigits.value.join(''))
 
@@ -213,14 +213,35 @@ function backToLogin() {
     <UColorModeButton class="absolute top-5 right-5 z-20" />
 
     <!-- Ambient orbs -->
-    <EmberOrb :size="520" color="amber" :opacity="0.38" :blur="100" class="-top-20 -left-20 z-0" />
-    <EmberOrb :size="460" color="wine"   :opacity="0.30" :blur="110" class="bottom-[-10rem] right-[-8rem] z-0" :delay="2200" />
-    <EmberOrb :size="300" color="orange" :opacity="0.20" :blur="75"  class="top-1/3 right-[8%] z-0" :delay="1100" />
+    <EmberOrb
+      :size="520"
+      color="amber"
+      :opacity="0.38"
+      :blur="100"
+      class="-top-20 -left-20 z-0"
+    />
+    <EmberOrb
+      :size="460"
+      color="wine"
+      :opacity="0.30"
+      :blur="110"
+      class="bottom-[-10rem] right-[-8rem] z-0"
+      :delay="2200"
+    />
+    <EmberOrb
+      :size="300"
+      color="orange"
+      :opacity="0.20"
+      :blur="75"
+      class="top-1/3 right-[8%] z-0"
+      :delay="1100"
+    />
 
     <!-- Ember spark rain -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
       <span
-        v-for="i in 24" :key="i"
+        v-for="i in 24"
+        :key="i"
         class="ember-spark"
         :style="{ '--spark-x': `${2 + i * 4.1}%`, '--spark-dur': `${2.1 + (i % 7) * 0.28}s`, '--spark-delay': `${-(i * 0.18)}s` }"
       />
@@ -263,12 +284,22 @@ function backToLogin() {
 
             <!-- ── STEP: LOGIN ───────────────────────────────────────────── -->
             <Transition name="slide-fade" mode="out-in">
-              <form v-if="step === 'login'" key="login" class="space-y-4" novalidate @submit.prevent="onSubmit">
+              <form
+                v-if="step === 'login'"
+                key="login"
+                class="space-y-4"
+                novalidate
+                @submit.prevent="onSubmit"
+              >
                 <!-- Email -->
                 <div>
                   <div class="kantus-field">
                     <input
-                      id="email" v-model="email" type="email" placeholder=" " autocomplete="email"
+                      id="email"
+                      v-model="email"
+                      type="email"
+                      placeholder=" "
+                      autocomplete="email"
                       :aria-invalid="!!errors.email"
                       @blur="touched.email = true; validate()"
                     >
@@ -285,14 +316,21 @@ function backToLogin() {
                 <div>
                   <div class="kantus-field">
                     <input
-                      id="password" v-model="password" :type="showPassword ? 'text' : 'password'"
-                      placeholder=" " autocomplete="current-password"
-                      :aria-invalid="!!errors.password" class="!pr-12"
+                      id="password"
+                      v-model="password"
+                      :type="showPassword ? 'text' : 'password'"
+                      placeholder=" "
+                      autocomplete="current-password"
+                      :aria-invalid="!!errors.password"
+                      class="!pr-12"
                       @blur="touched.password = true; validate()"
                     >
                     <label for="password">Contraseña</label>
-                    <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
-                      @click="showPassword = !showPassword">
+                    <button
+                      type="button"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
+                      @click="showPassword = !showPassword"
+                    >
                       <UIcon :name="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'" class="h-4 w-4" />
                     </button>
                   </div>
@@ -313,8 +351,11 @@ function backToLogin() {
                 <!-- Submit -->
                 <div class="pt-1">
                   <button
-                    v-motion :hovered="{ scale: 1.016 }" :tapped="{ scale: 0.97 }"
-                    type="submit" :disabled="isPending"
+                    v-motion
+                    :hovered="{ scale: 1.016 }"
+                    :tapped="{ scale: 0.97 }"
+                    type="submit"
+                    :disabled="isPending"
                     class="relative w-full rounded-full overflow-hidden flex items-center justify-between px-5 py-3.5 font-semibold text-white group disabled:opacity-70 disabled:cursor-not-allowed shimmer-on-hover"
                     style="background: var(--gradient-ember); box-shadow: 0 8px 32px -10px rgba(234,88,12,0.60), inset 0 1px 0 rgba(255,255,255,0.18);"
                   >
@@ -335,7 +376,9 @@ function backToLogin() {
                   <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 mb-2">
                     <UIcon name="i-lucide-mail" class="w-6 h-6 text-primary" />
                   </div>
-                  <p class="text-sm font-semibold text-highlighted">Recuperar contraseña</p>
+                  <p class="text-sm font-semibold text-highlighted">
+                    Recuperar contraseña
+                  </p>
                   <p class="text-xs text-muted leading-relaxed">
                     Ingresa tu correo y te enviaremos un código de 6 dígitos válido por 10 minutos.
                   </p>
@@ -344,8 +387,12 @@ function backToLogin() {
                 <div>
                   <div class="kantus-field">
                     <input
-                      id="recovery-email" v-model="recoveryEmail" type="email" placeholder=" "
-                      autocomplete="email" :aria-invalid="!!(emailTouched && emailError)"
+                      id="recovery-email"
+                      v-model="recoveryEmail"
+                      type="email"
+                      placeholder=" "
+                      autocomplete="email"
+                      :aria-invalid="!!(emailTouched && emailError)"
                       @blur="emailTouched = true; validateRecoveryEmail()"
                       @keydown.enter="sendCode"
                     >
@@ -367,7 +414,8 @@ function backToLogin() {
                     Volver
                   </button>
                   <button
-                    type="button" :disabled="sendingCode"
+                    type="button"
+                    :disabled="sendingCode"
                     class="flex-1 rounded-full py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-60"
                     style="background: var(--gradient-ember); box-shadow: 0 6px 24px -8px rgba(234,88,12,0.55);"
                     @click="sendCode"
@@ -384,7 +432,9 @@ function backToLogin() {
                   <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 mb-2">
                     <UIcon name="i-lucide-shield-check" class="w-6 h-6 text-primary" />
                   </div>
-                  <p class="text-sm font-semibold text-highlighted">Verifica tu identidad</p>
+                  <p class="text-sm font-semibold text-highlighted">
+                    Verifica tu identidad
+                  </p>
                   <p class="text-xs text-muted leading-relaxed">
                     Enviamos un código a <span class="font-semibold text-primary">{{ codeEmail }}</span>.<br>Revisa también la carpeta de spam.
                   </p>
@@ -392,12 +442,14 @@ function backToLogin() {
 
                 <!-- 6 digit inputs -->
                 <div>
-                  <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-2.5 text-center">Código de 6 dígitos</p>
+                  <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-2.5 text-center">
+                    Código de 6 dígitos
+                  </p>
                   <div class="flex justify-center gap-2">
                     <input
                       v-for="(_, i) in codeDigits"
                       :key="i"
-                      :ref="el => { if (el) digitRefs[i] = el as HTMLInputElement }"
+                      :ref="el => { if (el) (digitRefs as HTMLInputElement[])[i] = el as HTMLInputElement }"
                       v-model="codeDigits[i]"
                       type="text"
                       inputmode="numeric"
@@ -422,14 +474,20 @@ function backToLogin() {
                   <div>
                     <div class="kantus-field">
                       <input
-                        id="new-password" v-model="newPassword"
+                        id="new-password"
+                        v-model="newPassword"
                         :type="showNewPassword ? 'text' : 'password'"
-                        placeholder=" " autocomplete="new-password" class="!pr-12"
+                        placeholder=" "
+                        autocomplete="new-password"
+                        class="!pr-12"
                         @input="confirmPassword && validateNewPassword()"
                       >
                       <label for="new-password">Nueva contraseña</label>
-                      <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
-                        @click="showNewPassword = !showNewPassword">
+                      <button
+                        type="button"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
+                        @click="showNewPassword = !showNewPassword"
+                      >
                         <UIcon :name="showNewPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'" class="h-4 w-4" />
                       </button>
                     </div>
@@ -437,14 +495,20 @@ function backToLogin() {
                   <div>
                     <div class="kantus-field">
                       <input
-                        id="confirm-password" v-model="confirmPassword"
+                        id="confirm-password"
+                        v-model="confirmPassword"
                         :type="showConfirmPw ? 'text' : 'password'"
-                        placeholder=" " autocomplete="new-password" class="!pr-12"
+                        placeholder=" "
+                        autocomplete="new-password"
+                        class="!pr-12"
                         @input="validateNewPassword"
                       >
                       <label for="confirm-password">Confirmar contraseña</label>
-                      <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
-                        @click="showConfirmPw = !showConfirmPw">
+                      <button
+                        type="button"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted hover:text-primary hover:bg-primary/10 transition-colors"
+                        @click="showConfirmPw = !showConfirmPw"
+                      >
                         <UIcon :name="showConfirmPw ? 'i-lucide-eye-off' : 'i-lucide-eye'" class="h-4 w-4" />
                       </button>
                     </div>
@@ -457,7 +521,9 @@ function backToLogin() {
                 </div>
 
                 <!-- Password strength hint -->
-                <p class="text-[11px] text-muted text-center">Mínimo 8 caracteres · al menos 1 letra y 1 número</p>
+                <p class="text-[11px] text-muted text-center">
+                  Mínimo 8 caracteres · al menos 1 letra y 1 número
+                </p>
 
                 <!-- Actions -->
                 <div class="flex gap-2 pt-1">
@@ -469,7 +535,8 @@ function backToLogin() {
                     Volver
                   </button>
                   <button
-                    type="button" :disabled="resetting || fullCode.length !== 6"
+                    type="button"
+                    :disabled="resetting || fullCode.length !== 6"
                     class="flex-1 rounded-full py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-60"
                     style="background: var(--gradient-ember); box-shadow: 0 6px 24px -8px rgba(234,88,12,0.55);"
                     @click="resetPassword"
@@ -500,7 +567,9 @@ function backToLogin() {
                   <UIcon name="i-lucide-check-circle-2" class="w-8 h-8 text-success" />
                 </div>
                 <div class="space-y-1.5">
-                  <p class="text-lg font-bold text-highlighted">¡Contraseña restablecida!</p>
+                  <p class="text-lg font-bold text-highlighted">
+                    ¡Contraseña restablecida!
+                  </p>
                   <p class="text-sm text-muted leading-relaxed">
                     Tu contraseña ha sido cambiada exitosamente.<br>Ya puedes iniciar sesión con tu nueva contraseña.
                   </p>

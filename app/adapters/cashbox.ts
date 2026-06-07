@@ -13,8 +13,8 @@ export const mapCashBoxResponseToUI = (data: CashBoxResponse): CashBox => ({
   openingAmount: data.openingAmount || 0,
   currentBalance: data.currentBalance || 0,
   collectedSales: data.collectedSales || 0,
-  closingAmount: (data as any).closingAmount ?? undefined,
-  digitalBalance: (data as any).digitalBalance ?? 0,
+  closingAmount: (data as { closingAmount?: number }).closingAmount ?? undefined,
+  digitalBalance: (data as { digitalBalance?: number }).digitalBalance ?? 0,
   openingTime: data.openingTime || new Date(),
   closingTime: data.closingTime,
   // Backend usa MAYÚSCULAS, el tipo UI ahora también usa MAYÚSCULAS
@@ -37,7 +37,7 @@ export const mapMovementCashboxResponseToUI = (data: MovementCashboxResponse): M
   hora: data.hora || '',
   codigoPedidos: data.codigoPedidos,
   tipoComprobante: data.tipoComprobante,
-  metodoPago: (data as any).metodoPago ?? undefined,
+  metodoPago: (data as { metodoPago?: MovementCashbox['metodoPago'] }).metodoPago ?? undefined,
   descripcion: data.descripcion || '',
   // Backend usa MAYÚSCULAS, el tipo UI ahora también usa MAYÚSCULAS
   tipo: (data.tipo || 'EGRESO') as MovementCashboxType,

@@ -17,8 +17,8 @@ const emit = defineEmits<{
 
 const movementTypes = [
   { label: 'Entrada', value: 'ENTRADA' as const, icon: 'i-lucide-arrow-down-to-line' },
-  { label: 'Salida',  value: 'SALIDA'  as const, icon: 'i-lucide-arrow-up-from-line' },
-  { label: 'Merma',   value: 'MERMA'   as const, icon: 'i-lucide-trash-2' }
+  { label: 'Salida', value: 'SALIDA' as const, icon: 'i-lucide-arrow-up-from-line' },
+  { label: 'Merma', value: 'MERMA' as const, icon: 'i-lucide-trash-2' }
 ]
 
 const state = reactive<MovementInventoryRequest>({

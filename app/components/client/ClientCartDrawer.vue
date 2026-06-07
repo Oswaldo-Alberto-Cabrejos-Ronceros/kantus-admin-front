@@ -51,9 +51,9 @@ function formatPrice(value: number) {
       >
         <span
           v-if="totalItems > 0"
+          :key="totalItems"
           class="absolute -top-1 -right-1 min-h-5 min-w-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-extrabold text-white ring-2 ring-default tabular-nums animate-count-bounce"
           style="background: linear-gradient(135deg, #ef4444, #b91c1c);"
-          :key="totalItems"
         >
           {{ totalItems }}
         </span>

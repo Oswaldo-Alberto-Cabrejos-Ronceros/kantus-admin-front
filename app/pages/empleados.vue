@@ -20,7 +20,6 @@
 
     <template #body>
       <div class="flex flex-col gap-5 pb-24 sm:pb-6 px-3 sm:px-4">
-
         <!-- Barra de búsqueda (full-width en móvil) -->
         <UInput
           v-model="search"
@@ -64,8 +63,12 @@
         <!-- Sin resultados -->
         <div v-else-if="!filtered.length" class="text-center py-16 text-muted text-sm">
           <UIcon name="i-lucide-users" class="w-10 h-10 mx-auto mb-3 opacity-30" />
-          <p class="font-medium">No se encontraron empleados</p>
-          <p v-if="search" class="text-xs mt-1">Intenta con otro nombre o DNI</p>
+          <p class="font-medium">
+            No se encontraron empleados
+          </p>
+          <p v-if="search" class="text-xs mt-1">
+            Intenta con otro nombre o DNI
+          </p>
         </div>
 
         <!-- Grid de cards -->
@@ -94,13 +97,20 @@
                 <p class="font-semibold text-sm text-highlighted truncate leading-tight">
                   {{ emp.name }} {{ emp.lastname }}
                 </p>
-                <p class="text-xs text-muted truncate">{{ emp.documentType }}: {{ emp.documentNumber }}</p>
+                <p class="text-xs text-muted truncate">
+                  {{ emp.documentType }}: {{ emp.documentNumber }}
+                </p>
               </div>
             </div>
 
             <!-- Badges rol + estado -->
             <div class="flex items-center gap-2 flex-wrap">
-              <UBadge :color="roleBadgeColor(emp.position)" variant="subtle" size="xs" :icon="roleIcon(emp.position)">
+              <UBadge
+                :color="roleBadgeColor(emp.position)"
+                variant="subtle"
+                size="xs"
+                :icon="roleIcon(emp.position)"
+              >
                 {{ roleLabel(emp.position) }}
               </UBadge>
               <UBadge :color="emp.status ? 'success' : 'neutral'" variant="subtle" size="xs">
@@ -122,7 +132,6 @@
           </div>
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 
@@ -169,11 +178,10 @@ definePageMeta({ layout: 'admin' })
 
 const toast = useToast()
 
-const { useFindAllEmployees, useCreateEmployee } = useEmployees()
+const { useFindAllEmployees } = useEmployees()
 const { useCreateUser, useCreateEmployeeWithUser } = useUsers()
 
 const { data: employees, isPending } = useFindAllEmployees()
-const createEmployeeMutation = useCreateEmployee()
 const createUserMutation = useCreateUser()
 const createEmployeeWithUserMutation = useCreateEmployeeWithUser()
 
@@ -182,12 +190,12 @@ const search = ref('')
 const activeTab = ref('todos')
 
 const tabs = [
-  { key: 'todos',          label: 'Todos',          icon: 'i-lucide-users' },
+  { key: 'todos', label: 'Todos', icon: 'i-lucide-users' },
   { key: 'Administrative', label: 'Administrativo', icon: 'i-lucide-briefcase' },
-  { key: 'Chef',           label: 'Cocina',         icon: 'i-lucide-chef-hat' },
-  { key: 'Waiter',         label: 'Mozos',          icon: 'i-lucide-utensils' },
-  { key: 'Cashier',        label: 'Cajeros',        icon: 'i-lucide-wallet' },
-  { key: 'Delivery',       label: 'Repartidores',   icon: 'i-lucide-bike' }
+  { key: 'Chef', label: 'Cocina', icon: 'i-lucide-chef-hat' },
+  { key: 'Waiter', label: 'Mozos', icon: 'i-lucide-utensils' },
+  { key: 'Cashier', label: 'Cajeros', icon: 'i-lucide-wallet' },
+  { key: 'Delivery', label: 'Repartidores', icon: 'i-lucide-bike' }
 ]
 
 function countByRole(key: string) {
@@ -204,8 +212,8 @@ const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
   if (!q) return list
   return list.filter(e =>
-    `${e.name} ${e.lastname}`.toLowerCase().includes(q) ||
-    e.documentNumber.toLowerCase().includes(q)
+    `${e.name} ${e.lastname}`.toLowerCase().includes(q)
+    || e.documentNumber.toLowerCase().includes(q)
   )
 })
 
@@ -216,10 +224,10 @@ function initials(emp: Employee) {
 
 const ROLE_COLORS: Record<EmployeePosition, string> = {
   Administrative: 'bg-violet-500',
-  Chef:           'bg-orange-500',
-  Waiter:         'bg-sky-500',
-  Cashier:        'bg-emerald-500',
-  Delivery:       'bg-yellow-500'
+  Chef: 'bg-orange-500',
+  Waiter: 'bg-sky-500',
+  Cashier: 'bg-emerald-500',
+  Delivery: 'bg-yellow-500'
 }
 function roleColor(pos: EmployeePosition) {
   return ROLE_COLORS[pos] ?? 'bg-neutral-500'
@@ -227,10 +235,10 @@ function roleColor(pos: EmployeePosition) {
 
 const BADGE_COLORS: Record<EmployeePosition, string> = {
   Administrative: 'violet',
-  Chef:           'warning',
-  Waiter:         'info',
-  Cashier:        'success',
-  Delivery:       'warning'
+  Chef: 'warning',
+  Waiter: 'info',
+  Cashier: 'success',
+  Delivery: 'warning'
 }
 function roleBadgeColor(pos: EmployeePosition): any {
   return BADGE_COLORS[pos] ?? 'neutral'
@@ -238,10 +246,10 @@ function roleBadgeColor(pos: EmployeePosition): any {
 
 const ROLE_LABELS: Record<EmployeePosition, string> = {
   Administrative: 'Administrativo',
-  Chef:           'Cocinero',
-  Waiter:         'Mozo',
-  Cashier:        'Cajero',
-  Delivery:       'Repartidor'
+  Chef: 'Cocinero',
+  Waiter: 'Mozo',
+  Cashier: 'Cajero',
+  Delivery: 'Repartidor'
 }
 function roleLabel(pos: EmployeePosition) {
   return ROLE_LABELS[pos] ?? pos
@@ -249,10 +257,10 @@ function roleLabel(pos: EmployeePosition) {
 
 const ROLE_ICONS: Record<EmployeePosition, string> = {
   Administrative: 'i-lucide-briefcase',
-  Chef:           'i-lucide-chef-hat',
-  Waiter:         'i-lucide-utensils',
-  Cashier:        'i-lucide-wallet',
-  Delivery:       'i-lucide-bike'
+  Chef: 'i-lucide-chef-hat',
+  Waiter: 'i-lucide-utensils',
+  Cashier: 'i-lucide-wallet',
+  Delivery: 'i-lucide-bike'
 }
 function roleIcon(pos: EmployeePosition) {
   return ROLE_ICONS[pos] ?? 'i-lucide-user'
@@ -261,7 +269,7 @@ function roleIcon(pos: EmployeePosition) {
 const CONTRACT_LABELS: Record<ContractType, string> = {
   FULL_TIME: 'Tiempo completo',
   PART_TIME: 'Medio tiempo',
-  CONTRACT:  'Contrato'
+  CONTRACT: 'Contrato'
 }
 function contractLabel(ct: ContractType) {
   return CONTRACT_LABELS[ct] ?? ct
@@ -292,6 +300,8 @@ async function handleAssignUser(data: AssignUserRequest) {
     await createUserMutation.mutateAsync({
       username: data.username.split('@')[0] || data.username,
       password: data.password,
+      roleId: data.roleId,
+      employeeId: data.employeeId,
       status: true
     })
     isAssignModalOpen.value = false

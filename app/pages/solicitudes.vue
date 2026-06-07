@@ -27,7 +27,6 @@
 
     <template #body>
       <div class="flex flex-col overflow-y-auto h-full px-4 py-4 gap-4">
-
         <!-- Loading -->
         <div v-if="isPending" class="flex items-center justify-center gap-2 text-muted text-sm py-16">
           <UIcon name="i-lucide-loader-circle" class="w-4 h-4 animate-spin" />
@@ -37,7 +36,9 @@
         <!-- Vacío -->
         <div v-else-if="!filtered.length" class="flex flex-col items-center justify-center py-16 text-muted gap-2">
           <UIcon name="i-lucide-inbox" class="w-10 h-10 opacity-20" />
-          <p class="text-sm">No hay solicitudes {{ statusFilter !== 'ALL' ? statusFilterLabel(statusFilter) : '' }}</p>
+          <p class="text-sm">
+            No hay solicitudes {{ statusFilter !== 'ALL' ? statusFilterLabel(statusFilter) : '' }}
+          </p>
         </div>
 
         <!-- Cards de solicitudes -->
@@ -49,7 +50,7 @@
             :class="{
               'border-warning/40': req.status === 'PENDING',
               'border-success/30': req.status === 'APPROVED',
-              'border-error/30': req.status === 'REJECTED',
+              'border-error/30': req.status === 'REJECTED'
             }"
           >
             <!-- Header de la card -->
@@ -65,7 +66,9 @@
                 <p class="text-base font-semibold text-highlighted">
                   {{ req.entityName ?? `ID ${req.entityId}` }}
                 </p>
-                <p class="text-xs text-muted">Solicitado por <span class="font-medium text-default">{{ req.requestedByName }}</span></p>
+                <p class="text-xs text-muted">
+                  Solicitado por <span class="font-medium text-default">{{ req.requestedByName }}</span>
+                </p>
               </div>
 
               <span
@@ -73,7 +76,7 @@
                 :class="{
                   'bg-warning/10 text-warning': req.status === 'PENDING',
                   'bg-success/10 text-success': req.status === 'APPROVED',
-                  'bg-error/10 text-error': req.status === 'REJECTED',
+                  'bg-error/10 text-error': req.status === 'REJECTED'
                 }"
               >
                 {{ statusLabel(req.status) }}
@@ -82,13 +85,19 @@
 
             <!-- Justificación -->
             <div class="px-4 pt-3 pb-2">
-              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-1">Justificación</p>
-              <p class="text-sm text-default">{{ req.justification }}</p>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-1">
+                Justificación
+              </p>
+              <p class="text-sm text-default">
+                {{ req.justification }}
+              </p>
             </div>
 
             <!-- Payload para RECIPE_CHANGE -->
             <div v-if="req.type === 'RECIPE_CHANGE' && req.payload" class="px-4 pb-3">
-              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-2">Receta propuesta</p>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-2">
+                Receta propuesta
+              </p>
               <div class="rounded-lg border border-default bg-elevated/30 overflow-hidden">
                 <div class="grid grid-cols-2 gap-x-4 px-3 py-1.5 text-xs font-medium text-muted border-b border-default/60">
                   <span>Ingrediente</span>
@@ -110,9 +119,15 @@
 
             <!-- Comentario admin si ya fue revisado -->
             <div v-if="req.adminComment" class="px-4 pb-3">
-              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-1">Comentario del admin</p>
-              <p class="text-sm text-default italic">{{ req.adminComment }}</p>
-              <p class="text-xs text-muted mt-0.5">— {{ req.reviewedByName }} · {{ formatDate(req.reviewedAt) }}</p>
+              <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-1">
+                Comentario del admin
+              </p>
+              <p class="text-sm text-default italic">
+                {{ req.adminComment }}
+              </p>
+              <p class="text-xs text-muted mt-0.5">
+                — {{ req.reviewedByName }} · {{ formatDate(req.reviewedAt) }}
+              </p>
             </div>
 
             <!-- Acciones (solo si PENDING) -->
@@ -123,7 +138,7 @@
                 type="text"
                 placeholder="Comentario (opcional)…"
                 class="flex-1 h-8 rounded-lg border border-default bg-default px-2.5 text-xs text-default focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
+              >
               <UButton
                 size="xs"
                 color="error"
@@ -171,7 +186,7 @@ const rejectMutation = useRejectRequest()
 // ── Filtros ───────────────────────────────────────────────────────────────────
 type FilterValue = 'ALL' | ServiceRequestStatus
 
-const statusFilters: { value: FilterValue; label: string }[] = [
+const statusFilters: { value: FilterValue, label: string }[] = [
   { value: 'ALL', label: 'Todas' },
   { value: 'PENDING', label: 'Pendientes' },
   { value: 'APPROVED', label: 'Aprobadas' },

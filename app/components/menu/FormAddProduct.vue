@@ -23,7 +23,8 @@ const state = reactive<ProductRequest>({
   name: props.initialData?.name ?? '',
   description: props.initialData?.description ?? '',
   price: (props.initialData?.price as number) ?? (undefined as unknown as number),
-  categoryId: (props.initialData?.categoryId as number) ?? (undefined as unknown as number)
+  categoryId: (props.initialData?.categoryId as number) ?? (undefined as unknown as number),
+  imageUrl: props.initialData?.imageUrl ?? ''
 })
 
 watch(() => props.initialData, (newData) => {
@@ -31,7 +32,47 @@ watch(() => props.initialData, (newData) => {
   state.description = newData?.description ?? ''
   state.price = (newData?.price as number) ?? (undefined as unknown as number)
   state.categoryId = (newData?.categoryId as number) ?? (undefined as unknown as number)
+  state.imageUrl = newData?.imageUrl ?? ''
 })
+
+// ── Cloudinary ───────────────────────────────────────────────────────────────
+const { uploading, uploadError, uploadImage, validateFile } = useCloudinary()
+const fileInput = ref<HTMLInputElement | null>(null)
+const localPreview = ref<string | null>(null)
+
+async function onFileSelected(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+
+  const validationError = validateFile(file)
+  if (validationError) {
+    uploadError.value = validationError
+    return
+  }
+
+  // Preview local inmediato
+  localPreview.value = URL.createObjectURL(file)
+
+  // Cloudinary genera un ID único por cada subida.
+  // El overwrite requiere preset firmado (signed) — no disponible en unsigned.
+  const url = await uploadImage(file)
+  if (url) {
+    state.imageUrl = url
+    localPreview.value = null // ya tenemos la URL real
+  } else {
+    localPreview.value = null
+  }
+
+  // Limpiar el input para permitir re-seleccionar el mismo archivo
+  if (fileInput.value) fileInput.value.value = ''
+}
+
+function removeImage() {
+  state.imageUrl = ''
+  localPreview.value = null
+}
+
+const displayImage = computed(() => localPreview.value ?? (state.imageUrl || null))
 
 const { errorOf, touch, touchAll, validate } = useKantusForm(productSchema, state)
 
@@ -39,7 +80,6 @@ const { errorOf, touch, touchAll, validate } = useKantusForm(productSchema, stat
 const isEditing = computed(() => !!props.initialData?.id)
 const recipeOpen = ref(false)
 const recipeRows = ref<RecipeRow[]>([])
-const recipeLoading = ref(false)
 
 const { useFindRecipeByProduct } = useRecipe()
 const productId = computed(() => props.initialData?.id ?? null)
@@ -163,6 +203,95 @@ function onSubmit() {
       />
     </div>
 
+    <!-- ── Imagen del producto (opcional) ──────────────────────────────── -->
+    <div class="flex flex-col gap-2">
+      <p class="text-xs font-semibold text-muted uppercase tracking-wide flex items-center gap-1.5">
+        <UIcon name="i-lucide-image" class="w-3.5 h-3.5" />
+        Imagen del producto
+        <span class="normal-case font-normal text-muted/60">(opcional)</span>
+      </p>
+
+      <!-- Con imagen: preview + acciones -->
+      <div v-if="displayImage" class="relative group rounded-xl overflow-hidden border border-default bg-elevated/30" style="height: 160px;">
+        <img
+          :src="displayImage"
+          alt="Imagen del producto"
+          class="w-full h-full object-cover"
+        >
+        <!-- Overlay con acciones -->
+        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+          <button
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-colors"
+            @click="fileInput?.click()"
+          >
+            <UIcon name="i-lucide-pencil" class="w-3.5 h-3.5" />
+            Cambiar
+          </button>
+          <button
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-error/20 hover:bg-error/40 text-white text-xs font-semibold border border-error/30 transition-colors"
+            @click="removeImage"
+          >
+            <UIcon name="i-lucide-trash-2" class="w-3.5 h-3.5" />
+            Eliminar
+          </button>
+        </div>
+        <!-- Badge de cargando -->
+        <div v-if="uploading" class="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2">
+          <UIcon name="i-lucide-loader-2" class="w-6 h-6 text-white animate-spin" />
+          <p class="text-white text-xs font-semibold">
+            Subiendo imagen…
+          </p>
+        </div>
+      </div>
+
+      <!-- Sin imagen: zona de drop -->
+      <div v-else>
+        <button
+          type="button"
+          :disabled="uploading"
+          class="w-full rounded-xl border-2 border-dashed border-default hover:border-primary/40 hover:bg-primary/4 transition-colors flex flex-col items-center justify-center gap-2 py-8 disabled:opacity-50 disabled:cursor-not-allowed"
+          @click="fileInput?.click()"
+        >
+          <div v-if="uploading" class="flex flex-col items-center gap-2">
+            <UIcon name="i-lucide-loader-2" class="w-7 h-7 text-primary animate-spin" />
+            <p class="text-xs text-muted">
+              Subiendo a Cloudinary…
+            </p>
+          </div>
+          <template v-else>
+            <div class="w-10 h-10 rounded-xl bg-elevated flex items-center justify-center">
+              <UIcon name="i-lucide-image-plus" class="w-5 h-5 text-muted" />
+            </div>
+            <div class="text-center">
+              <p class="text-xs font-semibold text-default">
+                Hacer clic para subir imagen
+              </p>
+              <p class="text-xs text-muted mt-0.5">
+                JPG, PNG, WEBP · Máx. 5 MB
+              </p>
+            </div>
+          </template>
+        </button>
+
+        <!-- Error de subida -->
+        <p v-if="uploadError" class="text-xs text-error mt-1.5 flex items-center gap-1">
+          <UIcon name="i-lucide-alert-circle" class="w-3 h-3" />
+          {{ uploadError }}
+        </p>
+      </div>
+
+      <!-- Input file oculto -->
+      <input
+        ref="fileInput"
+        type="file"
+        accept="image/*"
+        class="hidden"
+        @change="onFileSelected"
+      >
+    </div>
+
     <!-- ── Sección Receta (solo en edición) ──────────────────────────────── -->
     <template v-if="isEditing">
       <div class="border border-default rounded-xl overflow-hidden">
@@ -276,7 +405,9 @@ function onSubmit() {
                     v-model="row.ingredientId"
                     class="w-full h-8 rounded-lg border border-default bg-default px-2 text-xs text-default focus:outline-none focus:ring-1 focus:ring-primary/50"
                   >
-                    <option :value="null" disabled>Seleccionar…</option>
+                    <option :value="null" disabled>
+                      Seleccionar…
+                    </option>
                     <option v-for="opt in ingredientOptions" :key="opt.value" :value="opt.value">
                       {{ opt.label }}
                     </option>

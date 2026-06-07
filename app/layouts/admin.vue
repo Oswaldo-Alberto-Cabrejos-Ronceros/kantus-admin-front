@@ -9,15 +9,16 @@ interface NavItem {
 }
 
 const links: NavItem[] = [
-  { label: 'Inicio',          icon: 'i-lucide-house',             to: '/' },
-  { label: 'Gestión de carta', icon: 'i-lucide-receipt-text',     to: '/gestion-carta' },
-  { label: 'Pedidos / Cocina', icon: 'i-lucide-cooking-pot',      to: '/pedidos-cocina' },
-  { label: 'Cajas',            icon: 'i-lucide-hand-coins',       to: '/cajas' },
-  { label: 'Inventario',       icon: 'i-lucide-archive',          to: '/inventario' },
-  { label: 'Mesas',            icon: 'i-lucide-table',            to: '/mesas' },
-  { label: 'Empleados',        icon: 'i-lucide-square-user-round', to: '/empleados' },
-  { label: 'Ingresos',         icon: 'i-lucide-banknote',         to: '/ingresos' },
-  { label: 'Solicitudes',      icon: 'i-lucide-clipboard-list',   to: '/solicitudes' }
+  { label: 'Inicio', icon: 'i-lucide-house', to: '/' },
+  { label: 'Gestión de carta', icon: 'i-lucide-receipt-text', to: '/gestion-carta' },
+  { label: 'Pedidos / Cocina', icon: 'i-lucide-cooking-pot', to: '/pedidos-cocina' },
+  { label: 'Cajas', icon: 'i-lucide-hand-coins', to: '/cajas' },
+  { label: 'Inventario', icon: 'i-lucide-archive', to: '/inventario' },
+  { label: 'Mesas', icon: 'i-lucide-table', to: '/mesas' },
+  { label: 'Empleados', icon: 'i-lucide-square-user-round', to: '/empleados' },
+  { label: 'Ingresos', icon: 'i-lucide-banknote', to: '/ingresos' },
+  { label: 'Solicitudes', icon: 'i-lucide-clipboard-list', to: '/solicitudes' },
+  { label: 'WhatsApp Chat', icon: 'i-lucide-message-circle', to: '/chat' }
 ]
 
 const isActive = (to: string) => {
@@ -56,10 +57,10 @@ function onItemClick() {
                 :delay-duration="100"
               >
                 <NuxtLink
+                  v-motion
                   :to="link.to"
                   class="kantus-nav-item group"
                   :class="isActive(link.to) && 'is-active'"
-                  v-motion
                   :initial="{ opacity: 0, x: -16 }"
                   :enter="{ opacity: 1, x: 0, transition: { duration: 350, delay: 80 + i * 45, ease: [0.23, 1, 0.32, 1] } }"
                   @click="onItemClick"
@@ -75,10 +76,10 @@ function onItemClick() {
 
               <NuxtLink
                 v-else
+                v-motion
                 :to="link.to"
                 class="kantus-nav-item group"
                 :class="isActive(link.to) && 'is-active'"
-                v-motion
                 :initial="{ opacity: 0, x: -16 }"
                 :enter="{ opacity: 1, x: 0, transition: { duration: 350, delay: 80 + i * 45 } }"
                 @click="onItemClick"

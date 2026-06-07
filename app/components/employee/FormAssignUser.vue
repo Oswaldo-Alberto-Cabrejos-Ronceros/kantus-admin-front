@@ -11,11 +11,11 @@ const props = defineProps<{
 const emit = defineEmits<{ submit: [data: AssignUserRequest], cancel: [] }>()
 
 const roleOptions = [
-  { label: 'Mozo',     value: 2 },
-  { label: 'Cajero',   value: 3 },
+  { label: 'Mozo', value: 2 },
+  { label: 'Cajero', value: 3 },
   { label: 'Cocinero', value: 4 },
   { label: 'Delivery', value: 5 },
-  { label: 'Admin',    value: 1 }
+  { label: 'Admin', value: 1 }
 ]
 
 const state = reactive<AssignUserRequest>({
@@ -43,8 +43,12 @@ function onSubmit() {
         <UIcon name="i-lucide-user-plus" class="h-4 w-4" />
       </span>
       <div class="min-w-0">
-        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">Asignar usuario a</p>
-        <p class="text-sm font-semibold text-highlighted truncate">{{ employeeName }}</p>
+        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">
+          Asignar usuario a
+        </p>
+        <p class="text-sm font-semibold text-highlighted truncate">
+          {{ employeeName }}
+        </p>
       </div>
     </div>
 

@@ -60,7 +60,9 @@ function select(value: T) {
       <UIcon name="i-lucide-alert-circle" class="h-3 w-3 shrink-0" />
       {{ error }}
     </p>
-    <p v-else-if="helper" class="text-[11px] text-muted mt-1.5 ml-1">{{ helper }}</p>
+    <p v-else-if="helper" class="text-[11px] text-muted mt-1.5 ml-1">
+      {{ helper }}
+    </p>
   </div>
 </template>
 

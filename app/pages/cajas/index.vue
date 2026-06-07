@@ -8,7 +8,12 @@
         <template #right>
           <!-- Desktop only: header button -->
           <UTooltip v-if="hasOpenCashbox" :text="`Caja activa: ${activeCashbox?.name}. Debes cerrarla antes de abrir otra.`">
-            <UButton class="hidden sm:inline-flex" icon="i-lucide-unlock" color="primary" disabled>
+            <UButton
+              class="hidden sm:inline-flex"
+              icon="i-lucide-unlock"
+              color="primary"
+              disabled
+            >
               Abrir caja
             </UButton>
           </UTooltip>
@@ -56,8 +61,12 @@
             <span class="absolute inset-0 rounded-full bg-primary/20 blur-2xl" />
             <UIcon name="i-lucide-wallet-cards" class="relative w-14 h-14 text-primary/60" />
           </div>
-          <p class="text-base font-bold text-highlighted">No hay cajas registradas</p>
-          <p class="text-sm text-muted max-w-xs">Abre la primera caja del día para empezar a registrar ventas.</p>
+          <p class="text-base font-bold text-highlighted">
+            No hay cajas registradas
+          </p>
+          <p class="text-sm text-muted max-w-xs">
+            Abre la primera caja del día para empezar a registrar ventas.
+          </p>
           <button
             v-motion
             :hovered="{ scale: 1.02 }"
@@ -71,7 +80,6 @@
           </button>
         </div>
       </template>
-
     </template>
   </UDashboardPanel>
 
@@ -82,7 +90,9 @@
         <div class="flex items-start gap-3 p-3 rounded-xl bg-warning/10 border border-warning/30">
           <UIcon name="i-lucide-triangle-alert" class="w-5 h-5 text-warning shrink-0 mt-0.5" />
           <div>
-            <p class="text-sm font-bold text-warning">Usa el rol de Cajero</p>
+            <p class="text-sm font-bold text-warning">
+              Usa el rol de Cajero
+            </p>
             <p class="text-xs text-warning/90 mt-1">
               Las cajas deben ser abiertas por el cajero del turno. Abrir como Admin dificulta la auditoría.
             </p>

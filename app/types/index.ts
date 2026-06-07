@@ -17,7 +17,7 @@ export interface Category {
 export interface Product {
   id: number
   categoryId: number
-  imageUrl?: string        // No es parte del ProductRequest del backend, se gestiona aparte
+  imageUrl?: string // No es parte del ProductRequest del backend, se gestiona aparte
   name: string
   description: string
   price: number
@@ -133,7 +133,7 @@ export interface RecipeRow {
 export interface MovementInventory {
   id: number
   fecha: string | Date
-  productInventoryId: number    // Backend usa "productInventoryId" (no "productId")
+  productInventoryId: number // Backend usa "productInventoryId" (no "productId")
   productName: string
   tipo: MovementType
   cantidad: number
@@ -189,7 +189,7 @@ export interface Employee {
   documentNumber: string
   position: EmployeePosition
   contractType: ContractType
-  weeklyHours: number       // Backend: weeklyHours (no hoursWeek)
+  weeklyHours: number // Backend: weeklyHours (no hoursWeek)
   hourlyWage: number
   status: boolean
   // System user fields
@@ -243,14 +243,14 @@ export type MovementCashboxType = 'INGRESO' | 'EGRESO'
 
 export interface MovementCashbox {
   id: number | string
-  cashBoxId: number         // Backend requiere cashBoxId
+  cashBoxId: number // Backend requiere cashBoxId
   dia: string | Date
   hora: string
   codigoPedidos?: string
   tipoComprobante?: string
   /** Método de pago de la venta (EFECTIVO, YAPE, TARJETA, MERCADO_PAGO). Null en movimientos manuales. */
   metodoPago?: string
-  descripcion: string       // Backend: requerido (no opcional)
+  descripcion: string // Backend: requerido (no opcional)
   tipo: MovementCashboxType
   monto: number
 }
@@ -267,7 +267,7 @@ export interface OrderDetailProduct {
 export interface Table {
   id: number
   name: string
-  capacity?: number         // Backend requiere capacity en request
+  capacity?: number // Backend requiere capacity en request
   occupied: boolean
   status?: boolean
   order?: Order
@@ -319,6 +319,35 @@ export interface SalesComparison {
   efectivo: number
   digital: number
   total: number
+}
+
+// ===== WHATSAPP CHAT =====
+
+export type ConversationMode = 'BOT' | 'MANUAL' | 'CLOSED'
+export type MessageDirection = 'INBOUND' | 'OUTBOUND'
+export type MessageStatus = 'SENT' | 'DELIVERED' | 'READ' | 'FAILED'
+
+export interface WhatsAppConversation {
+  id: number
+  phoneNumber: string
+  customerName: string
+  orderId?: number
+  mode: ConversationMode
+  unreadCount: number
+  lastMessageAt: string
+  lastMessagePreview?: string
+}
+
+export interface WhatsAppMessage {
+  id: number
+  conversationId: number
+  direction: MessageDirection
+  content: string
+  sentByUserId?: number
+  sentByName?: string
+  metaMessageId?: string
+  status: MessageStatus
+  sentAt: string
 }
 
 // ===== SERVICE REQUESTS =====

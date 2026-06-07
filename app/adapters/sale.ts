@@ -8,8 +8,8 @@ export const mapSaleResponseToUI = (data: SaleResponse): Sale => ({
   metodo: (data.metodo || 'EFECTIVO') as SaleMethod,
   monto: data.monto || 0,
   orderId: data.orderId,
-  orderCode: (data as any).orderCode ?? undefined,
-  comprobanteId: (data as any).comprobanteId ?? undefined
+  orderCode: (data as { orderCode?: string }).orderCode ?? undefined,
+  comprobanteId: (data as { comprobanteId?: number }).comprobanteId ?? undefined
 })
 
 export const mapSaleRequestFromUI = (
@@ -17,7 +17,7 @@ export const mapSaleRequestFromUI = (
   orderId: number,
   cashBoxId?: number,
   amountReceived?: number,
-  comprobante?: { tipo: string; clienteNombre?: string; clienteDocumento?: string }
+  comprobante?: { tipo: string, clienteNombre?: string, clienteDocumento?: string }
 ): SaleRequest => ({
   orderId: orderId,
   // cashBoxId es opcional: si es undefined el backend busca la caja activa automáticamente
@@ -26,5 +26,5 @@ export const mapSaleRequestFromUI = (
   // Solo se envía cuando el pago es en efectivo
   ...(amountReceived != null ? { amountReceived } : {}),
   // Comprobante opcional — backend ignora si es null/undefined
-  ...(comprobante ? { comprobante: comprobante as any } : {})
+  ...(comprobante ? { comprobante } : {})
 } as SaleRequest)

@@ -3,11 +3,11 @@ import { reactive, watch, computed } from 'vue'
 import type { OrderDelivery, OrderDeliveryStatus, ComprobanteType } from '~/types'
 import { processDeliveryOrderSchema, type ProcessDeliveryOrderRequest } from '~/utils/validations'
 
-const props = defineProps<{ loading?: boolean; order: OrderDelivery }>()
-const emit = defineEmits<{ submit: [data: ProcessDeliveryOrderRequest]; cancel: [] }>()
+const props = defineProps<{ loading?: boolean, order: OrderDelivery }>()
+const emit = defineEmits<{ submit: [data: ProcessDeliveryOrderRequest], cancel: [] }>()
 
 const comprobanteTypes = [
-  { label: 'Boleta',  value: 'BOLETA'  as ComprobanteType, icon: 'i-lucide-receipt' },
+  { label: 'Boleta', value: 'BOLETA' as ComprobanteType, icon: 'i-lucide-receipt' },
   { label: 'Factura', value: 'FACTURA' as ComprobanteType, icon: 'i-lucide-file-text' }
 ]
 
@@ -135,7 +135,9 @@ function onSubmit() {
     <!-- Header -->
     <div class="flex items-center justify-between gap-3 pb-3 border-b border-default/40">
       <div class="min-w-0">
-        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">Pedido</p>
+        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted">
+          Pedido
+        </p>
         <h2 class="text-lg font-extrabold text-highlighted truncate">
           {{ order.customerName || 'Cliente' }}
         </h2>
@@ -198,8 +200,12 @@ function onSubmit() {
             {{ product.quantity }}×
           </span>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-semibold text-highlighted truncate">{{ product.name }}</p>
-            <p class="text-[11px] text-muted">{{ formatPrice(product.priceUnitary) }} c/u</p>
+            <p class="text-sm font-semibold text-highlighted truncate">
+              {{ product.name }}
+            </p>
+            <p class="text-[11px] text-muted">
+              {{ formatPrice(product.priceUnitary) }} c/u
+            </p>
           </div>
           <span class="text-sm font-extrabold text-primary whitespace-nowrap">
             {{ formatPrice(product.priceUnitary * product.quantity) }}

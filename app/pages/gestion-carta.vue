@@ -32,7 +32,6 @@
 
     <template #body>
       <div class="flex flex-col h-full">
-
         <!-- ── Barra de categorías (horizontal, todas las pantallas) ── -->
         <div class="shrink-0 border-b border-default bg-default">
           <div class="flex gap-1.5 px-4 py-2.5 overflow-x-auto scrollbar-none">
@@ -125,12 +124,15 @@
 
           <div v-else class="flex flex-col items-center justify-center py-24 text-muted gap-3">
             <UIcon name="i-lucide-package-x" class="w-12 h-12 opacity-25" />
-            <p class="text-sm font-medium">Sin productos</p>
-            <p v-if="search" class="text-xs">Prueba otro término de búsqueda</p>
+            <p class="text-sm font-medium">
+              Sin productos
+            </p>
+            <p v-if="search" class="text-xs">
+              Prueba otro término de búsqueda
+            </p>
           </div>
         </div>
       </div>
-
     </template>
   </UDashboardPanel>
 
@@ -189,8 +191,8 @@
   <!-- Mobile FAB speed-dial -->
   <KantusFabSpeedDial
     :actions="[
-      { key: 'product',  label: 'Nuevo producto',  icon: 'i-lucide-utensils',    color: 'primary', onClick: () => { isModalOpen = true } },
-      { key: 'category', label: 'Nueva categoría', icon: 'i-lucide-folder-plus', color: 'info',    onClick: () => { isCategoryModalOpen = true } }
+      { key: 'product', label: 'Nuevo producto', icon: 'i-lucide-utensils', color: 'primary', onClick: () => { isModalOpen = true } },
+      { key: 'category', label: 'Nueva categoría', icon: 'i-lucide-folder-plus', color: 'info', onClick: () => { isCategoryModalOpen = true } }
     ]"
   />
 </template>
@@ -235,7 +237,7 @@ const getProductsByCategory = (categoryId: number) =>
   products.value?.filter(p => p.categoryId === categoryId) ?? []
 
 const visibleProducts = computed(() => {
-  let list = activeCategoryId.value === null
+  const list = activeCategoryId.value === null
     ? (products.value ?? [])
     : getProductsByCategory(activeCategoryId.value)
   const q = search.value.trim().toLowerCase()
@@ -278,8 +280,7 @@ async function handleCreateCategory(data: CategoryRequest) {
     await createCategoryMutation.mutateAsync(data)
     closeCategoryModal()
     toast.add({ title: 'Categoría creada', color: 'success' })
-  } catch { toast.add({ title: 'Error al crear categoría', color: 'error' }) }
-  finally { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al crear categoría', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleEditCategory(id: number, data: CategoryRequest) {
@@ -288,8 +289,7 @@ async function handleEditCategory(id: number, data: CategoryRequest) {
     await updateCategoryMutation.mutateAsync({ id, data })
     closeCategoryModal()
     toast.add({ title: 'Categoría actualizada', color: 'success' })
-  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }
-  finally { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function toggleCategoryStatus(category: Category) {
@@ -308,8 +308,7 @@ async function handleCreate(data: ProductRequest) {
     await createProductMutation.mutateAsync(data)
     isModalOpen.value = false
     toast.add({ title: 'Producto creado', color: 'success' })
-  } catch { toast.add({ title: 'Error al crear producto', color: 'error' }) }
-  finally { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al crear producto', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleEdit(id: number, data: Partial<ProductRequest>, recipe: RecipeRow[]) {
@@ -324,8 +323,7 @@ async function handleEdit(id: number, data: Partial<ProductRequest>, recipe: Rec
     }
     isEditModalOpen.value = false
     toast.add({ title: 'Producto actualizado', color: 'success' })
-  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) }
-  finally { isSubmitting.value = false }
+  } catch { toast.add({ title: 'Error al actualizar', color: 'error' }) } finally { isSubmitting.value = false }
 }
 
 async function handleDeleteProduct(product: Product) {

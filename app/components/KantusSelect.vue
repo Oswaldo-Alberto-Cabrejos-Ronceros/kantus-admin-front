@@ -8,7 +8,8 @@ interface Option {
 const props = withDefaults(defineProps<{
   modelValue: T | undefined
   label: string
-  options: Option[] | string[] | T[]
+  // Acepta objetos arbitrarios: se normalizan en runtime con valueKey/labelKey
+  options: Option[] | string[] | T[] | object[]
   icon?: string
   placeholder?: string
   error?: string
@@ -32,7 +33,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: T | undefined]
-  blur: [e: FocusEvent]
+  'blur': [e: FocusEvent]
 }>()
 
 const inputId = computed(() => props.id || `kantus-select-${Math.random().toString(36).slice(2, 8)}`)
@@ -176,7 +177,12 @@ function onKeydown(e: KeyboardEvent) {
     <!-- Teleported dropdown — bypasses modal overflow:hidden -->
     <Teleport to="body">
       <!-- Backdrop: captures outside clicks without blocking pointer events on the rest of the page -->
-      <div v-if="isOpen" class="kantus-select-backdrop" @pointerdown.stop @click="closeDrop" />
+      <div
+        v-if="isOpen"
+        class="kantus-select-backdrop"
+        @pointerdown.stop
+        @click="closeDrop"
+      />
 
       <Transition name="ks-drop">
         <ul

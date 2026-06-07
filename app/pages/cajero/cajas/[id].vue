@@ -51,7 +51,9 @@
 
       <!-- ── Reconciliación financiera ── -->
       <div class="mt-6 rounded-xl border border-default bg-elevated/40 px-5 py-4">
-        <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-3">Cuadre de caja (efectivo)</p>
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
+          Cuadre de caja (efectivo)
+        </p>
         <div class="flex flex-col gap-1.5 text-sm">
           <div class="flex justify-between text-muted">
             <span>Apertura</span>
@@ -107,7 +109,9 @@
       <!-- ── Tabla de movimientos ── -->
       <div class="mt-8 flex flex-col gap-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-xl font-semibold leading-none">Movimientos</h2>
+          <h2 class="text-xl font-semibold leading-none">
+            Movimientos
+          </h2>
           <div class="flex items-center gap-2 text-xs text-muted">
             <span class="flex items-center gap-1 text-success">
               <UIcon name="i-lucide-arrow-up-circle" class="w-3.5 h-3.5" /> Ingresos: S/ {{ fmt(totalIngresos) }}
@@ -127,7 +131,7 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import type { OpenCashboxRequest, CloseCashboxRequest } from '~/utils/validations'
+import type { OpenCashboxAmountRequest, CloseCashboxRequest } from '~/utils/validations'
 
 const route = useRoute()
 const cashBoxId = computed(() => Number(route.params.id))
@@ -221,10 +225,10 @@ const isCloseModalOpen = ref(false)
 const isSubmitting = ref(false)
 
 // ── Acciones ─────────────────────────────────────────────────────
-async function handleOpenCashbox(data: OpenCashboxRequest) {
+async function handleOpenCashbox(data: OpenCashboxAmountRequest) {
   isSubmitting.value = true
   try {
-    await openMutation.mutateAsync({ name: data.name, openingAmount: data.openingAmount, id: cashBoxId.value })
+    await openMutation.mutateAsync({ name: cashBox.value?.name, openingAmount: data.openingAmount, id: cashBoxId.value })
     isOpenModalOpen.value = false
     toast.add({ title: 'Caja abierta correctamente', color: 'success' })
   } catch {
