@@ -91,11 +91,20 @@
     <!-- Footer -->
     <div class="relative px-3 pb-3 pt-2 flex items-center justify-between gap-2 border-t border-default/40 bg-default">
       <button
+        v-if="!promotion || !promotion.status"
         class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary/90 hover:text-primary bg-primary/8 hover:bg-primary/15 px-2.5 py-1 rounded-lg transition-colors"
         @click.stop="emit('addDiscount')"
       >
         <UIcon name="i-lucide-badge-percent" class="h-3.5 w-3.5" />
         Oferta
+      </button>
+      <button
+        v-else
+        class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-error/90 hover:text-error bg-error/8 hover:bg-error/15 px-2.5 py-1 rounded-lg transition-colors"
+        @click.stop="emit('removeDiscount')"
+      >
+        <UIcon name="i-lucide-badge-x" class="h-3.5 w-3.5" />
+        Quitar
       </button>
 
       <!-- Mobile actions -->
@@ -141,7 +150,7 @@ const props = defineProps<{
   promotion?: Promotion
 }>()
 
-const emit = defineEmits(['edit', 'delete', 'addDiscount', 'toggleStatus'])
+const emit = defineEmits(['edit', 'delete', 'addDiscount', 'removeDiscount', 'toggleStatus'])
 
 const effectivePrice = computed(() => {
   if (!props.promotion || !props.promotion.status) return props.price

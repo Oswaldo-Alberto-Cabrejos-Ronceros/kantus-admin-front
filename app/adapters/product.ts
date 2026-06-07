@@ -1,7 +1,9 @@
 import type { ProductResponse, ProductRequest } from '~/api/types.gen'
-import type { Product } from '~/types'
+import type { Product, Promotion } from '~/types'
 
 export const mapProductResponseToUI = (data: ProductResponse): Product => {
+  // `promotion` aún no está en la spec generada (backend pendiente) — se lee directo.
+  const promotion = (data as { promotion?: Promotion }).promotion
   return {
     id: data.id || 0,
     categoryId: data.categoryId || 0,
@@ -9,7 +11,8 @@ export const mapProductResponseToUI = (data: ProductResponse): Product => {
     name: data.name || '',
     description: data.description || '',
     price: data.price || 0,
-    status: data.status ?? false
+    status: data.status ?? false,
+    promotion: promotion ?? undefined
   }
 }
 

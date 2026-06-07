@@ -118,6 +118,7 @@
               @edit="handleEditProduct(product)"
               @delete="handleDeleteProduct(product)"
               @add-discount="openDiscountModal(product)"
+              @remove-discount="handleRemoveDiscount(product)"
               @toggle-status="toggleProductStatus(product)"
             />
           </div>
@@ -210,6 +211,7 @@ const { useFindAllCategories, useCreateCategory, useUpdateCategory, useActivateC
 const { useFindAllProducts, useCreateProduct, useUpdateProduct, useActivateProduct, useDeactivateProduct } = useProducts()
 const { useFindAllProductsInventory } = useInventory()
 const { useSaveRecipe } = useRecipe()
+const { useCreateDiscount, useRemoveDiscount } = useDiscounts()
 
 const { data: categories } = useFindAllCategories()
 const { data: products } = useFindAllProducts()
@@ -225,6 +227,8 @@ const updateProductMutation = useUpdateProduct()
 const activateProductMutation = useActivateProduct()
 const deactivateProductMutation = useDeactivateProduct()
 const saveRecipeMutation = useSaveRecipe()
+const createDiscountMutation = useCreateDiscount()
+const removeDiscountMutation = useRemoveDiscount()
 
 // ── Filtros ──────────────────────────────────────────────────────
 const activeCategoryId = ref<number | null>(null)
@@ -345,12 +349,25 @@ async function toggleProductStatus(product: Product) {
   } catch { toast.add({ title: 'Error al cambiar estado', color: 'error' }) }
 }
 
-async function handleAddDiscount(_productId: number, _data: DiscountRequest) {
+async function handleAddDiscount(productId: number, data: DiscountRequest) {
   isSubmittingDiscount.value = true
-  setTimeout(() => {
-    isSubmittingDiscount.value = false
+  try {
+    await createDiscountMutation.mutateAsync({ productId, data })
     isDiscountModalOpen.value = false
-    toast.add({ title: '¡Oferta agregada!', color: 'success' })
-  }, 1000)
+    toast.add({ title: '¡Oferta aplicada!', color: 'success' })
+  } catch {
+    toast.add({ title: 'No se pudo aplicar la oferta', color: 'error' })
+  } finally {
+    isSubmittingDiscount.value = false
+  }
+}
+
+async function handleRemoveDiscount(product: Product) {
+  try {
+    await removeDiscountMutation.mutateAsync(product.id)
+    toast.add({ title: 'Oferta quitada', color: 'success' })
+  } catch {
+    toast.add({ title: 'No se pudo quitar la oferta', color: 'error' })
+  }
 }
 </script>
