@@ -6,6 +6,15 @@
           <UDashboardSidebarCollapse />
         </template>
         <template #right>
+          <UBadge
+            v-if="!isCocinero"
+            color="neutral"
+            variant="soft"
+            size="sm"
+            icon="i-lucide-eye"
+          >
+            Solo lectura
+          </UBadge>
           <UBadge color="primary" variant="soft" size="sm">
             {{ pendingCount }} pendientes
           </UBadge>
@@ -47,6 +56,7 @@
                     :key="order.id"
                     v-bind="order"
                     :hide-deliver-action="true"
+                    :readonly="!isCocinero"
                     class="stagger-item"
                     @action="handleOrderAction"
                   />
@@ -94,6 +104,9 @@ definePageMeta({
 })
 
 const toast = useToast()
+
+// Solo el COCINERO puede avanzar el estado de los pedidos; los demás roles ven solo lectura.
+const { isCocinero } = useAuth()
 
 const { useFindAllOrders, useUpdateOrderStatus } = useOrders()
 const { data: orders, isPending: isLoadingOrders } = useFindAllOrders()
@@ -161,7 +174,7 @@ function getOrdersByTypeAndStatus(typeValue?: string, status?: OrderStatus): Ord
 }
 
 async function handleOrderAction(orderId: number, nextStatus: string) {
-  if (!nextStatus) return
+  if (!nextStatus || !isCocinero.value) return
 
   try {
     await updateStatusMutation.mutateAsync({ id: orderId, status: nextStatus })

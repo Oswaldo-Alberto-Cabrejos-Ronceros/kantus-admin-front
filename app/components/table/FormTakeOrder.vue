@@ -34,44 +34,56 @@
         class="w-full"
       />
 
-      <!-- Products grid -->
-      <div class="max-h-64 overflow-y-auto space-y-2">
-        <div
-          v-for="product in filteredProducts"
-          :key="product.id"
-          class="flex items-center justify-between p-3 rounded-lg bg-elevated/50 hover:bg-elevated transition-colors"
-        >
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-highlighted truncate">
-              {{ product.name }}
-            </p>
-            <p class="text-xs text-muted">
-              {{ formatPrice(product.price) }}
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <UButton
-              v-if="getItemQuantity(product.id) > 0"
-              icon="i-lucide-minus"
-              size="xs"
-              color="neutral"
-              variant="soft"
-              :ui="{ base: 'rounded-full' }"
-              @click="removeItem(product)"
-            />
-            <span v-if="getItemQuantity(product.id) > 0" class="text-sm font-semibold w-6 text-center">
-              {{ getItemQuantity(product.id) }}
-            </span>
-            <UButton
-              icon="i-lucide-plus"
-              size="xs"
-              color="primary"
-              variant="soft"
-              :ui="{ base: 'rounded-full' }"
-              @click="addItem(product)"
-            />
+      <!-- Products grouped by category -->
+      <div class="max-h-72 overflow-y-auto space-y-3">
+        <div v-for="group in groupedProducts" :key="group.categoryId" class="space-y-1.5">
+          <p class="sticky top-0 z-10 bg-default/95 backdrop-blur px-1 py-1 text-[11px] font-bold uppercase tracking-wider text-primary/80">
+            {{ group.name }}
+          </p>
+          <div
+            v-for="product in group.items"
+            :key="product.id"
+            class="flex items-center justify-between p-3 rounded-lg bg-elevated/50 hover:bg-elevated transition-colors"
+          >
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-highlighted truncate">
+                {{ product.name }}
+              </p>
+              <p class="text-xs">
+                <template v-if="hasActivePromotion(product.promotion)">
+                  <span class="text-muted line-through mr-1">{{ formatPrice(product.price) }}</span>
+                  <span class="font-semibold text-primary">{{ formatPrice(getEffectivePrice(product.price, product.promotion)) }}</span>
+                </template>
+                <span v-else class="text-muted">{{ formatPrice(product.price) }}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <UButton
+                v-if="getItemQuantity(product.id) > 0"
+                icon="i-lucide-minus"
+                size="xs"
+                color="neutral"
+                variant="soft"
+                :ui="{ base: 'rounded-full' }"
+                @click="removeItem(product)"
+              />
+              <span v-if="getItemQuantity(product.id) > 0" class="text-sm font-semibold w-6 text-center">
+                {{ getItemQuantity(product.id) }}
+              </span>
+              <UButton
+                icon="i-lucide-plus"
+                size="xs"
+                color="primary"
+                variant="soft"
+                :ui="{ base: 'rounded-full' }"
+                @click="addItem(product)"
+              />
+            </div>
           </div>
         </div>
+        <p v-if="!groupedProducts.length" class="py-6 text-center text-sm text-muted">
+          Sin productos
+        </p>
       </div>
     </div>
 
@@ -86,7 +98,7 @@
         class="flex items-center justify-between text-sm"
       >
         <span class="text-highlighted">{{ item.quantity }}x {{ item.name }}</span>
-        <span class="font-medium text-primary">{{ formatPrice(item.priceUnitary * item.quantity) }}</span>
+        <span class="font-medium text-primary">{{ formatPrice(item.displayPrice * item.quantity) }}</span>
       </div>
     </div>
 
@@ -122,7 +134,8 @@ interface SelectedItem {
   productId: number
   name: string
   quantity: number
-  priceUnitary: number
+  priceUnitary: number // precio base — lo que se envía al backend
+  displayPrice: number // precio con oferta — solo para mostrar al mozo
 }
 
 const props = defineProps<{
@@ -141,16 +154,34 @@ const search = ref('')
 const customerName = ref('')
 const selectedItems = ref<SelectedItem[]>([])
 
+const { useFindAllCategories } = useCategories()
+const { data: categories } = useFindAllCategories()
+
 const filteredProducts = computed(() => {
-  const activeProducts = props.products.filter(p => p.status)
+  // Oculta productos inactivos o con ingredientes bajo el stock mínimo
+  const activeProducts = props.products.filter(p => p.status && p.available !== false)
   if (!search.value) return activeProducts
   return activeProducts.filter(p =>
     p.name.toLowerCase().includes(search.value.toLowerCase())
   )
 })
 
+// Agrupados por categoría para encontrar los productos más rápido
+const groupedProducts = computed(() => {
+  const byCat = new Map<number, Product[]>()
+  for (const p of filteredProducts.value) {
+    const arr = byCat.get(p.categoryId) ?? []
+    arr.push(p)
+    byCat.set(p.categoryId, arr)
+  }
+  const catName = (id: number) => categories.value?.find(c => c.id === id)?.name ?? 'Sin categoría'
+  return [...byCat.entries()]
+    .map(([categoryId, items]) => ({ categoryId, name: catName(categoryId), items }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+})
+
 const total = computed(() =>
-  selectedItems.value.reduce((sum, item) => sum + item.priceUnitary * item.quantity, 0)
+  selectedItems.value.reduce((sum, item) => sum + item.displayPrice * item.quantity, 0)
 )
 
 function getItemQuantity(productId: number): number {
@@ -166,7 +197,8 @@ function addItem(product: Product) {
       productId: product.id,
       name: product.name,
       quantity: 1,
-      priceUnitary: product.price
+      priceUnitary: product.price,
+      displayPrice: getEffectivePrice(product.price, product.promotion)
     })
   }
 }
@@ -182,10 +214,16 @@ function removeItem(product: Product) {
 }
 
 function handleSubmit() {
+  // Se envía el precio base (priceUnitary); el backend aplica la oferta al cobrar.
   emit('submit', {
     tableId: props.tableId,
     customerName: customerName.value || undefined,
-    products: selectedItems.value
+    products: selectedItems.value.map(({ productId, name, quantity, priceUnitary }) => ({
+      productId,
+      name,
+      quantity,
+      priceUnitary
+    }))
   })
 }
 

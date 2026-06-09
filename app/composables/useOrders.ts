@@ -6,7 +6,9 @@ import {
   getOrderById,
   createOrder,
   updateOrderStatus,
-  getDeliveryOrders
+  getDeliveryOrders,
+  cancelOrder,
+  getActiveOrdersByTable
 } from '~/api/sdk.gen'
 import type { OrderResponse, UpdateOrderStatusData } from '~/api/types.gen'
 import { mapOrderResponseToUI, mapOrderRequestFromUI } from '~/adapters/order'
@@ -99,11 +101,41 @@ export const useOrders = () => {
     })
   }
 
+  /** Anula una comanda PENDIENTE (no afecta inventario: el stock se descuenta al cobrar) */
+  const useCancelOrder = () => {
+    return useMutation({
+      mutationFn: async (id: number) => {
+        const res = await cancelOrder({ path: { id } })
+        if (res.error) throw res.error
+        return res.data ? mapOrderResponseToUI(res.data as OrderResponse) : null
+      },
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['orders'] })
+      }
+    })
+  }
+
+  /** Pedidos abiertos (no entregados/cancelados) de una mesa — para la cuenta de mesa */
+  const useFindActiveOrdersByTable = (tableId: MaybeRef<number | null | undefined>) => {
+    return useQuery({
+      queryKey: computed(() => ['orders', 'table', toValue(tableId)]),
+      staleTime: STALE.LIVE,
+      enabled: computed(() => !!toValue(tableId)),
+      queryFn: async (): Promise<Order[]> => {
+        const res = await getActiveOrdersByTable({ path: { tableId: toValue(tableId) as number } })
+        if (res.error) throw res.error
+        return ((res.data ?? []) as OrderResponse[]).map(mapOrderResponseToUI)
+      }
+    })
+  }
+
   return {
     useFindAllOrders,
     useFindOneOrder,
+    useFindActiveOrdersByTable,
     useGetDeliveryOrders,
     useCreateOrder,
-    useUpdateOrderStatus
+    useUpdateOrderStatus,
+    useCancelOrder
   }
 }

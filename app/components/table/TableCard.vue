@@ -60,6 +60,15 @@
             {{ formatPrice(order.totalPrice) }}
           </span>
         </div>
+        <!-- Agregar otra comanda a la misma mesa (rondas adicionales) -->
+        <button
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-primary/30 py-1.5 text-[11px] font-semibold text-primary transition-colors hover:bg-primary/10"
+          @click.stop="$emit('takeOrder')"
+        >
+          <UIcon name="i-lucide-plus" class="h-3.5 w-3.5" />
+          Agregar comanda
+        </button>
       </div>
       <div v-else class="pt-2 border-t border-default/40">
         <button
