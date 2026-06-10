@@ -222,40 +222,8 @@ function backToLogin() {
   <div class="relative min-h-[100dvh] w-full overflow-hidden login-gradient noise-overlay flex items-center justify-center px-4 py-10">
     <UColorModeButton class="absolute top-5 right-5 z-20" />
 
-    <!-- Ambient orbs -->
-    <EmberOrb
-      :size="520"
-      color="amber"
-      :opacity="0.38"
-      :blur="100"
-      class="-top-20 -left-20 z-0"
-    />
-    <EmberOrb
-      :size="460"
-      color="wine"
-      :opacity="0.30"
-      :blur="110"
-      class="bottom-[-10rem] right-[-8rem] z-0"
-      :delay="2200"
-    />
-    <EmberOrb
-      :size="300"
-      color="orange"
-      :opacity="0.20"
-      :blur="75"
-      class="top-1/3 right-[8%] z-0"
-      :delay="1100"
-    />
-
-    <!-- Ember spark rain -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-      <span
-        v-for="i in 24"
-        :key="i"
-        class="ember-spark"
-        :style="{ '--spark-x': `${2 + i * 4.1}%`, '--spark-dur': `${2.1 + (i % 7) * 0.28}s`, '--spark-delay': `${-(i * 0.18)}s` }"
-      />
-    </div>
+    <!-- «Brasa viva»: lecho de carbones, ascuas, chispazos y humo en canvas -->
+    <LoginFireScene />
 
     <!-- Card -->
     <div

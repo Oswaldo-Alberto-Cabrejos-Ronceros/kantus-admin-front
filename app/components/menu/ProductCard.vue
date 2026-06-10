@@ -32,7 +32,7 @@
       </div>
 
       <!-- Promotion badge with shimmer -->
-      <div v-if="promotion && promotion.status" class="absolute top-2 left-2">
+      <div v-if="promotion && promotion.status" class="absolute top-3 left-3">
         <span
           class="relative inline-flex items-center gap-1 text-[10px] font-extrabold tracking-wider uppercase text-white px-2.5 py-1 rounded-full shadow-lg shadow-orange-900/40 overflow-hidden"
           style="background: linear-gradient(135deg, #f59e0b, #ea580c);"
@@ -152,13 +152,7 @@ const props = defineProps<{
 
 const emit = defineEmits(['edit', 'delete', 'addDiscount', 'removeDiscount', 'toggleStatus'])
 
-const effectivePrice = computed(() => {
-  if (!props.promotion || !props.promotion.status) return props.price
-  if (props.promotion.tipo === 'porcentaje') {
-    return props.price * (1 - props.promotion.valor / 100)
-  }
-  return Math.max(0, props.price - props.promotion.valor)
-})
+const effectivePrice = computed(() => getEffectivePrice(props.price, props.promotion))
 
 function formatPrice(value: number) {
   return new Intl.NumberFormat('es-PE', {
