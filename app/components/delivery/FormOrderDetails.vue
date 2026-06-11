@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { reactive, watch, computed } from 'vue'
+import { reactive, ref, watch, computed } from 'vue'
 import type { OrderDelivery, OrderDeliveryStatus, ComprobanteType } from '~/types'
 import { processDeliveryOrderSchema, type ProcessDeliveryOrderRequest } from '~/utils/validations'
 
@@ -16,6 +16,10 @@ const comprobanteState = reactive({
   clienteNombre: '',
   clienteDocumento: ''
 })
+
+// El cliente activa esto solo si quiere personalizar/imprimir el comprobante
+// (mismo comportamiento abrir/cerrar que el formulario de cobro del mozo)
+const wantsComprobante = ref(false)
 
 // ─── Status logic ────────────────────────────────────────────────────
 const isBeingPrepared = computed(() =>
@@ -105,6 +109,13 @@ const vuelto = computed(() => {
   return state.amountReceived - props.order.totalPrice
 })
 
+// Para EFECTIVO se exige el monto recibido (>= total) antes de cobrar la entrega
+const cashOk = computed(() => {
+  if (!canProcessPayment.value) return true
+  if (!isEfectivo.value) return true
+  return state.amountReceived != null && state.amountReceived >= props.order.totalPrice
+})
+
 const updateButtonText = computed(() => {
   if (['Listo', 'LISTO'].includes(props.order.status)) return 'Marcar en camino'
   if (props.order.status === 'Camino') return 'Cobrar y entregar'
@@ -120,11 +131,14 @@ function onSubmit() {
   if (!validate()) return
   const data: ProcessDeliveryOrderRequest = { ...state }
   if (canProcessPayment.value) {
-    data.comprobante = {
-      tipo: comprobanteState.tipo,
-      clienteNombre: comprobanteState.clienteNombre || undefined,
-      clienteDocumento: comprobanteState.clienteDocumento || undefined
-    }
+    // El backend siempre genera una boleta; solo enviamos los datos del cliente si se solicitó comprobante.
+    data.comprobante = wantsComprobante.value
+      ? {
+          tipo: comprobanteState.tipo,
+          clienteNombre: comprobanteState.clienteNombre || undefined,
+          clienteDocumento: comprobanteState.clienteDocumento || undefined
+        }
+      : { tipo: 'BOLETA' }
   }
   emit('submit', data)
 }
@@ -269,41 +283,58 @@ function onSubmit() {
           >
             El monto es menor al total
           </p>
+          <p
+            v-else-if="!state.amountReceived"
+            class="text-xs text-warning text-center"
+          >
+            Ingresa el monto recibido para cobrar
+          </p>
         </template>
       </section>
 
       <!-- Receipt -->
       <section class="rounded-2xl border border-default/40 bg-elevated/20 p-4 flex flex-col gap-3">
-        <div>
-          <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-primary flex items-center gap-2 mb-1">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-primary flex items-center gap-2">
             <UIcon name="i-lucide-receipt" class="h-3.5 w-3.5" />
             Comprobante
           </p>
-          <p class="text-[11px] text-muted">
-            La boleta se genera automáticamente. Completa solo si el cliente necesita datos impresos.
-          </p>
+          <UButton
+            size="xs"
+            :color="wantsComprobante ? 'primary' : 'neutral'"
+            :variant="wantsComprobante ? 'soft' : 'ghost'"
+            :icon="wantsComprobante ? 'i-lucide-check-circle' : 'i-lucide-plus-circle'"
+            @click="wantsComprobante = !wantsComprobante"
+          >
+            {{ wantsComprobante ? 'Solicitado' : 'Solicitar' }}
+          </UButton>
         </div>
+        <p class="text-[11px] text-muted">
+          La boleta se genera automáticamente. Completa solo si el cliente necesita datos impresos.
+        </p>
 
-        <KantusRadioPills
-          v-model="comprobanteState.tipo"
-          :options="comprobanteTypes"
-        />
+        <template v-if="wantsComprobante">
+          <KantusRadioPills
+            v-model="comprobanteState.tipo"
+            :options="comprobanteTypes"
+          />
 
-        <KantusInput
-          v-model="comprobanteState.clienteNombre"
-          :label="comprobanteState.tipo === 'BOLETA' ? 'Nombre (opcional)' : 'Razón social'"
-          icon="i-lucide-user"
-          :placeholder="comprobanteState.tipo === 'BOLETA' ? 'Público General' : 'Ej. Empresa SAC'"
-        />
+          <KantusInput
+            v-model="comprobanteState.clienteNombre"
+            :label="comprobanteState.tipo === 'BOLETA' ? 'Nombre (opcional)' : 'Razón social'"
+            icon="i-lucide-user"
+            :placeholder="comprobanteState.tipo === 'BOLETA' ? 'Público General' : 'Ej. Empresa SAC'"
+          />
 
-        <KantusInput
-          v-model="comprobanteState.clienteDocumento"
-          :label="comprobanteState.tipo === 'BOLETA' ? 'DNI (opcional)' : 'RUC'"
-          icon="i-lucide-id-card"
-          inputmode="numeric"
-          :maxlength="comprobanteState.tipo === 'BOLETA' ? 8 : 11"
-          :placeholder="comprobanteState.tipo === 'BOLETA' ? '00000000' : '20123456789'"
-        />
+          <KantusInput
+            v-model="comprobanteState.clienteDocumento"
+            :label="comprobanteState.tipo === 'BOLETA' ? 'DNI (opcional)' : 'RUC'"
+            icon="i-lucide-id-card"
+            inputmode="numeric"
+            :maxlength="comprobanteState.tipo === 'BOLETA' ? 8 : 11"
+            :placeholder="comprobanteState.tipo === 'BOLETA' ? '00000000' : '20123456789'"
+          />
+        </template>
       </section>
     </template>
 
@@ -338,7 +369,7 @@ function onSubmit() {
           :hovered="{ scale: 1.015 }"
           :tapped="{ scale: 0.97 }"
           type="submit"
-          :disabled="loading"
+          :disabled="loading || !cashOk"
           class="kantus-btn-primary shimmer-on-hover"
         >
           <UIcon v-if="loading" name="i-lucide-loader-2" class="h-4 w-4 animate-spin" />

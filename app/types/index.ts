@@ -23,6 +23,8 @@ export interface Product {
   price: number
   status: boolean
   promotion?: Promotion
+  /** false cuando algún ingrediente está bajo el stock mínimo — las cartas lo ocultan */
+  available?: boolean
 }
 
 export interface Promotion {

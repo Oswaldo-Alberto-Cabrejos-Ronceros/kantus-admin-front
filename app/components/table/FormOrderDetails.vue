@@ -85,6 +85,9 @@
         <p v-else-if="state.amountReceived && state.amountReceived < total" class="text-center text-sm text-error">
           El monto recibido es menor al total
         </p>
+        <p v-else-if="state.paymentMethod === 'EFECTIVO' && !state.amountReceived" class="text-center text-sm text-warning">
+          Ingresa el monto recibido para cobrar
+        </p>
         <!-- Warning: vuelto supera el efectivo disponible en caja -->
         <div
           v-if="insufficientCash"
@@ -166,13 +169,24 @@
       </div>
       <div class="flex gap-3">
         <UButton color="neutral" variant="ghost" @click="$emit('cancel')">
-          Cancelar
+          Cerrar
+        </UButton>
+        <UButton
+          v-if="canCancel"
+          color="error"
+          variant="soft"
+          icon="i-lucide-x-circle"
+          :loading="loading"
+          @click="$emit('cancelOrder', order.id)"
+        >
+          Anular pedido
         </UButton>
         <UButton
           v-if="canProcessPayment"
           type="submit"
           color="primary"
           :loading="loading"
+          :disabled="!cashOk"
           icon="i-lucide-banknote"
         >
           Cobrar
@@ -194,11 +208,14 @@ const props = defineProps<{
   order: Order
   /** Saldo en efectivo físico de la caja activa — usado para detectar vuelto insuficiente */
   cashBalance?: number
+  /** false cuando la mesa tiene varias comandas: el cobro se hace junto desde la cuenta */
+  allowPayment?: boolean
 }>()
 
 const emit = defineEmits<{
   submit: [data: ProcessOrderRequest]
   cancel: []
+  cancelOrder: [orderId: number]
   changeStatus: [orderId: number, status: OrderStatus]
 }>()
 
@@ -247,8 +264,11 @@ const statusDisplay = computed(() => {
 })
 
 const canProcessPayment = computed(() => {
-  return ['LISTO', 'ENTREGADO'].includes(props.order.status)
+  return (props.allowPayment ?? true) && ['LISTO', 'ENTREGADO'].includes(props.order.status)
 })
+
+// Solo se puede anular una comanda que aún no fue enviada a cocina ni cobrada.
+const canCancel = computed(() => props.order.status === 'PENDIENTE')
 
 const state = reactive<ProcessOrderRequest>({
   orderId: props.order.id,
@@ -267,6 +287,12 @@ const subtotal = computed(() => {
 
 const total = computed(() => {
   return subtotal.value + (state.tip || 0)
+})
+
+// Para EFECTIVO se exige el monto recibido (>= total) antes de poder cobrar
+const cashOk = computed(() => {
+  if (state.paymentMethod !== 'EFECTIVO') return true
+  return state.amountReceived != null && state.amountReceived >= total.value
 })
 
 // Vuelto calculado desde el monto recibido (va al backend en amountReceived)

@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ActivateCategoryData, ActivateCategoryInventoryData, ActivateCategoryInventoryResponses, ActivateCategoryResponses, ActivateEmployeeData, ActivateEmployeeResponses, ActivateProductData, ActivateProductInventoryData, ActivateProductInventoryResponses, ActivateProductResponses, ActivateSupplierData, ActivateSupplierResponses, ActivateTableData, ActivateTableResponses, AddMovement1Data, AddMovement1Responses, AddMovementData, AddMovementResponses, CloseCashBoxData, CloseCashBoxResponses, CreateCategoryData, CreateCategoryInventoryData, CreateCategoryInventoryResponses, CreateCategoryResponses, CreateEmployeeData, CreateEmployeeResponses, CreateEmployeeWithUserData, CreateEmployeeWithUserResponses, CreateOrderData, CreateOrderResponses, CreateProductData, CreateProductInventoryData, CreateProductInventoryResponses, CreateProductResponses, CreateSaleData, CreateSaleResponses, CreateSupplierData, CreateSupplierResponses, CreateTableData, CreateTableResponses, CreateUserData, CreateUserResponses, DeactivateCategoryData, DeactivateCategoryInventoryData, DeactivateCategoryInventoryResponses, DeactivateCategoryResponses, DeactivateEmployeeData, DeactivateEmployeeResponses, DeactivateProductData, DeactivateProductInventoryData, DeactivateProductInventoryResponses, DeactivateProductResponses, DeactivateSupplierData, DeactivateSupplierResponses, DeactivateTableData, DeactivateTableResponses, FreeTableData, FreeTableResponses, GetAllCategoriesData, GetAllCategoriesInventoryData, GetAllCategoriesInventoryResponses, GetAllCategoriesResponses, GetAllEmployeesData, GetAllEmployeesResponses, GetAllProductsData, GetAllProductsInventoryData, GetAllProductsInventoryResponses, GetAllProductsResponses, GetAllSuppliersData, GetAllSuppliersResponses, GetAllTablesData, GetAllTablesResponses, GetAllUsersData, GetAllUsersResponses, GetCashBoxByIdData, GetCashBoxByIdResponses, GetCashBoxesByEmployeeIdData, GetCashBoxesByEmployeeIdResponses, GetCashBoxesData, GetCashBoxesResponses, GetCategoryByIdData, GetCategoryByIdResponses, GetCategoryInventoryByIdData, GetCategoryInventoryByIdResponses, GetDeliveryOrdersData, GetDeliveryOrdersResponses, GetEmployeeByIdData, GetEmployeeByIdResponses, GetEmployeeByUserIdData, GetEmployeeByUserIdResponses, GetLatestCashBoxByEmployeeIdData, GetLatestCashBoxByEmployeeIdResponses, GetLatestSales1Data, GetLatestSales1Responses, GetLatestSalesData, GetLatestSalesResponses, GetMovementByIdData, GetMovementByIdResponses, GetMovements1Data, GetMovements1Responses, GetMovementsData, GetMovementsResponses, GetOrderByIdData, GetOrderByIdResponses, GetOrdersData, GetOrdersResponses, GetProductByIdData, GetProductByIdResponses, GetProductInventoryByIdData, GetProductInventoryByIdResponses, GetProductsByCategoryData, GetProductsByCategoryResponses, GetProductsInventoryByCategoryData, GetProductsInventoryByCategoryResponses, GetSaleByIdData, GetSaleByIdResponses, GetSalesData, GetSalesResponses, GetSummaryData, GetSummaryResponses, GetSupplierByIdData, GetSupplierByIdResponses, GetTableByIdData, GetTableByIdResponses, GetTopProductsData, GetTopProductsResponses, GetUserByIdData, GetUserByIdResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, OccupyTableData, OccupyTableResponses, OpenCashBoxData, OpenCashBoxResponses, RefreshData, RefreshResponses, SearchCategoriesData, SearchCategoriesInventoryData, SearchCategoriesInventoryResponses, SearchCategoriesResponses, SearchEmployeesData, SearchEmployeesResponses, SearchProductsData, SearchProductsInventoryData, SearchProductsInventoryResponses, SearchProductsResponses, SearchSuppliersData, SearchSuppliersResponses, SearchTablesData, SearchTablesResponses, SearchUsersData, SearchUsersResponses, UpdateCategoryData, UpdateCategoryInventoryData, UpdateCategoryInventoryResponses, UpdateCategoryResponses, UpdateEmployeeData, UpdateEmployeeResponses, UpdateOrderStatusData, UpdateOrderStatusResponses, UpdateProductData, UpdateProductInventoryData, UpdateProductInventoryResponses, UpdateProductResponses, UpdateSupplierData, UpdateSupplierResponses, UpdateTableData, UpdateTableResponses } from './types.gen';
+import type { ActivateCategoryData, ActivateCategoryInventoryData, ActivateCategoryInventoryResponses, ActivateCategoryResponses, ActivateEmployeeData, ActivateEmployeeResponses, ActivateProductData, ActivateProductInventoryData, ActivateProductInventoryResponses, ActivateProductResponses, ActivateSupplierData, ActivateSupplierResponses, ActivateTableData, ActivateTableResponses, AddMovement1Data, AddMovement1Responses, AddMovementData, AddMovementResponses, ApproveData, ApproveResponses, CancelOrderData, CancelOrderResponses, ChangeModeData, ChangeModeResponses, CloseCashBoxData, CloseCashBoxResponses, CreateCategoryData, CreateCategoryInventoryData, CreateCategoryInventoryResponses, CreateCategoryResponses, CreateData, CreateEmployeeData, CreateEmployeeResponses, CreateEmployeeWithUserData, CreateEmployeeWithUserResponses, CreateOrderData, CreateOrderResponses, CreateProductData, CreateProductInventoryData, CreateProductInventoryResponses, CreateProductResponses, CreatePromotionData, CreatePromotionResponses, CreateResponses, CreateSaleData, CreateSaleResponses, CreateSupplierData, CreateSupplierResponses, CreateTableData, CreateTableResponses, CreateUserData, CreateUserResponses, DeactivateCategoryData, DeactivateCategoryInventoryData, DeactivateCategoryInventoryResponses, DeactivateCategoryResponses, DeactivateEmployeeData, DeactivateEmployeeResponses, DeactivateProductData, DeactivateProductInventoryData, DeactivateProductInventoryResponses, DeactivateProductResponses, DeactivateSupplierData, DeactivateSupplierResponses, DeactivateTableData, DeactivateTableResponses, DeleteCategoryInventoryData, DeleteCategoryInventoryResponses, DeleteProductInventoryData, DeleteProductInventoryResponses, DeleteRecipeData, DeleteRecipeResponses, DeleteSupplierData, DeleteSupplierResponses, DeleteTableData, DeleteTableResponses, FindAllData, FindAllResponses, FindMineData, FindMineResponses, FindPendingData, FindPendingResponses, ForgotPasswordData, ForgotPasswordResponses, FreeTableData, FreeTableResponses, GetActiveOrdersByTableData, GetActiveOrdersByTableResponses, GetAllCategoriesData, GetAllCategoriesInventoryData, GetAllCategoriesInventoryResponses, GetAllCategoriesResponses, GetAllEmployeesData, GetAllEmployeesResponses, GetAllProductsData, GetAllProductsInventoryData, GetAllProductsInventoryResponses, GetAllProductsResponses, GetAllSuppliersData, GetAllSuppliersResponses, GetAllTablesData, GetAllTablesResponses, GetAllUsersData, GetAllUsersResponses, GetByIdData, GetByIdResponses, GetByOrderCodeData, GetByOrderCodeResponses, GetBySaleCodeData, GetBySaleCodeResponses, GetCashBoxByIdData, GetCashBoxByIdResponses, GetCashBoxesByEmployeeIdData, GetCashBoxesByEmployeeIdResponses, GetCashBoxesData, GetCashBoxesResponses, GetCategoryByIdData, GetCategoryByIdResponses, GetCategoryInventoryByIdData, GetCategoryInventoryByIdResponses, GetChartData, GetChartResponses, GetConversationsData, GetConversationsResponses, GetDeliveryOrdersData, GetDeliveryOrdersResponses, GetEmployeeByIdData, GetEmployeeByIdResponses, GetEmployeeByUserIdData, GetEmployeeByUserIdResponses, GetExpiredProductsData, GetExpiredProductsResponses, GetExpiringSoonProductsData, GetExpiringSoonProductsResponses, GetLatestCashBoxByEmployeeIdData, GetLatestCashBoxByEmployeeIdResponses, GetLatestSalesData, GetLatestSalesResponses, GetLowStockProductsData, GetLowStockProductsResponses, GetMessagesData, GetMessagesResponses, GetMovementByIdData, GetMovementByIdResponses, GetMovements1Data, GetMovements1Responses, GetMovementsData, GetMovementsResponses, GetOrderByCodeData, GetOrderByCodeResponses, GetOrderByIdData, GetOrderByIdResponses, GetOrdersData, GetOrdersResponses, GetProductByIdData, GetProductByIdResponses, GetProductInventoryByIdData, GetProductInventoryByIdResponses, GetProductsByCategoryData, GetProductsByCategoryResponses, GetProductsInventoryByCategoryData, GetProductsInventoryByCategoryResponses, GetProductsWithRecipeData, GetProductsWithRecipeResponses, GetRecipeData, GetRecipeResponses, GetReportData, GetReportResponses, GetSaleByIdData, GetSaleByIdResponses, GetSalesData, GetSalesResponses, GetSummaryData, GetSummaryResponses, GetSupplierByIdData, GetSupplierByIdResponses, GetTableByIdData, GetTableByIdResponses, GetTopProductsData, GetTopProductsResponses, GetUserByIdData, GetUserByIdResponses, GetViewByOrderCodeData, GetViewByOrderCodeResponses, GetViewData, GetViewResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, MarkAsReadData, MarkAsReadResponses, OccupyTableData, OccupyTableResponses, OpenCashBoxData, OpenCashBoxResponses, ReceiveData, ReceiveResponses, RefreshData, RefreshResponses, RejectData, RejectResponses, RemovePromotionByProductData, RemovePromotionByProductResponses, ResetPasswordData, ResetPasswordResponses, SaveRecipeData, SaveRecipeResponses, SearchCategoriesData, SearchCategoriesInventoryData, SearchCategoriesInventoryResponses, SearchCategoriesResponses, SearchEmployeesData, SearchEmployeesResponses, SearchProductsData, SearchProductsInventoryData, SearchProductsInventoryResponses, SearchProductsResponses, SearchSuppliersData, SearchSuppliersResponses, SearchTablesData, SearchTablesResponses, SearchUsersData, SearchUsersResponses, SendData, SendResponses, UpdateCategoryData, UpdateCategoryInventoryData, UpdateCategoryInventoryResponses, UpdateCategoryResponses, UpdateEmployeeData, UpdateEmployeeResponses, UpdateOrderStatusData, UpdateOrderStatusResponses, UpdateProductData, UpdateProductInventoryData, UpdateProductInventoryResponses, UpdateProductResponses, UpdateSupplierData, UpdateSupplierResponses, UpdateTableData, UpdateTableResponses, VerifyData, VerifyResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -18,6 +18,8 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
     meta?: Record<string, unknown>;
 };
 
+export const deleteTable = <ThrowOnError extends boolean = false>(options: Options<DeleteTableData, ThrowOnError>) => (options.client ?? client).delete<DeleteTableResponses, unknown, ThrowOnError>({ url: '/api/tables/{id}', ...options });
+
 export const getTableById = <ThrowOnError extends boolean = false>(options: Options<GetTableByIdData, ThrowOnError>) => (options.client ?? client).get<GetTableByIdResponses, unknown, ThrowOnError>({ url: '/api/tables/{id}', ...options });
 
 export const updateTable = <ThrowOnError extends boolean = false>(options: Options<UpdateTableData, ThrowOnError>) => (options.client ?? client).put<UpdateTableResponses, unknown, ThrowOnError>({
@@ -29,10 +31,25 @@ export const updateTable = <ThrowOnError extends boolean = false>(options: Optio
     }
 });
 
+export const deleteSupplier = <ThrowOnError extends boolean = false>(options: Options<DeleteSupplierData, ThrowOnError>) => (options.client ?? client).delete<DeleteSupplierResponses, unknown, ThrowOnError>({ url: '/api/suppliers/{id}', ...options });
+
 export const getSupplierById = <ThrowOnError extends boolean = false>(options: Options<GetSupplierByIdData, ThrowOnError>) => (options.client ?? client).get<GetSupplierByIdResponses, unknown, ThrowOnError>({ url: '/api/suppliers/{id}', ...options });
 
 export const updateSupplier = <ThrowOnError extends boolean = false>(options: Options<UpdateSupplierData, ThrowOnError>) => (options.client ?? client).put<UpdateSupplierResponses, unknown, ThrowOnError>({
     url: '/api/suppliers/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteRecipe = <ThrowOnError extends boolean = false>(options: Options<DeleteRecipeData, ThrowOnError>) => (options.client ?? client).delete<DeleteRecipeResponses, unknown, ThrowOnError>({ url: '/api/products/{productId}/recipe', ...options });
+
+export const getRecipe = <ThrowOnError extends boolean = false>(options: Options<GetRecipeData, ThrowOnError>) => (options.client ?? client).get<GetRecipeResponses, unknown, ThrowOnError>({ url: '/api/products/{productId}/recipe', ...options });
+
+export const saveRecipe = <ThrowOnError extends boolean = false>(options: Options<SaveRecipeData, ThrowOnError>) => (options.client ?? client).put<SaveRecipeResponses, unknown, ThrowOnError>({
+    url: '/api/products/{productId}/recipe',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -50,6 +67,8 @@ export const updateProduct = <ThrowOnError extends boolean = false>(options: Opt
         ...options.headers
     }
 });
+
+export const deleteProductInventory = <ThrowOnError extends boolean = false>(options: Options<DeleteProductInventoryData, ThrowOnError>) => (options.client ?? client).delete<DeleteProductInventoryResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/{id}', ...options });
 
 export const getProductInventoryById = <ThrowOnError extends boolean = false>(options: Options<GetProductInventoryByIdData, ThrowOnError>) => (options.client ?? client).get<GetProductInventoryByIdResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/{id}', ...options });
 
@@ -84,6 +103,8 @@ export const updateCategory = <ThrowOnError extends boolean = false>(options: Op
     }
 });
 
+export const deleteCategoryInventory = <ThrowOnError extends boolean = false>(options: Options<DeleteCategoryInventoryData, ThrowOnError>) => (options.client ?? client).delete<DeleteCategoryInventoryResponses, unknown, ThrowOnError>({ url: '/api/categories-inventory/{id}', ...options });
+
 export const getCategoryInventoryById = <ThrowOnError extends boolean = false>(options: Options<GetCategoryInventoryByIdData, ThrowOnError>) => (options.client ?? client).get<GetCategoryInventoryByIdResponses, unknown, ThrowOnError>({ url: '/api/categories-inventory/{id}', ...options });
 
 export const updateCategoryInventory = <ThrowOnError extends boolean = false>(options: Options<UpdateCategoryInventoryData, ThrowOnError>) => (options.client ?? client).put<UpdateCategoryInventoryResponses, unknown, ThrowOnError>({
@@ -92,6 +113,17 @@ export const updateCategoryInventory = <ThrowOnError extends boolean = false>(op
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
+    }
+});
+
+export const verify = <ThrowOnError extends boolean = false>(options?: Options<VerifyData, ThrowOnError>) => (options?.client ?? client).get<VerifyResponses, unknown, ThrowOnError>({ url: '/api/whatsapp/webhook', ...options });
+
+export const receive = <ThrowOnError extends boolean = false>(options?: Options<ReceiveData, ThrowOnError>) => (options?.client ?? client).post<ReceiveResponses, unknown, ThrowOnError>({
+    url: '/api/whatsapp/webhook',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
     }
 });
 
@@ -128,10 +160,30 @@ export const createSupplier = <ThrowOnError extends boolean = false>(options: Op
     }
 });
 
+export const findAll = <ThrowOnError extends boolean = false>(options?: Options<FindAllData, ThrowOnError>) => (options?.client ?? client).get<FindAllResponses, unknown, ThrowOnError>({ url: '/api/service-requests', ...options });
+
+export const create = <ThrowOnError extends boolean = false>(options: Options<CreateData, ThrowOnError>) => (options.client ?? client).post<CreateResponses, unknown, ThrowOnError>({
+    url: '/api/service-requests',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
 export const getSales = <ThrowOnError extends boolean = false>(options?: Options<GetSalesData, ThrowOnError>) => (options?.client ?? client).get<GetSalesResponses, unknown, ThrowOnError>({ url: '/api/sales', ...options });
 
 export const createSale = <ThrowOnError extends boolean = false>(options: Options<CreateSaleData, ThrowOnError>) => (options.client ?? client).post<CreateSaleResponses, unknown, ThrowOnError>({
     url: '/api/sales',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const createPromotion = <ThrowOnError extends boolean = false>(options: Options<CreatePromotionData, ThrowOnError>) => (options.client ?? client).post<CreatePromotionResponses, unknown, ThrowOnError>({
+    url: '/api/promotions',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -203,6 +255,15 @@ export const createEmployeeWithUser = <ThrowOnError extends boolean = false>(opt
     }
 });
 
+export const send = <ThrowOnError extends boolean = false>(options: Options<SendData, ThrowOnError>) => (options.client ?? client).post<SendResponses, unknown, ThrowOnError>({
+    url: '/api/chat/conversations/{id}/send',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
 export const getAllCategories = <ThrowOnError extends boolean = false>(options?: Options<GetAllCategoriesData, ThrowOnError>) => (options?.client ?? client).get<GetAllCategoriesResponses, unknown, ThrowOnError>({ url: '/api/categories', ...options });
 
 export const createCategory = <ThrowOnError extends boolean = false>(options: Options<CreateCategoryData, ThrowOnError>) => (options.client ?? client).post<CreateCategoryResponses, unknown, ThrowOnError>({
@@ -245,12 +306,30 @@ export const addMovement1 = <ThrowOnError extends boolean = false>(options: Opti
     }
 });
 
+export const resetPassword = <ThrowOnError extends boolean = false>(options: Options<ResetPasswordData, ThrowOnError>) => (options.client ?? client).post<ResetPasswordResponses, unknown, ThrowOnError>({
+    url: '/api/auth/reset-password',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
 export const refresh = <ThrowOnError extends boolean = false>(options?: Options<RefreshData, ThrowOnError>) => (options?.client ?? client).post<RefreshResponses, unknown, ThrowOnError>({ url: '/api/auth/refresh', ...options });
 
 export const logout = <ThrowOnError extends boolean = false>(options?: Options<LogoutData, ThrowOnError>) => (options?.client ?? client).post<LogoutResponses, unknown, ThrowOnError>({ url: '/api/auth/logout', ...options });
 
 export const login = <ThrowOnError extends boolean = false>(options: Options<LoginData, ThrowOnError>) => (options.client ?? client).post<LoginResponses, unknown, ThrowOnError>({
     url: '/api/auth/login',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const forgotPassword = <ThrowOnError extends boolean = false>(options: Options<ForgotPasswordData, ThrowOnError>) => (options.client ?? client).post<ForgotPasswordResponses, unknown, ThrowOnError>({
+    url: '/api/auth/forgot-password',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -266,13 +345,27 @@ export const deactivateTable = <ThrowOnError extends boolean = false>(options: O
 
 export const activateTable = <ThrowOnError extends boolean = false>(options: Options<ActivateTableData, ThrowOnError>) => (options.client ?? client).patch<ActivateTableResponses, unknown, ThrowOnError>({ url: '/api/tables/{id}/activate', ...options });
 
-// Manual: no incluido en el spec generado
-export const deleteTable = <ThrowOnError extends boolean = false>(options: { path: { id: number }; client?: typeof client }) =>
-  (options.client ?? client).delete<void, unknown, ThrowOnError>({ url: '/api/tables/{id}', path: options.path } as any);
-
 export const deactivateSupplier = <ThrowOnError extends boolean = false>(options: Options<DeactivateSupplierData, ThrowOnError>) => (options.client ?? client).patch<DeactivateSupplierResponses, unknown, ThrowOnError>({ url: '/api/suppliers/{id}/deactivate', ...options });
 
 export const activateSupplier = <ThrowOnError extends boolean = false>(options: Options<ActivateSupplierData, ThrowOnError>) => (options.client ?? client).patch<ActivateSupplierResponses, unknown, ThrowOnError>({ url: '/api/suppliers/{id}/activate', ...options });
+
+export const reject = <ThrowOnError extends boolean = false>(options: Options<RejectData, ThrowOnError>) => (options.client ?? client).patch<RejectResponses, unknown, ThrowOnError>({
+    url: '/api/service-requests/{id}/reject',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const approve = <ThrowOnError extends boolean = false>(options: Options<ApproveData, ThrowOnError>) => (options.client ?? client).patch<ApproveResponses, unknown, ThrowOnError>({
+    url: '/api/service-requests/{id}/approve',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const deactivateProduct = <ThrowOnError extends boolean = false>(options: Options<DeactivateProductData, ThrowOnError>) => (options.client ?? client).patch<DeactivateProductResponses, unknown, ThrowOnError>({ url: '/api/products/{id}/deactivate', ...options });
 
@@ -284,9 +377,15 @@ export const activateProductInventory = <ThrowOnError extends boolean = false>(o
 
 export const updateOrderStatus = <ThrowOnError extends boolean = false>(options: Options<UpdateOrderStatusData, ThrowOnError>) => (options.client ?? client).patch<UpdateOrderStatusResponses, unknown, ThrowOnError>({ url: '/api/orders/{id}/status', ...options });
 
+export const cancelOrder = <ThrowOnError extends boolean = false>(options: Options<CancelOrderData, ThrowOnError>) => (options.client ?? client).patch<CancelOrderResponses, unknown, ThrowOnError>({ url: '/api/orders/{id}/cancel', ...options });
+
 export const deactivateEmployee = <ThrowOnError extends boolean = false>(options: Options<DeactivateEmployeeData, ThrowOnError>) => (options.client ?? client).patch<DeactivateEmployeeResponses, unknown, ThrowOnError>({ url: '/api/employees/{id}/deactivate', ...options });
 
 export const activateEmployee = <ThrowOnError extends boolean = false>(options: Options<ActivateEmployeeData, ThrowOnError>) => (options.client ?? client).patch<ActivateEmployeeResponses, unknown, ThrowOnError>({ url: '/api/employees/{id}/activate', ...options });
+
+export const markAsRead = <ThrowOnError extends boolean = false>(options: Options<MarkAsReadData, ThrowOnError>) => (options.client ?? client).patch<MarkAsReadResponses, unknown, ThrowOnError>({ url: '/api/chat/conversations/{id}/read', ...options });
+
+export const changeMode = <ThrowOnError extends boolean = false>(options: Options<ChangeModeData, ThrowOnError>) => (options.client ?? client).patch<ChangeModeResponses, unknown, ThrowOnError>({ url: '/api/chat/conversations/{id}/mode', ...options });
 
 export const deactivateCategory = <ThrowOnError extends boolean = false>(options: Options<DeactivateCategoryData, ThrowOnError>) => (options.client ?? client).patch<DeactivateCategoryResponses, unknown, ThrowOnError>({ url: '/api/categories/{id}/deactivate', ...options });
 
@@ -296,7 +395,14 @@ export const deactivateCategoryInventory = <ThrowOnError extends boolean = false
 
 export const activateCategoryInventory = <ThrowOnError extends boolean = false>(options: Options<ActivateCategoryInventoryData, ThrowOnError>) => (options.client ?? client).patch<ActivateCategoryInventoryResponses, unknown, ThrowOnError>({ url: '/api/categories-inventory/{id}/activate', ...options });
 
-export const closeCashBox = <ThrowOnError extends boolean = false>(options: Options<CloseCashBoxData, ThrowOnError>) => (options.client ?? client).patch<CloseCashBoxResponses, unknown, ThrowOnError>({ url: '/api/cashboxes/{id}/close', ...options });
+export const closeCashBox = <ThrowOnError extends boolean = false>(options: Options<CloseCashBoxData, ThrowOnError>) => (options.client ?? client).patch<CloseCashBoxResponses, unknown, ThrowOnError>({
+    url: '/api/cashboxes/{id}/close',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const getUserById = <ThrowOnError extends boolean = false>(options: Options<GetUserByIdData, ThrowOnError>) => (options.client ?? client).get<GetUserByIdResponses, unknown, ThrowOnError>({ url: '/api/users/{id}', ...options });
 
@@ -306,9 +412,15 @@ export const searchTables = <ThrowOnError extends boolean = false>(options?: Opt
 
 export const searchSuppliers = <ThrowOnError extends boolean = false>(options?: Options<SearchSuppliersData, ThrowOnError>) => (options?.client ?? client).get<SearchSuppliersResponses, unknown, ThrowOnError>({ url: '/api/suppliers/search', ...options });
 
+export const findPending = <ThrowOnError extends boolean = false>(options?: Options<FindPendingData, ThrowOnError>) => (options?.client ?? client).get<FindPendingResponses, unknown, ThrowOnError>({ url: '/api/service-requests/pending', ...options });
+
+export const findMine = <ThrowOnError extends boolean = false>(options?: Options<FindMineData, ThrowOnError>) => (options?.client ?? client).get<FindMineResponses, unknown, ThrowOnError>({ url: '/api/service-requests/my', ...options });
+
 export const getSaleById = <ThrowOnError extends boolean = false>(options: Options<GetSaleByIdData, ThrowOnError>) => (options.client ?? client).get<GetSaleByIdResponses, unknown, ThrowOnError>({ url: '/api/sales/{id}', ...options });
 
 export const getLatestSales = <ThrowOnError extends boolean = false>(options?: Options<GetLatestSalesData, ThrowOnError>) => (options?.client ?? client).get<GetLatestSalesResponses, unknown, ThrowOnError>({ url: '/api/sales/latest', ...options });
+
+export const getProductsWithRecipe = <ThrowOnError extends boolean = false>(options?: Options<GetProductsWithRecipeData, ThrowOnError>) => (options?.client ?? client).get<GetProductsWithRecipeResponses, unknown, ThrowOnError>({ url: '/api/recipes/products-with-recipe', ...options });
 
 export const getTopProducts = <ThrowOnError extends boolean = false>(options?: Options<GetTopProductsData, ThrowOnError>) => (options?.client ?? client).get<GetTopProductsResponses, unknown, ThrowOnError>({ url: '/api/products/top', ...options });
 
@@ -320,11 +432,23 @@ export const searchProductsInventory = <ThrowOnError extends boolean = false>(op
 
 export const getProductsInventoryByCategory = <ThrowOnError extends boolean = false>(options: Options<GetProductsInventoryByCategoryData, ThrowOnError>) => (options.client ?? client).get<GetProductsInventoryByCategoryResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/category/{categoryId}', ...options });
 
+export const getLowStockProducts = <ThrowOnError extends boolean = false>(options?: Options<GetLowStockProductsData, ThrowOnError>) => (options?.client ?? client).get<GetLowStockProductsResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/alerts/low-stock', ...options });
+
+export const getExpiringSoonProducts = <ThrowOnError extends boolean = false>(options?: Options<GetExpiringSoonProductsData, ThrowOnError>) => (options?.client ?? client).get<GetExpiringSoonProductsResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/alerts/expiring', ...options });
+
+export const getExpiredProducts = <ThrowOnError extends boolean = false>(options?: Options<GetExpiredProductsData, ThrowOnError>) => (options?.client ?? client).get<GetExpiredProductsResponses, unknown, ThrowOnError>({ url: '/api/products-inventory/alerts/expired', ...options });
+
 export const getOrderById = <ThrowOnError extends boolean = false>(options: Options<GetOrderByIdData, ThrowOnError>) => (options.client ?? client).get<GetOrderByIdResponses, unknown, ThrowOnError>({ url: '/api/orders/{id}', ...options });
 
 export const getDeliveryOrders = <ThrowOnError extends boolean = false>(options?: Options<GetDeliveryOrdersData, ThrowOnError>) => (options?.client ?? client).get<GetDeliveryOrdersResponses, unknown, ThrowOnError>({ url: '/api/orders/delivery', ...options });
 
+export const getActiveOrdersByTable = <ThrowOnError extends boolean = false>(options: Options<GetActiveOrdersByTableData, ThrowOnError>) => (options.client ?? client).get<GetActiveOrdersByTableResponses, unknown, ThrowOnError>({ url: '/api/orders/by-table/{tableId}', ...options });
+
+export const getOrderByCode = <ThrowOnError extends boolean = false>(options: Options<GetOrderByCodeData, ThrowOnError>) => (options.client ?? client).get<GetOrderByCodeResponses, unknown, ThrowOnError>({ url: '/api/orders/by-code/{code}', ...options });
+
 export const getMovementById = <ThrowOnError extends boolean = false>(options: Options<GetMovementByIdData, ThrowOnError>) => (options.client ?? client).get<GetMovementByIdResponses, unknown, ThrowOnError>({ url: '/api/inventory-movements/{id}', ...options });
+
+export const getReport = <ThrowOnError extends boolean = false>(options?: Options<GetReportData, ThrowOnError>) => (options?.client ?? client).get<GetReportResponses, unknown, ThrowOnError>({ url: '/api/inventory-movements/report', ...options });
 
 export const getEmployeeByUserId = <ThrowOnError extends boolean = false>(options: Options<GetEmployeeByUserIdData, ThrowOnError>) => (options.client ?? client).get<GetEmployeeByUserIdResponses, unknown, ThrowOnError>({ url: '/api/employees/user/{userId}', ...options });
 
@@ -332,7 +456,29 @@ export const searchEmployees = <ThrowOnError extends boolean = false>(options?: 
 
 export const getSummary = <ThrowOnError extends boolean = false>(options?: Options<GetSummaryData, ThrowOnError>) => (options?.client ?? client).get<GetSummaryResponses, unknown, ThrowOnError>({ url: '/api/dashboard/summary', ...options });
 
-export const getLatestSales1 = <ThrowOnError extends boolean = false>(options?: Options<GetLatestSales1Data, ThrowOnError>) => (options?.client ?? client).get<GetLatestSales1Responses, unknown, ThrowOnError>({ url: '/api/dashboard/latest-sales', ...options });
+export const getChart = <ThrowOnError extends boolean = false>(options: Options<GetChartData, ThrowOnError>) => (options.client ?? client).get<GetChartResponses, unknown, ThrowOnError>({ url: '/api/dashboard/chart', ...options });
+
+export const getById = <ThrowOnError extends boolean = false>(options: Options<GetByIdData, ThrowOnError>) => (options.client ?? client).get<GetByIdResponses, unknown, ThrowOnError>({ url: '/api/comprobantes/{id}', ...options });
+
+export const getView = <ThrowOnError extends boolean = false>(options: Options<GetViewData, ThrowOnError>) => (options.client ?? client).get<GetViewResponses, unknown, ThrowOnError>({
+    responseType: 'text',
+    url: '/api/comprobantes/{id}/view',
+    ...options
+});
+
+export const getBySaleCode = <ThrowOnError extends boolean = false>(options: Options<GetBySaleCodeData, ThrowOnError>) => (options.client ?? client).get<GetBySaleCodeResponses, unknown, ThrowOnError>({ url: '/api/comprobantes/by-sale/{saleCode}', ...options });
+
+export const getByOrderCode = <ThrowOnError extends boolean = false>(options: Options<GetByOrderCodeData, ThrowOnError>) => (options.client ?? client).get<GetByOrderCodeResponses, unknown, ThrowOnError>({ url: '/api/comprobantes/by-order/{orderCode}', ...options });
+
+export const getViewByOrderCode = <ThrowOnError extends boolean = false>(options: Options<GetViewByOrderCodeData, ThrowOnError>) => (options.client ?? client).get<GetViewByOrderCodeResponses, unknown, ThrowOnError>({
+    responseType: 'text',
+    url: '/api/comprobantes/by-order/{orderCode}/view',
+    ...options
+});
+
+export const getConversations = <ThrowOnError extends boolean = false>(options?: Options<GetConversationsData, ThrowOnError>) => (options?.client ?? client).get<GetConversationsResponses, unknown, ThrowOnError>({ url: '/api/chat/conversations', ...options });
+
+export const getMessages = <ThrowOnError extends boolean = false>(options: Options<GetMessagesData, ThrowOnError>) => (options.client ?? client).get<GetMessagesResponses, unknown, ThrowOnError>({ url: '/api/chat/conversations/{id}/messages', ...options });
 
 export const searchCategories = <ThrowOnError extends boolean = false>(options?: Options<SearchCategoriesData, ThrowOnError>) => (options?.client ?? client).get<SearchCategoriesResponses, unknown, ThrowOnError>({ url: '/api/categories/search', ...options });
 
@@ -346,21 +492,4 @@ export const getCashBoxesByEmployeeId = <ThrowOnError extends boolean = false>(o
 
 export const getLatestCashBoxByEmployeeId = <ThrowOnError extends boolean = false>(options: Options<GetLatestCashBoxByEmployeeIdData, ThrowOnError>) => (options.client ?? client).get<GetLatestCashBoxByEmployeeIdResponses, unknown, ThrowOnError>({ url: '/api/cashboxes/employee/{employeeId}/latest', ...options });
 
-// ── Recipe endpoints (manually added — not in OpenAPI spec) ──────────────────
-export const getProductRecipe = <ThrowOnError extends boolean = false>(
-  options: { path: { productId: number }; client?: typeof client }
-) => (options.client ?? client).get<any, unknown, ThrowOnError>(
-  { url: '/api/products/{productId}/recipe', path: options.path } as any
-);
-
-export const saveProductRecipe = <ThrowOnError extends boolean = false>(
-  options: { path: { productId: number }; body: { ingredientId: number; quantity: number }[]; client?: typeof client }
-) => (options.client ?? client).put<any, unknown, ThrowOnError>(
-  { url: '/api/products/{productId}/recipe', path: options.path, body: options.body } as any
-);
-
-export const getProductsWithRecipe = <ThrowOnError extends boolean = false>(
-  options?: { client?: typeof client }
-) => (options?.client ?? client).get<number[], unknown, ThrowOnError>(
-  { url: '/api/recipes/products-with-recipe' } as any
-);
+export const removePromotionByProduct = <ThrowOnError extends boolean = false>(options: Options<RemovePromotionByProductData, ThrowOnError>) => (options.client ?? client).delete<RemovePromotionByProductResponses, unknown, ThrowOnError>({ url: '/api/promotions/product/{productId}', ...options });

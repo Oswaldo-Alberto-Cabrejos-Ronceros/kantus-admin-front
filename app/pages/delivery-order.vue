@@ -202,7 +202,8 @@ const selectedCategoryId = ref<number | null>(null)
 const isSubmitting = ref(false)
 
 const filteredProducts = computed(() => {
-  const active = products.value?.filter((p: Product) => p.status) || []
+  // Oculta productos inactivos o con ingredientes bajo el stock mínimo
+  const active = products.value?.filter((p: Product) => p.status && p.available !== false) || []
   if (!selectedCategoryId.value) return active
   return active.filter((p: Product) => p.categoryId === selectedCategoryId.value)
 })

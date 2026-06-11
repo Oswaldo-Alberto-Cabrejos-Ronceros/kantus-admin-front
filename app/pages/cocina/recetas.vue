@@ -521,8 +521,8 @@ async function toggleProduct(productId: number) {
 
   loadingRecipeId.value = productId
   try {
-    const { getProductRecipe } = await import('~/api/sdk.gen')
-    const res = await getProductRecipe({ path: { productId } })
+    const { getRecipe } = await import('~/api/sdk.gen')
+    const res = await getRecipe({ path: { productId } })
     const data = (res.data ?? []) as Array<{ ingredientId: number, quantity: number }>
     const rows: RecipeRow[] = data.map(item => ({
       ingredientId: item.ingredientId,

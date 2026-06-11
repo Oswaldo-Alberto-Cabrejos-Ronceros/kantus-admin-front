@@ -51,15 +51,16 @@ export const mapProductInventoryResponseToUI = (data: ProductInventoryRaw): Prod
 
 export const mapProductInventoryRequestFromUI = (
   data: Partial<ProductInventory>
-): ProductInventoryRequest & { cantidad?: number, stockMinimo?: number, fechaVencimiento?: string | Date | null, supplierId?: number | null } => ({
+): ProductInventoryRequest => ({
   name: data.name || '',
   description: data.description || undefined,
   categoryId: data.categoryId || 0,
   unitary: data.unitary || 'Unidad',
   cantidad: data.cantidad ?? 0,
   stockMinimo: data.stockMinimo ?? 0,
-  fechaVencimiento: data.fechaVencimiento || null,
-  supplierId: data.supplierId || null
+  // El backend espera string (date-time) u omitido; antes se enviaba null, que el backend interpreta igual.
+  fechaVencimiento: data.fechaVencimiento ? String(data.fechaVencimiento) : undefined,
+  supplierId: data.supplierId as number
 })
 
 // Movement Inventory

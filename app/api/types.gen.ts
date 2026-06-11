@@ -19,21 +19,34 @@ export type RestaurantTableResponse = {
 };
 
 export type SupplierRequest = {
-    nombre: string;
     ruc: string;
-    contacto: string;
     email: string;
+    nombre: string;
+    contacto: string;
     telefono: string;
 };
 
 export type SupplierResponse = {
     id?: number;
-    nombre?: string;
     ruc?: string;
-    contacto?: string;
     email?: string;
+    nombre?: string;
+    contacto?: string;
     telefono?: string;
     estado?: boolean;
+};
+
+export type RecipeItemRequest = {
+    ingredientId: number;
+    quantity: number;
+};
+
+export type RecipeItemResponse = {
+    id?: number;
+    ingredientId?: number;
+    ingredientName?: string;
+    unitary?: string;
+    quantity?: number;
 };
 
 export type ProductRequest = {
@@ -41,6 +54,7 @@ export type ProductRequest = {
     description: string;
     price: number;
     categoryId: number;
+    imageUrl?: string;
 };
 
 export type ProductResponse = {
@@ -52,6 +66,17 @@ export type ProductResponse = {
     categoryName?: string;
     status?: boolean;
     imageUrl?: string;
+    promotion?: PromotionResponse;
+};
+
+export type PromotionResponse = {
+    id?: number;
+    productId?: number;
+    tipo?: 'porcentaje' | 'precio';
+    valor?: number;
+    fechaInicio?: string;
+    fechaFin?: string;
+    status?: boolean;
 };
 
 export type ProductInventoryRequest = {
@@ -59,6 +84,10 @@ export type ProductInventoryRequest = {
     description?: string;
     categoryId: number;
     unitary: string;
+    cantidad: number;
+    stockMinimo: number;
+    fechaVencimiento?: string;
+    supplierId: number;
 };
 
 export type ProductInventoryResponse = {
@@ -69,6 +98,12 @@ export type ProductInventoryResponse = {
     categoryName?: string;
     status?: boolean;
     unitary?: string;
+    cantidad?: number;
+    stockMinimo?: number;
+    stockBajo?: boolean;
+    fechaVencimiento?: string;
+    supplierId?: number;
+    supplierName?: string;
 };
 
 export type EmployeeRequest = {
@@ -137,19 +172,59 @@ export type UserResponse = {
     personLastname?: string;
 };
 
+export type ServiceRequestCreateRequest = {
+    type: 'RECIPE_CHANGE' | 'RESTOCK_REQUEST' | 'SPECIAL_DISCOUNT' | 'PRICE_ADJUSTMENT';
+    entityId?: number;
+    payload?: string;
+    justification: string;
+};
+
+export type ServiceRequestResponse = {
+    id?: number;
+    type?: 'RECIPE_CHANGE' | 'RESTOCK_REQUEST' | 'SPECIAL_DISCOUNT' | 'PRICE_ADJUSTMENT';
+    status?: 'PENDING' | 'APPROVED' | 'REJECTED';
+    requestedById?: number;
+    requestedByName?: string;
+    entityId?: number;
+    entityName?: string;
+    payload?: string;
+    justification?: string;
+    adminComment?: string;
+    requestedAt?: string;
+    reviewedAt?: string;
+    reviewedById?: number;
+    reviewedByName?: string;
+};
+
+export type ComprobanteRequest = {
+    tipo?: 'BOLETA' | 'FACTURA';
+    clienteNombre?: string;
+    clienteDocumento?: string;
+};
+
 export type SaleRequest = {
     orderId: number;
+    cashBoxId?: number;
+    amountReceived?: number;
+    comprobante?: ComprobanteRequest;
     metodo: 'EFECTIVO' | 'TARJETA' | 'YAPE' | 'MERCADO_PAGO';
 };
 
 export type SaleResponse = {
     id?: number;
+    orderId?: number;
+    orderCode?: string;
+    comprobanteId?: number;
     codigo?: string;
     fecha?: string;
     metodo?: 'EFECTIVO' | 'TARJETA' | 'YAPE' | 'MERCADO_PAGO';
     monto?: number;
-    orderId?: number;
-    orderCode?: string;
+};
+
+export type PromotionRequest = {
+    productId: number;
+    tipo: 'porcentaje' | 'precio';
+    valor: number;
 };
 
 export type OrderItemRequest = {
@@ -199,9 +274,10 @@ export type OrderResponse = {
 
 export type MovementInventoryRequest = {
     productInventoryId: number;
-    tipo: 'ENTRADA' | 'SALIDA';
+    tipo: 'ENTRADA' | 'SALIDA' | 'MERMA' | 'SALIDA_VENTA';
     cantidad: number;
-    razon: string;
+    razon?: string;
+    fechaVencimiento?: string;
 };
 
 export type MovementInventoryResponse = {
@@ -209,9 +285,10 @@ export type MovementInventoryResponse = {
     productInventoryId?: number;
     productInventoryName?: string;
     fecha?: string;
-    tipo?: 'ENTRADA' | 'SALIDA';
+    tipo?: 'ENTRADA' | 'SALIDA' | 'MERMA' | 'SALIDA_VENTA';
     cantidad?: number;
     razon?: string;
+    saleId?: number;
 };
 
 export type EmployeeUserRequest = {
@@ -232,10 +309,24 @@ export type UserRequest = {
     role: 'ADMIN' | 'MOZO' | 'CAJERO' | 'COCINERO' | 'DELIVERY';
 };
 
+export type SendMessageRequest = {
+    content: string;
+};
+
+export type MessageResponse = {
+    id?: number;
+    conversationId?: number;
+    direction?: 'INBOUND' | 'OUTBOUND';
+    content?: string;
+    sentByUserId?: number;
+    status?: 'SENT' | 'DELIVERED' | 'READ' | 'FAILED';
+    sentAt?: string;
+};
+
 export type CashBoxRequest = {
     name: string;
     openingAmount: number;
-    employeeId: number;
+    employeeId?: number;
 };
 
 export type CashBoxResponse = {
@@ -246,6 +337,8 @@ export type CashBoxResponse = {
     collectedSales?: number;
     openingTime?: string;
     closingTime?: string;
+    closingAmount?: number;
+    digitalBalance?: number;
     status?: 'ABIERTA' | 'CERRADA';
     employeeId?: number;
     employeeName?: string;
@@ -268,9 +361,16 @@ export type MovementCashboxResponse = {
     hora?: string;
     codigoPedidos?: string;
     tipoComprobante?: string;
+    metodoPago?: string;
     descripcion?: string;
     tipo?: 'INGRESO' | 'EGRESO';
     monto?: number;
+};
+
+export type ResetPasswordRequest = {
+    email: string;
+    code: string;
+    newPassword: string;
 };
 
 export type AuthRequest = {
@@ -278,85 +378,64 @@ export type AuthRequest = {
     password: string;
 };
 
-export type PageUserResponse = {
+export type ForgotPasswordRequest = {
+    email: string;
+};
+
+export type ServiceRequestReviewRequest = {
+    adminComment?: string;
+};
+
+export type ConversationResponse = {
+    id?: number;
+    phoneNumber?: string;
+    customerName?: string;
+    orderId?: number;
+    mode?: 'BOT' | 'MANUAL' | 'CLOSED';
+    unreadCount?: number;
+    lastMessageAt?: string;
+    lastMessagePreview?: string;
+};
+
+export type CloseCashboxRequest = {
+    closingAmount?: number;
+};
+
+export type PageMetadata = {
+    size?: number;
+    number?: number;
     totalElements?: number;
     totalPages?: number;
-    size?: number;
+};
+
+export type PagedModelUserResponse = {
     content?: Array<UserResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageableObject = {
-    offset?: number;
-    sort?: SortObject;
-    pageSize?: number;
-    pageNumber?: number;
-    paged?: boolean;
-    unpaged?: boolean;
-};
-
-export type SortObject = {
-    empty?: boolean;
-    sorted?: boolean;
-    unsorted?: boolean;
-};
-
-export type PageRestaurantTableResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelRestaurantTableResponse = {
     content?: Array<RestaurantTableResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageSupplierResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelSupplierResponse = {
     content?: Array<SupplierResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageSaleResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelSaleResponse = {
     content?: Array<SaleResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
 export type SaleSummaryDto = {
     id?: number;
+    total?: number;
+    orderId?: number;
     cliente?: string;
     fecha?: string;
-    total?: number;
     estado?: string;
     metodoPago?: string;
-    orderId?: number;
 };
 
 export type ProductTopDto = {
@@ -366,46 +445,19 @@ export type ProductTopDto = {
     totalCollected?: number;
 };
 
-export type PageProductResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelProductResponse = {
     content?: Array<ProductResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageProductInventoryResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelProductInventoryResponse = {
     content?: Array<ProductInventoryResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageOrderResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelOrderResponse = {
     content?: Array<OrderResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
 export type OrderDeliveryDto = {
@@ -430,89 +482,129 @@ export type OrderDeliveryItemDto = {
     quantity?: number;
 };
 
-export type PageMovementInventoryResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelOrderDeliveryDto = {
+    content?: Array<OrderDeliveryDto>;
+    page?: PageMetadata;
+};
+
+export type PagedModelMovementInventoryResponse = {
     content?: Array<MovementInventoryResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageEmployeeResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type CategorySummary = {
+    categoryName?: string;
+    totalEntradas?: number;
+    totalSalidas?: number;
+    totalMermas?: number;
+    cantidadEntradas?: number;
+    cantidadMermas?: number;
+};
+
+export type InventoryReportResponse = {
+    startDate?: string;
+    endDate?: string;
+    period?: string;
+    totalProducts?: number;
+    totalEntradas?: number;
+    totalSalidas?: number;
+    cantidadEntradas?: number;
+    cantidadSalidas?: number;
+    lowStockCount?: number;
+    expiringCount?: number;
+    expiredCount?: number;
+    totalMermas?: number;
+    cantidadMermas?: number;
+    topMovements?: Array<MovementSummary>;
+    byCategory?: Array<CategorySummary>;
+    bySupplier?: Array<SupplierSummary>;
+};
+
+export type MovementSummary = {
+    productId?: number;
+    productName?: string;
+    totalEntradas?: number;
+    totalSalidas?: number;
+};
+
+export type SupplierSummary = {
+    supplierName?: string;
+    totalEntradas?: number;
+    cantidadEntradas?: number;
+};
+
+export type PagedModelEmployeeResponse = {
     content?: Array<EmployeeResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageCategoryResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type ComprobanteResponse = {
+    id?: number;
+    tipo?: 'BOLETA' | 'FACTURA';
+    numeroComprobante?: string;
+    serie?: string;
+    correlativo?: number;
+    clienteNombre?: string;
+    clienteDocumento?: string;
+    orderCode?: string;
+    saleCode?: string;
+    total?: number;
+    montoRecibido?: number;
+    vuelto?: number;
+    itemsJson?: string;
+    metodoPago?: string;
+    cobradoPor?: string;
+    fechaEmision?: string;
+    viewUrl?: string;
+};
+
+export type PagedModelConversationResponse = {
+    content?: Array<ConversationResponse>;
+    page?: PageMetadata;
+};
+
+export type PagedModelMessageResponse = {
+    content?: Array<MessageResponse>;
+    page?: PageMetadata;
+};
+
+export type PagedModelCategoryResponse = {
     content?: Array<CategoryResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageCategoryInventoryResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelCategoryInventoryResponse = {
     content?: Array<CategoryInventoryResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageCashBoxResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelCashBoxResponse = {
     content?: Array<CashBoxResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
 
-export type PageMovementCashboxResponse = {
-    totalElements?: number;
-    totalPages?: number;
-    size?: number;
+export type PagedModelMovementCashboxResponse = {
     content?: Array<MovementCashboxResponse>;
-    number?: number;
-    sort?: SortObject;
-    first?: boolean;
-    last?: boolean;
-    numberOfElements?: number;
-    pageable?: PageableObject;
-    empty?: boolean;
+    page?: PageMetadata;
 };
+
+export type DeleteTableData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/tables/{id}';
+};
+
+export type DeleteTableResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteTableResponse = DeleteTableResponses[keyof DeleteTableResponses];
 
 export type GetTableByIdData = {
     body?: never;
@@ -550,6 +642,24 @@ export type UpdateTableResponses = {
 
 export type UpdateTableResponse = UpdateTableResponses[keyof UpdateTableResponses];
 
+export type DeleteSupplierData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/suppliers/{id}';
+};
+
+export type DeleteSupplierResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteSupplierResponse = DeleteSupplierResponses[keyof DeleteSupplierResponses];
+
 export type GetSupplierByIdData = {
     body?: never;
     path: {
@@ -586,6 +696,58 @@ export type UpdateSupplierResponses = {
 
 export type UpdateSupplierResponse = UpdateSupplierResponses[keyof UpdateSupplierResponses];
 
+export type DeleteRecipeData = {
+    body?: never;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/api/products/{productId}/recipe';
+};
+
+export type DeleteRecipeResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
+export type GetRecipeData = {
+    body?: never;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/api/products/{productId}/recipe';
+};
+
+export type GetRecipeResponses = {
+    /**
+     * OK
+     */
+    200: Array<RecipeItemResponse>;
+};
+
+export type GetRecipeResponse = GetRecipeResponses[keyof GetRecipeResponses];
+
+export type SaveRecipeData = {
+    body: Array<RecipeItemRequest>;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/api/products/{productId}/recipe';
+};
+
+export type SaveRecipeResponses = {
+    /**
+     * OK
+     */
+    200: Array<RecipeItemResponse>;
+};
+
+export type SaveRecipeResponse = SaveRecipeResponses[keyof SaveRecipeResponses];
+
 export type GetProductByIdData = {
     body?: never;
     path: {
@@ -621,6 +783,24 @@ export type UpdateProductResponses = {
 };
 
 export type UpdateProductResponse = UpdateProductResponses[keyof UpdateProductResponses];
+
+export type DeleteProductInventoryData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/products-inventory/{id}';
+};
+
+export type DeleteProductInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteProductInventoryResponse = DeleteProductInventoryResponses[keyof DeleteProductInventoryResponses];
 
 export type GetProductInventoryByIdData = {
     body?: never;
@@ -730,6 +910,24 @@ export type UpdateCategoryResponses = {
 
 export type UpdateCategoryResponse = UpdateCategoryResponses[keyof UpdateCategoryResponses];
 
+export type DeleteCategoryInventoryData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/categories-inventory/{id}';
+};
+
+export type DeleteCategoryInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type DeleteCategoryInventoryResponse = DeleteCategoryInventoryResponses[keyof DeleteCategoryInventoryResponses];
+
 export type GetCategoryInventoryByIdData = {
     body?: never;
     path: {
@@ -765,6 +963,43 @@ export type UpdateCategoryInventoryResponses = {
 };
 
 export type UpdateCategoryInventoryResponse = UpdateCategoryInventoryResponses[keyof UpdateCategoryInventoryResponses];
+
+export type VerifyData = {
+    body?: never;
+    path?: never;
+    query?: {
+        'hub.mode'?: string;
+        'hub.verify_token'?: string;
+        'hub.challenge'?: string;
+    };
+    url: '/api/whatsapp/webhook';
+};
+
+export type VerifyResponses = {
+    /**
+     * OK
+     */
+    200: string;
+};
+
+export type VerifyResponse = VerifyResponses[keyof VerifyResponses];
+
+export type ReceiveData = {
+    body?: string;
+    headers?: {
+        'X-Hub-Signature-256'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/whatsapp/webhook';
+};
+
+export type ReceiveResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
 
 export type GetAllUsersData = {
     body?: never;
@@ -862,6 +1097,38 @@ export type CreateSupplierResponses = {
 
 export type CreateSupplierResponse = CreateSupplierResponses[keyof CreateSupplierResponses];
 
+export type FindAllData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/service-requests';
+};
+
+export type FindAllResponses = {
+    /**
+     * OK
+     */
+    200: Array<ServiceRequestResponse>;
+};
+
+export type FindAllResponse = FindAllResponses[keyof FindAllResponses];
+
+export type CreateData = {
+    body: ServiceRequestCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/service-requests';
+};
+
+export type CreateResponses = {
+    /**
+     * Created
+     */
+    201: ServiceRequestResponse;
+};
+
+export type CreateResponse = CreateResponses[keyof CreateResponses];
+
 export type GetSalesData = {
     body?: never;
     path?: never;
@@ -869,6 +1136,7 @@ export type GetSalesData = {
         metodo?: 'EFECTIVO' | 'TARJETA' | 'YAPE' | 'MERCADO_PAGO';
         startDate?: string;
         endDate?: string;
+        codigo?: string;
         page?: number;
         size?: number;
     };
@@ -879,7 +1147,7 @@ export type GetSalesResponses = {
     /**
      * OK
      */
-    200: PageSaleResponse;
+    200: PagedModelSaleResponse;
 };
 
 export type GetSalesResponse = GetSalesResponses[keyof GetSalesResponses];
@@ -899,6 +1167,22 @@ export type CreateSaleResponses = {
 };
 
 export type CreateSaleResponse = CreateSaleResponses[keyof CreateSaleResponses];
+
+export type CreatePromotionData = {
+    body: PromotionRequest;
+    path?: never;
+    query?: never;
+    url: '/api/promotions';
+};
+
+export type CreatePromotionResponses = {
+    /**
+     * Created
+     */
+    201: PromotionResponse;
+};
+
+export type CreatePromotionResponse = CreatePromotionResponses[keyof CreatePromotionResponses];
 
 export type GetAllProductsData = {
     body?: never;
@@ -980,7 +1264,7 @@ export type GetOrdersResponses = {
     /**
      * OK
      */
-    200: PageOrderResponse;
+    200: PagedModelOrderResponse;
 };
 
 export type GetOrdersResponse = GetOrdersResponses[keyof GetOrdersResponses];
@@ -1006,7 +1290,7 @@ export type GetMovementsData = {
     path?: never;
     query?: {
         productId?: number;
-        tipo?: 'ENTRADA' | 'SALIDA';
+        tipo?: 'ENTRADA' | 'SALIDA' | 'MERMA' | 'SALIDA_VENTA';
         startDate?: string;
         endDate?: string;
         page?: number;
@@ -1019,7 +1303,7 @@ export type GetMovementsResponses = {
     /**
      * OK
      */
-    200: PageMovementInventoryResponse;
+    200: PagedModelMovementInventoryResponse;
 };
 
 export type GetMovementsResponse = GetMovementsResponses[keyof GetMovementsResponses];
@@ -1087,6 +1371,24 @@ export type CreateEmployeeWithUserResponses = {
 };
 
 export type CreateEmployeeWithUserResponse = CreateEmployeeWithUserResponses[keyof CreateEmployeeWithUserResponses];
+
+export type SendData = {
+    body: SendMessageRequest;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/chat/conversations/{id}/send';
+};
+
+export type SendResponses = {
+    /**
+     * OK
+     */
+    200: MessageResponse;
+};
+
+export type SendResponse = SendResponses[keyof SendResponses];
 
 export type GetAllCategoriesData = {
     body?: never;
@@ -1170,7 +1472,7 @@ export type GetCashBoxesResponses = {
     /**
      * OK
      */
-    200: PageCashBoxResponse;
+    200: PagedModelCashBoxResponse;
 };
 
 export type GetCashBoxesResponse = GetCashBoxesResponses[keyof GetCashBoxesResponses];
@@ -1206,6 +1508,24 @@ export type AddMovement1Responses = {
 };
 
 export type AddMovement1Response = AddMovement1Responses[keyof AddMovement1Responses];
+
+export type ResetPasswordData = {
+    body: ResetPasswordRequest;
+    path?: never;
+    query?: never;
+    url: '/api/auth/reset-password';
+};
+
+export type ResetPasswordResponses = {
+    /**
+     * OK
+     */
+    200: {
+        [key: string]: string;
+    };
+};
+
+export type ResetPasswordResponse = ResetPasswordResponses[keyof ResetPasswordResponses];
 
 export type RefreshData = {
     body?: never;
@@ -1260,6 +1580,24 @@ export type LoginResponses = {
 };
 
 export type LoginResponse = LoginResponses[keyof LoginResponses];
+
+export type ForgotPasswordData = {
+    body: ForgotPasswordRequest;
+    path?: never;
+    query?: never;
+    url: '/api/auth/forgot-password';
+};
+
+export type ForgotPasswordResponses = {
+    /**
+     * OK
+     */
+    200: {
+        [key: string]: string;
+    };
+};
+
+export type ForgotPasswordResponse = ForgotPasswordResponses[keyof ForgotPasswordResponses];
 
 export type OccupyTableData = {
     body?: never;
@@ -1357,6 +1695,42 @@ export type ActivateSupplierResponses = {
     200: unknown;
 };
 
+export type RejectData = {
+    body?: ServiceRequestReviewRequest;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/service-requests/{id}/reject';
+};
+
+export type RejectResponses = {
+    /**
+     * OK
+     */
+    200: ServiceRequestResponse;
+};
+
+export type RejectResponse = RejectResponses[keyof RejectResponses];
+
+export type ApproveData = {
+    body?: ServiceRequestReviewRequest;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/service-requests/{id}/approve';
+};
+
+export type ApproveResponses = {
+    /**
+     * OK
+     */
+    200: ServiceRequestResponse;
+};
+
+export type ApproveResponse = ApproveResponses[keyof ApproveResponses];
+
 export type DeactivateProductData = {
     body?: never;
     path: {
@@ -1441,6 +1815,24 @@ export type UpdateOrderStatusResponses = {
 
 export type UpdateOrderStatusResponse = UpdateOrderStatusResponses[keyof UpdateOrderStatusResponses];
 
+export type CancelOrderData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/orders/{id}/cancel';
+};
+
+export type CancelOrderResponses = {
+    /**
+     * OK
+     */
+    200: OrderResponse;
+};
+
+export type CancelOrderResponse = CancelOrderResponses[keyof CancelOrderResponses];
+
 export type DeactivateEmployeeData = {
     body?: never;
     path: {
@@ -1472,6 +1864,44 @@ export type ActivateEmployeeResponses = {
      */
     200: unknown;
 };
+
+export type MarkAsReadData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/chat/conversations/{id}/read';
+};
+
+export type MarkAsReadResponses = {
+    /**
+     * OK
+     */
+    200: ConversationResponse;
+};
+
+export type MarkAsReadResponse = MarkAsReadResponses[keyof MarkAsReadResponses];
+
+export type ChangeModeData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query: {
+        mode: 'BOT' | 'MANUAL' | 'CLOSED';
+    };
+    url: '/api/chat/conversations/{id}/mode';
+};
+
+export type ChangeModeResponses = {
+    /**
+     * OK
+     */
+    200: ConversationResponse;
+};
+
+export type ChangeModeResponse = ChangeModeResponses[keyof ChangeModeResponses];
 
 export type DeactivateCategoryData = {
     body?: never;
@@ -1538,7 +1968,7 @@ export type ActivateCategoryInventoryResponses = {
 };
 
 export type CloseCashBoxData = {
-    body?: never;
+    body?: CloseCashboxRequest;
     path: {
         id: number;
     };
@@ -1589,7 +2019,7 @@ export type SearchUsersResponses = {
     /**
      * OK
      */
-    200: PageUserResponse;
+    200: PagedModelUserResponse;
 };
 
 export type SearchUsersResponse = SearchUsersResponses[keyof SearchUsersResponses];
@@ -1610,7 +2040,7 @@ export type SearchTablesResponses = {
     /**
      * OK
      */
-    200: PageRestaurantTableResponse;
+    200: PagedModelRestaurantTableResponse;
 };
 
 export type SearchTablesResponse = SearchTablesResponses[keyof SearchTablesResponses];
@@ -1631,10 +2061,42 @@ export type SearchSuppliersResponses = {
     /**
      * OK
      */
-    200: PageSupplierResponse;
+    200: PagedModelSupplierResponse;
 };
 
 export type SearchSuppliersResponse = SearchSuppliersResponses[keyof SearchSuppliersResponses];
+
+export type FindPendingData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/service-requests/pending';
+};
+
+export type FindPendingResponses = {
+    /**
+     * OK
+     */
+    200: Array<ServiceRequestResponse>;
+};
+
+export type FindPendingResponse = FindPendingResponses[keyof FindPendingResponses];
+
+export type FindMineData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/service-requests/my';
+};
+
+export type FindMineResponses = {
+    /**
+     * OK
+     */
+    200: Array<ServiceRequestResponse>;
+};
+
+export type FindMineResponse = FindMineResponses[keyof FindMineResponses];
 
 export type GetSaleByIdData = {
     body?: never;
@@ -1672,6 +2134,22 @@ export type GetLatestSalesResponses = {
 
 export type GetLatestSalesResponse = GetLatestSalesResponses[keyof GetLatestSalesResponses];
 
+export type GetProductsWithRecipeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/recipes/products-with-recipe';
+};
+
+export type GetProductsWithRecipeResponses = {
+    /**
+     * OK
+     */
+    200: Array<number>;
+};
+
+export type GetProductsWithRecipeResponse = GetProductsWithRecipeResponses[keyof GetProductsWithRecipeResponses];
+
 export type GetTopProductsData = {
     body?: never;
     path?: never;
@@ -1706,7 +2184,7 @@ export type SearchProductsResponses = {
     /**
      * OK
      */
-    200: PageProductResponse;
+    200: PagedModelProductResponse;
 };
 
 export type SearchProductsResponse = SearchProductsResponses[keyof SearchProductsResponses];
@@ -1745,7 +2223,7 @@ export type SearchProductsInventoryResponses = {
     /**
      * OK
      */
-    200: PageProductInventoryResponse;
+    200: PagedModelProductInventoryResponse;
 };
 
 export type SearchProductsInventoryResponse = SearchProductsInventoryResponses[keyof SearchProductsInventoryResponses];
@@ -1767,6 +2245,56 @@ export type GetProductsInventoryByCategoryResponses = {
 };
 
 export type GetProductsInventoryByCategoryResponse = GetProductsInventoryByCategoryResponses[keyof GetProductsInventoryByCategoryResponses];
+
+export type GetLowStockProductsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/products-inventory/alerts/low-stock';
+};
+
+export type GetLowStockProductsResponses = {
+    /**
+     * OK
+     */
+    200: Array<ProductInventoryResponse>;
+};
+
+export type GetLowStockProductsResponse = GetLowStockProductsResponses[keyof GetLowStockProductsResponses];
+
+export type GetExpiringSoonProductsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        days?: number;
+    };
+    url: '/api/products-inventory/alerts/expiring';
+};
+
+export type GetExpiringSoonProductsResponses = {
+    /**
+     * OK
+     */
+    200: Array<ProductInventoryResponse>;
+};
+
+export type GetExpiringSoonProductsResponse = GetExpiringSoonProductsResponses[keyof GetExpiringSoonProductsResponses];
+
+export type GetExpiredProductsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/products-inventory/alerts/expired';
+};
+
+export type GetExpiredProductsResponses = {
+    /**
+     * OK
+     */
+    200: Array<ProductInventoryResponse>;
+};
+
+export type GetExpiredProductsResponse = GetExpiredProductsResponses[keyof GetExpiredProductsResponses];
 
 export type GetOrderByIdData = {
     body?: never;
@@ -1791,6 +2319,8 @@ export type GetDeliveryOrdersData = {
     path?: never;
     query?: {
         status?: string;
+        page?: number;
+        size?: number;
     };
     url: '/api/orders/delivery';
 };
@@ -1799,10 +2329,46 @@ export type GetDeliveryOrdersResponses = {
     /**
      * OK
      */
-    200: Array<OrderDeliveryDto>;
+    200: PagedModelOrderDeliveryDto;
 };
 
 export type GetDeliveryOrdersResponse = GetDeliveryOrdersResponses[keyof GetDeliveryOrdersResponses];
+
+export type GetActiveOrdersByTableData = {
+    body?: never;
+    path: {
+        tableId: number;
+    };
+    query?: never;
+    url: '/api/orders/by-table/{tableId}';
+};
+
+export type GetActiveOrdersByTableResponses = {
+    /**
+     * OK
+     */
+    200: Array<OrderResponse>;
+};
+
+export type GetActiveOrdersByTableResponse = GetActiveOrdersByTableResponses[keyof GetActiveOrdersByTableResponses];
+
+export type GetOrderByCodeData = {
+    body?: never;
+    path: {
+        code: string;
+    };
+    query?: never;
+    url: '/api/orders/by-code/{code}';
+};
+
+export type GetOrderByCodeResponses = {
+    /**
+     * OK
+     */
+    200: OrderResponse;
+};
+
+export type GetOrderByCodeResponse = GetOrderByCodeResponses[keyof GetOrderByCodeResponses];
 
 export type GetMovementByIdData = {
     body?: never;
@@ -1821,6 +2387,24 @@ export type GetMovementByIdResponses = {
 };
 
 export type GetMovementByIdResponse = GetMovementByIdResponses[keyof GetMovementByIdResponses];
+
+export type GetReportData = {
+    body?: never;
+    path?: never;
+    query?: {
+        period?: string;
+    };
+    url: '/api/inventory-movements/report';
+};
+
+export type GetReportResponses = {
+    /**
+     * OK
+     */
+    200: InventoryReportResponse;
+};
+
+export type GetReportResponse = GetReportResponses[keyof GetReportResponses];
 
 export type GetEmployeeByUserIdData = {
     body?: never;
@@ -1856,7 +2440,7 @@ export type SearchEmployeesResponses = {
     /**
      * OK
      */
-    200: PageEmployeeResponse;
+    200: PagedModelEmployeeResponse;
 };
 
 export type SearchEmployeesResponse = SearchEmployeesResponses[keyof SearchEmployeesResponses];
@@ -1879,21 +2463,156 @@ export type GetSummaryResponses = {
 
 export type GetSummaryResponse = GetSummaryResponses[keyof GetSummaryResponses];
 
-export type GetLatestSales1Data = {
+export type GetChartData = {
     body?: never;
     path?: never;
-    query?: never;
-    url: '/api/dashboard/latest-sales';
+    query: {
+        startDate: string;
+        endDate: string;
+    };
+    url: '/api/dashboard/chart';
 };
 
-export type GetLatestSales1Responses = {
+export type GetChartResponses = {
     /**
      * OK
      */
-    200: Array<SaleResponse>;
+    200: Array<{
+        [key: string]: unknown;
+    }>;
 };
 
-export type GetLatestSales1Response = GetLatestSales1Responses[keyof GetLatestSales1Responses];
+export type GetChartResponse = GetChartResponses[keyof GetChartResponses];
+
+export type GetByIdData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/comprobantes/{id}';
+};
+
+export type GetByIdResponses = {
+    /**
+     * OK
+     */
+    200: ComprobanteResponse;
+};
+
+export type GetByIdResponse = GetByIdResponses[keyof GetByIdResponses];
+
+export type GetViewData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: never;
+    url: '/api/comprobantes/{id}/view';
+};
+
+export type GetViewResponses = {
+    /**
+     * OK
+     */
+    200: string;
+};
+
+export type GetViewResponse = GetViewResponses[keyof GetViewResponses];
+
+export type GetBySaleCodeData = {
+    body?: never;
+    path: {
+        saleCode: string;
+    };
+    query?: never;
+    url: '/api/comprobantes/by-sale/{saleCode}';
+};
+
+export type GetBySaleCodeResponses = {
+    /**
+     * OK
+     */
+    200: ComprobanteResponse;
+};
+
+export type GetBySaleCodeResponse = GetBySaleCodeResponses[keyof GetBySaleCodeResponses];
+
+export type GetByOrderCodeData = {
+    body?: never;
+    path: {
+        orderCode: string;
+    };
+    query?: never;
+    url: '/api/comprobantes/by-order/{orderCode}';
+};
+
+export type GetByOrderCodeResponses = {
+    /**
+     * OK
+     */
+    200: ComprobanteResponse;
+};
+
+export type GetByOrderCodeResponse = GetByOrderCodeResponses[keyof GetByOrderCodeResponses];
+
+export type GetViewByOrderCodeData = {
+    body?: never;
+    path: {
+        orderCode: string;
+    };
+    query?: never;
+    url: '/api/comprobantes/by-order/{orderCode}/view';
+};
+
+export type GetViewByOrderCodeResponses = {
+    /**
+     * OK
+     */
+    200: string;
+};
+
+export type GetViewByOrderCodeResponse = GetViewByOrderCodeResponses[keyof GetViewByOrderCodeResponses];
+
+export type GetConversationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        size?: number;
+    };
+    url: '/api/chat/conversations';
+};
+
+export type GetConversationsResponses = {
+    /**
+     * OK
+     */
+    200: PagedModelConversationResponse;
+};
+
+export type GetConversationsResponse = GetConversationsResponses[keyof GetConversationsResponses];
+
+export type GetMessagesData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query?: {
+        page?: number;
+        size?: number;
+    };
+    url: '/api/chat/conversations/{id}/messages';
+};
+
+export type GetMessagesResponses = {
+    /**
+     * OK
+     */
+    200: PagedModelMessageResponse;
+};
+
+export type GetMessagesResponse = GetMessagesResponses[keyof GetMessagesResponses];
 
 export type SearchCategoriesData = {
     body?: never;
@@ -1911,7 +2630,7 @@ export type SearchCategoriesResponses = {
     /**
      * OK
      */
-    200: PageCategoryResponse;
+    200: PagedModelCategoryResponse;
 };
 
 export type SearchCategoriesResponse = SearchCategoriesResponses[keyof SearchCategoriesResponses];
@@ -1932,7 +2651,7 @@ export type SearchCategoriesInventoryResponses = {
     /**
      * OK
      */
-    200: PageCategoryInventoryResponse;
+    200: PagedModelCategoryInventoryResponse;
 };
 
 export type SearchCategoriesInventoryResponse = SearchCategoriesInventoryResponses[keyof SearchCategoriesInventoryResponses];
@@ -1971,7 +2690,7 @@ export type GetMovements1Responses = {
     /**
      * OK
      */
-    200: PageMovementCashboxResponse;
+    200: PagedModelMovementCashboxResponse;
 };
 
 export type GetMovements1Response = GetMovements1Responses[keyof GetMovements1Responses];
@@ -1992,7 +2711,7 @@ export type GetCashBoxesByEmployeeIdResponses = {
     /**
      * OK
      */
-    200: PageCashBoxResponse;
+    200: PagedModelCashBoxResponse;
 };
 
 export type GetCashBoxesByEmployeeIdResponse = GetCashBoxesByEmployeeIdResponses[keyof GetCashBoxesByEmployeeIdResponses];
@@ -2014,3 +2733,21 @@ export type GetLatestCashBoxByEmployeeIdResponses = {
 };
 
 export type GetLatestCashBoxByEmployeeIdResponse = GetLatestCashBoxByEmployeeIdResponses[keyof GetLatestCashBoxByEmployeeIdResponses];
+
+export type RemovePromotionByProductData = {
+    body?: never;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/api/promotions/product/{productId}';
+};
+
+export type RemovePromotionByProductResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type RemovePromotionByProductResponse = RemovePromotionByProductResponses[keyof RemovePromotionByProductResponses];

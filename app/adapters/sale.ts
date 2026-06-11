@@ -17,9 +17,12 @@ export const mapSaleRequestFromUI = (
   orderId: number,
   cashBoxId?: number,
   amountReceived?: number,
-  comprobante?: { tipo: string, clienteNombre?: string, clienteDocumento?: string }
+  comprobante?: { tipo: string, clienteNombre?: string, clienteDocumento?: string },
+  orderIds?: number[]
 ): SaleRequest => ({
   orderId: orderId,
+  // Cuenta de mesa: varias comandas cobradas juntas en una sola venta/boleta
+  ...(orderIds && orderIds.length > 1 ? { orderIds } : {}),
   // cashBoxId es opcional: si es undefined el backend busca la caja activa automáticamente
   ...(cashBoxId != null ? { cashBoxId } : {}),
   metodo: (data.metodo || 'EFECTIVO') as 'EFECTIVO' | 'TARJETA' | 'YAPE' | 'MERCADO_PAGO',

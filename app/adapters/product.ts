@@ -12,7 +12,9 @@ export const mapProductResponseToUI = (data: ProductResponse): Product => {
     description: data.description || '',
     price: data.price || 0,
     status: data.status ?? false,
-    promotion: promotion ?? undefined
+    promotion: promotion ?? undefined,
+    // `available` aún no está en la spec generada — se lee directo de la respuesta
+    available: (data as { available?: boolean }).available ?? true
   }
 }
 

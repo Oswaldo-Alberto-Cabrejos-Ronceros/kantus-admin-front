@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed, toValue } from 'vue'
 import type { MaybeRef } from 'vue'
-import { getProductRecipe, saveProductRecipe } from '~/api/sdk.gen'
+import { getRecipe, saveRecipe } from '~/api/sdk.gen'
 import type { RecipeItem, RecipeRow } from '~/types'
 
 export const useRecipe = () => {
@@ -15,7 +15,7 @@ export const useRecipe = () => {
       queryFn: async (): Promise<RecipeItem[]> => {
         const id = toValue(productId)
         if (!id) return []
-        const res = await getProductRecipe({ path: { productId: id } })
+        const res = await getRecipe({ path: { productId: id } })
         const data = (res.data ?? []) as RecipeItem[]
         return data.map(item => ({
           id: item.id,
@@ -34,7 +34,7 @@ export const useRecipe = () => {
         const body = rows
           .filter(r => r.ingredientId !== null && r.quantity !== null && r.quantity > 0)
           .map(r => ({ ingredientId: r.ingredientId!, quantity: r.quantity! }))
-        const res = await saveProductRecipe({ path: { productId }, body })
+        const res = await saveRecipe({ path: { productId }, body })
         if (res.error) throw res.error
         return res.data ?? []
       },

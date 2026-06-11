@@ -87,15 +87,17 @@ export const useSales = () => {
 
   const useCreateSale = () => {
     return useMutation({
-      mutationFn: async ({ sale, orderId, cashBoxId, amountReceived, comprobante }: {
+      mutationFn: async ({ sale, orderId, cashBoxId, amountReceived, comprobante, orderIds }: {
         sale: Partial<Sale>
         orderId: number
         /** Opcional — si es undefined el backend busca la caja activa automáticamente */
         cashBoxId?: number
         amountReceived?: number
         comprobante?: { tipo: string, clienteNombre?: string, clienteDocumento?: string }
+        /** Cuenta de mesa: todas las comandas se cobran juntas en una sola boleta */
+        orderIds?: number[]
       }) => {
-        const body = mapSaleRequestFromUI(sale, orderId, cashBoxId, amountReceived, comprobante)
+        const body = mapSaleRequestFromUI(sale, orderId, cashBoxId, amountReceived, comprobante, orderIds)
         const res = await createSale({ body })
         if (res.error) throw res.error
         // Devuelve la respuesta raw para que el caller pueda acceder a comprobanteId

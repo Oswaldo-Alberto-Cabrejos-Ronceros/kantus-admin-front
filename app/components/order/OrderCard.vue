@@ -100,7 +100,7 @@
     <!-- Footer / Action -->
     <div class="relative px-5 pb-4 pt-1">
       <button
-        v-if="statusInfo.nextStatus"
+        v-if="statusInfo.nextStatus && !readonly"
         v-motion
         :hovered="{ scale: 1.015 }"
         :tapped="{ scale: 0.97 }"
@@ -114,6 +114,10 @@
           {{ statusInfo.actionLabel }}
         </span>
       </button>
+      <div v-else-if="readonly && statusInfo.nextStatus" class="text-center text-xs text-muted py-2 flex items-center justify-center gap-1.5">
+        <UIcon name="i-lucide-lock" class="h-3.5 w-3.5" />
+        <span>Solo cocina puede avanzar el estado</span>
+      </div>
       <div v-else class="text-center text-sm text-muted py-2 flex items-center justify-center gap-2">
         <UIcon name="i-lucide-check-circle-2" class="h-4 w-4 text-success" />
         <span>Completado</span>
@@ -145,6 +149,8 @@ const props = defineProps<{
   customerPhone?: string
   tableName?: string
   hideDeliverAction?: boolean
+  /** Vista solo-lectura: oculta el botón de avanzar estado (para roles que no son cocina) */
+  readonly?: boolean
 }>()
 
 const emit = defineEmits(['action'])
